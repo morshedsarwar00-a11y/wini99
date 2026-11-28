@@ -605,6 +605,27 @@
       .chip-grid{display:flex;flex-wrap:wrap;gap:5px}
       .chip-grid .num-chip{font-size:.78rem;padding:1px 8px}
 
+      /* ---------- recent winners strip (2026-11-28) ----------
+         Horizontal strip of winner cards below the past draws — the
+         last 20 winners: ticket number + prize money, newest first.
+         Style follows the UAE winners reference: WIN star badge on
+         top, masked name, big green amount, tier + game + date.
+         Cards are rendered by renderWinners() from the WINNERS list
+         (Super Admin panel is the source). Horizontal scroll on all
+         sizes; swipe on mobile. */
+      .win-sec{flex:none;margin-top:clamp(10px,2vh,16px)}
+      .win-sec h2{margin:0;font-size:clamp(.92rem, min(1.9vw, 2.7vh), 1.18rem);color:var(--tx)}
+      .win-sub{margin:2px 0 8px;font-size:clamp(.72rem,1.5vh,.85rem);color:var(--tx-3)}
+      .win-strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+      .win-strip::-webkit-scrollbar{height:6px}
+      .win-strip::-webkit-scrollbar-thumb{background:rgba(0,0,0,.25);border-radius:999px}
+      .win-card{flex:0 0 208px;scroll-snap-align:start;background:var(--card);border:1px solid var(--gold-line);border-radius:14px;box-shadow:var(--shadow-sm);padding:11px 13px 12px;display:flex;flex-direction:column;gap:1px;min-width:0}
+      .win-badge{align-self:flex-start;background:linear-gradient(180deg,#f6b41e,#e09a00);color:#3d2500;font-family:var(--mono);font-size:.62rem;font-weight:800;letter-spacing:.08em;padding:2px 8px;border-radius:999px;margin-bottom:5px}
+      .win-name{font-weight:800;font-size:.92rem;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .win-amt{font-size:1.28rem;font-weight:800;color:#15803d;font-family:var(--mono);font-variant-numeric:tabular-nums;line-height:1.2}
+      .win-ticket{font-family:var(--mono);font-weight:700;font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--pink)}
+      .win-meta{font-size:.7rem;color:var(--tx-3);margin-top:3px}
+
       /* past draws — compact cards */
       .draws-stack{display:grid;gap:clamp(5px,1vh,8px)}
       .draw-card{
@@ -740,6 +761,20 @@
         background:var(--red);color:#fff;font-family:var(--mono);font-size:.78rem;font-weight:700;
       }
       .sa-preview-note{margin:8px 0 0;color:var(--ink-soft);font-size:.86rem}
+      /* ---------- Super Admin: winners editor (section 5, 2026-11-28) ----------
+         One row per winner (max 20): name, ticket, prize, tier, game,
+         date. Rows wrap inside the panel card, so they stay usable on
+         a phone. */
+      .sa-win-list{display:grid;gap:8px;margin:10px 0}
+      .sa-win-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#fff8ec;border:1px solid var(--line);border-radius:10px;padding:8px}
+      .sa-win-row input,.sa-win-row select{font-family:var(--mono);font-size:.84rem;font-weight:600;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;min-height:38px}
+      .sa-win-row input.w-name{flex:1 1 110px;font-family:var(--head)}
+      .sa-win-row input.w-ticket{width:88px;text-align:center}
+      .sa-win-row input.w-prize{width:112px;text-align:right}
+      .sa-win-row select.w-tier{width:118px}
+      .sa-win-row select.w-game{width:96px}
+      .sa-win-row input.w-date{width:138px}
+      .sa-win-del{flex:none;width:34px;height:34px;min-height:34px;border:0;border-radius:50%;background:#fdeef1;color:var(--red-deep);font-size:1.1rem;font-weight:800;cursor:pointer;line-height:1}
 
       /* ================= RESPONSIVE ================= */
       html,body{overflow-x:hidden}
@@ -1669,6 +1704,29 @@
       .hc-sub{color:#fff3d6;font-size:clamp(.9rem,2vw,1.05rem);margin:0}
       .hero-slide.hc-res{background:linear-gradient(180deg,#fffdf5,#ffefd0)}
       .hero-slide.hc-res .kicker{color:#b91c1c}
+      /* ---------- results slide (slide 2, 2026-11-28) ----------
+         Replaces the old latest-draw slide (big number + balls). A
+         wini99-styled results picture: gold skyline silhouette on
+         cream, a red WINI99 LOTTERY RESULTS banner, and the latest
+         draw's winners (ticket + prize) as chips. Content is rendered
+         by renderWinners() from the WINNERS list, so it follows the
+         Super Admin panel. It must stay shorter than slide 1 (which
+         drives the shared box): skyline ~44px, banner ~34px, chips
+         ~64px, so it fits at 1919/1246/390. */
+      .hero-slide.hc-results{background:linear-gradient(180deg,#fffdf5,#ffefd0)}
+      .hero-slide.hc-results .wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:7px;padding:clamp(12px,2vh,18px) 20px clamp(22px,2.8vh,30px)}
+      .hc-res-sky{display:block;width:min(520px,86%);height:44px}
+      .hc-res-banner{display:inline-block;background:#c20025;color:#fff;font-weight:800;font-size:clamp(.82rem,2vw,1.05rem);letter-spacing:.04em;padding:7px 16px;border-radius:999px;box-shadow:0 6px 16px rgba(194,0,37,.35)}
+      .hc-res-banner i{font-style:normal;font-family:var(--mono);font-weight:700;letter-spacing:.02em;color:#ffe9a8}
+      .hc-res-wins{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%;max-width:1060px}
+      .hc-res-win{flex:1 1 0;min-width:150px;max-width:180px;background:#fff;border:1px solid var(--gold-line);border-radius:10px;padding:6px 8px 7px;box-shadow:var(--shadow-sm)}
+      .hc-res-win .rw-tier{display:block;font-family:var(--mono);font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+      .hc-res-win .rw-ticket{display:block;font-family:var(--mono);font-weight:700;font-variant-numeric:tabular-nums;font-size:clamp(.9rem,2vw,1.05rem);color:var(--pink);line-height:1.25}
+      .hc-res-win .rw-prize{display:block;font-weight:800;font-size:clamp(.8rem,1.8vw,.92rem);color:#15803d}
+      @media (max-width:760px){
+        .hc-res-sky{height:38px}
+        .hc-res-win{flex:1 1 44%;max-width:none}
+      }
       .hero-slide.hc-app{background:linear-gradient(150deg,#16233c 0%,#0e1a2e 60%,#0b1220 100%)}
       /* ---------- jackpot banner slide (slide 4, 2026-11-28) ----------
          The multiplier jackpot poster moved INTO the carousel as a
@@ -1850,13 +1908,29 @@
             </div>
           </div>
         </div>
-        <div class="hero-slide hc-alt hc-res" data-slide="1" aria-hidden="true">
+        <div class="hero-slide hc-results" data-slide="1" aria-hidden="true">
           <div class="wrap">
-            <span class="kicker">wini99 · Latest Draw — 01 November 2026</span>
-            <span class="hc-num" id="hcNum">423224</span>
-            <div class="rp-balls hc-balls" id="hcBalls" role="img" aria-label="First prize number 4 2 3 2 2 4"><span class="rball">4</span><span class="rball">2</span><span class="rball">3</span><span class="rball">2</span><span class="rball">2</span><span class="rball">4</span></div>
-            <span class="hc-prize">1st Prize · QR 6,000,000</span>
-            <div class="hero-actions"><a class="btn btn-red" href="#checker" data-open-ticket>Check Ticket</a><a class="btn btn-dark" href="#prizes">Prize Table</a></div>
+            <svg class="hc-res-sky" viewBox="0 0 560 64" aria-hidden="true">
+              <g fill="#c98a1b">
+                <path d="M18 64V30q14-22 28 0v34z"/>
+                <rect x="52" y="30" width="18" height="34"/><rect x="74" y="20" width="12" height="44"/>
+                <rect x="90" y="38" width="22" height="26"/><path d="M118 64V14l5-8 5 8v50z"/>
+                <rect x="132" y="26" width="16" height="38"/><rect x="152" y="42" width="24" height="22"/>
+                <rect x="180" y="16" width="14" height="48"/><rect x="198" y="34" width="20" height="30"/>
+                <rect x="222" y="24" width="12" height="40"/><rect x="238" y="40" width="26" height="24"/>
+                <rect x="268" y="28" width="18" height="36"/><path d="M292 64V10l5-8 5 8v54z"/>
+                <rect x="306" y="36" width="22" height="28"/><rect x="332" y="22" width="16" height="42"/>
+                <rect x="352" y="38" width="24" height="26"/><rect x="380" y="18" width="12" height="46"/>
+                <rect x="396" y="32" width="20" height="32"/><rect x="420" y="44" width="26" height="20"/>
+                <rect x="450" y="20" width="14" height="44"/><rect x="468" y="34" width="18" height="30"/>
+                <rect x="490" y="40" width="24" height="24"/><rect x="518" y="26" width="16" height="38"/>
+                <rect x="538" y="38" width="14" height="26"/>
+              </g>
+              <rect x="0" y="60" width="560" height="4" fill="#c98a1b"/>
+              <g fill="#e8a91c"><path d="M532 6l2.2 5.4L540 13l-5.8 1.6L532 20l-2.2-5.4L524 13l5.8-1.6z"/></g>
+            </svg>
+            <span class="hc-res-banner">WINI99 LOTTERY RESULTS <i id="hcResDate">— 01 NOVEMBER 2026</i></span>
+            <div class="hc-res-wins" id="hcResWins"></div>
           </div>
         </div>
         <div class="hero-slide hc-alt hc-app" data-slide="2" aria-hidden="true">
@@ -2269,6 +2343,12 @@
           </div>
             </details>
 
+        <section class="win-sec" id="winners" aria-label="Recent winners">
+          <h2>Recent Winners</h2>
+          <p class="win-sub">The latest winners — ticket number and prize money, newest first.</p>
+          <div class="win-strip" id="winStrip"></div>
+        </section>
+
         <section class="app-sec" id="app" aria-label="wini99 app">
           <div class="app-main">
             <img class="app-icon" src="app-icon.webp" loading="lazy" alt="wini99 app icon — golden winner balls showing 7 and 305 on a burgundy and gold temple design" width="80" height="80" />
@@ -2444,6 +2524,18 @@
           <p class="sa-preview-note">Super Admin only — this button no longer appears on the public page. It plays the draw video, then reveals the balls one by one.</p>
         </div>
 
+        <div class="sa-section">
+          <h3><span class="sa-num">5</span>Winners</h3>
+          <p class="sa-note">Up to 20 winners — shown in the Recent Winners strip below and, for the latest draw only, on the results slide. Names are shown masked (first name only).</p>
+          <p class="sa-current">Winners listed: <b id="saWinCount">20 of 20</b></p>
+          <div class="sa-win-list" id="saWinList"></div>
+          <div class="sa-form">
+            <button class="btn btn-dark" id="saWinAdd" type="button">Add winner</button>
+            <button class="btn btn-gold" id="saWinSet" type="button">Save Winners</button>
+          </div>
+          <p class="sa-msg" id="saWinMsg" role="status" aria-live="polite"></p>
+        </div>
+
         <div class="modal-actions">
           <button class="btn btn-red" id="saClose2" type="button">Close</button>
         </div>
@@ -2532,6 +2624,87 @@
         }
       };
       function qr(n){ return "QR " + n.toLocaleString("en-US"); }
+
+      /* ---------- winners list: the last 20 winners (2026-11-28) ----------
+         Single source of truth for the Recent Winners strip (lower page)
+         and the results slide (slide 2, latest draw only). Seeded ONLY
+         from ticket numbers the page already has (DRAWS) — no winner
+         names exist in the data, so names start blank and show as
+         "Winner" until the Super Admin enters one in the panel (section
+         5). The panel can add/edit/delete up to 20 entries; changes
+         apply live in this browser session only. */
+      var WINNERS = [
+        {name:"", ticket:"423224", prize:6000000, tier:"1st Prize", game:"Lottery", date:"2026-11-01"},
+        {name:"", ticket:"861914", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-11-01"},
+        {name:"", ticket:"328742", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-11-01"},
+        {name:"", ticket:"449187", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-11-01"},
+        {name:"", ticket:"213938", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-11-01"},
+        {name:"", ticket:"941359", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-11-01"},
+        {name:"", ticket:"423223", prize:100000, tier:"Next to 1st", game:"Lottery", date:"2026-11-01"},
+        {name:"", ticket:"423225", prize:100000, tier:"Next to 1st", game:"Lottery", date:"2026-11-01"},
+        {name:"", ticket:"849195", prize:80000, tier:"3rd Prize", game:"Lottery", date:"2026-11-01"},
+        {name:"", ticket:"011781", prize:6000000, tier:"1st Prize", game:"Lottery", date:"2026-10-16"},
+        {name:"", ticket:"040201", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-10-16"},
+        {name:"", ticket:"487283", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-10-16"},
+        {name:"", ticket:"715282", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-10-16"},
+        {name:"", ticket:"924796", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-10-16"},
+        {name:"", ticket:"987375", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-10-16"},
+        {name:"", ticket:"011780", prize:100000, tier:"Next to 1st", game:"Lottery", date:"2026-10-16"},
+        {name:"", ticket:"011782", prize:100000, tier:"Next to 1st", game:"Lottery", date:"2026-10-16"},
+        {name:"", ticket:"402701", prize:6000000, tier:"1st Prize", game:"Lottery", date:"2026-10-01"},
+        {name:"", ticket:"402700", prize:100000, tier:"Next to 1st", game:"Lottery", date:"2026-10-01"},
+        {name:"", ticket:"402702", prize:100000, tier:"Next to 1st", game:"Lottery", date:"2026-10-01"}
+      ];
+      var WIN_TIERS = ["1st Prize", "Next to 1st", "2nd Prize", "3rd Prize", "4th Prize", "5th Prize", "Other"];
+      var WIN_GAMES = ["Lottery", "Single", "Triple"];
+      function maskName(n){
+        var s = (n || "").trim();
+        if (!s) return "Winner";
+        var parts = s.split(/\s+/);
+        return parts.map(function(p, i){
+          return i === 0 ? p : p.charAt(0) + "**";
+        }).join(" ");
+      }
+      function fmtWinDate(iso){
+        var m = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+        var p = (iso || "").split("-");
+        if (p.length !== 3) return iso || "";
+        return parseInt(p[2], 10) + " " + m[parseInt(p[1], 10) - 1] + " " + p[0];
+      }
+      function sortedWinners(){
+        return WINNERS.slice().sort(function(a, b){
+          if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+          return b.prize - a.prize;
+        });
+      }
+      function escHtml(s){
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function renderWinners(){
+        var list = sortedWinners();
+        var strip = document.getElementById("winStrip");
+        if (strip){
+          strip.innerHTML = list.map(function(w){
+            return "<article class=\"win-card\"><span class=\"win-badge\">★ WIN</span>" +
+              "<span class=\"win-name\">" + escHtml(maskName(w.name)) + "</span>" +
+              "<span class=\"win-amt\">" + qr(w.prize) + "</span>" +
+              "<span class=\"win-ticket\">Ticket " + escHtml(w.ticket) + "</span>" +
+              "<span class=\"win-meta\">" + escHtml(w.tier) + " · " + escHtml(w.game) + " · " + escHtml(fmtWinDate(w.date)) + "</span></article>";
+          }).join("");
+        }
+        var latest = list.length ? list[0].date : "";
+        var dateEl = document.getElementById("hcResDate");
+        if (dateEl) dateEl.textContent = latest ? "— " + fmtWinDate(latest).toUpperCase() : "";
+        var wins = document.getElementById("hcResWins");
+        if (wins){
+          wins.innerHTML = list.filter(function(w){ return w.date === latest; }).slice(0, 6).map(function(w){
+            return "<span class=\"hc-res-win\"><span class=\"rw-tier\">" + escHtml(w.tier) + "</span>" +
+              "<span class=\"rw-ticket\">" + escHtml(w.ticket) + "</span>" +
+              "<span class=\"rw-prize\">" + qr(w.prize) + "</span></span>";
+          }).join("");
+        }
+      }
+      renderWinners();
 
       /* ---- shared ticket check: one source of truth for the lower checker and the ticket modal ---- */
       function runTicketCheck(t, drawKey, out){
@@ -3207,22 +3380,26 @@
         });
         /* ---------- Super Admin: Latest Result (01 November 2026) ----------
            The panel's value is the single source of truth for the latest
-           result number: slide 2, the RESULTS card, the past-draws card,
-           the ticket checker (via DRAWS) and the draw preview all follow it.
-           Only the 1st-prize number changes; the other prize tiers stay. */
+           result number: the RESULTS card, the past-draws card, the
+           ticket checker (via DRAWS), the draw preview and the winners
+           list (1st prize + next-to-1st tickets for 01 November 2026)
+           all follow it. Only the 1st-prize number changes; the other
+           prize tiers stay. */
         function applyResult(num){
           var d = DRAWS["2026-11-01"];
           d.first = num;
           var n = parseInt(num, 10);
           d.near = [String((n + 999999) % 1000000).padStart(6, "0"), String((n + 1) % 1000000).padStart(6, "0")];
-          var hcNum = document.getElementById("hcNum");
-          if (hcNum) hcNum.textContent = num;
-          var hcBalls = document.getElementById("hcBalls");
-          if (hcBalls){
-            var hs = hcBalls.querySelectorAll(".rball");
-            num.split("").forEach(function(digit, i){ if (hs[i]) hs[i].textContent = digit; });
-            hcBalls.setAttribute("aria-label", "First prize number " + num.split("").join(" "));
-          }
+          /* the winners list follows the same number: the 1st-prize and
+             next-to-1st entries for 01 November 2026 track the panel value */
+          var nearIdx = 0;
+          WINNERS.forEach(function(w){
+            if (w.date !== "2026-11-01") return;
+            if (w.tier === "1st Prize") w.ticket = num;
+            else if (w.tier === "Next to 1st" && nearIdx < 2){ w.ticket = d.near[nearIdx]; nearIdx++; }
+          });
+          renderWinners();
+          if (typeof buildWinRows === "function") buildWinRows();
           var rpWin = document.getElementById("rpWinNum");
           if (rpWin) rpWin.textContent = num;
           var rpBalls = document.getElementById("rpBalls");
@@ -3251,8 +3428,94 @@
           var v = (input.value || "").trim();
           if (!/^\d{6}$/.test(v)){ msg.textContent = "Enter a full 6-digit number (000000–999999)."; return; }
           applyResult(v);
-          msg.textContent = "Saved — the latest result is now " + v + " everywhere on this page (slide 2, Results, ticket checker, draw preview).";
+          msg.textContent = "Saved — the latest result is now " + v + " everywhere on this page (Results, ticket checker, draw preview, winners).";
         });
+        /* ---------- Super Admin: Winners editor (section 5) ----------
+           One row per winner (max 20): name, ticket, prize (QR), tier,
+           game, date. Rows are rebuilt from WINNERS whenever the panel
+           opens or a row is added/deleted; Save validates every row
+           first — a bad row stops the whole save and names the row, so
+           nothing half-applies. Delete applies immediately. */
+        var saWinList = document.getElementById("saWinList");
+        var saWinMsg = document.getElementById("saWinMsg");
+        var saWinCount = document.getElementById("saWinCount");
+        var saWinAdd = document.getElementById("saWinAdd");
+        function winRowEl(w, idx){
+          var row = document.createElement("div");
+          row.className = "sa-win-row";
+          function mk(tag, cls, val, label, extra){
+            var el = document.createElement(tag);
+            el.className = cls;
+            el.setAttribute("aria-label", label);
+            if (tag === "input"){ el.type = extra || "text"; el.value = val; }
+            else {
+              (extra || []).forEach(function(o){
+                var op = document.createElement("option");
+                op.value = o; op.textContent = o;
+                if (o === val) op.selected = true;
+                el.appendChild(op);
+              });
+            }
+            return el;
+          }
+          row.appendChild(mk("input", "w-name", w.name, "Winner name (optional)"));
+          var tk = mk("input", "w-ticket", w.ticket, "Ticket number");
+          tk.maxLength = 6; tk.inputMode = "numeric"; tk.placeholder = "000000";
+          row.appendChild(tk);
+          var pr = mk("input", "w-prize", String(w.prize), "Prize money (QR)", "number");
+          pr.min = "1"; pr.placeholder = "QR";
+          row.appendChild(pr);
+          row.appendChild(mk("select", "w-tier", w.tier, "Prize tier", WIN_TIERS));
+          row.appendChild(mk("select", "w-game", w.game, "Game", WIN_GAMES));
+          row.appendChild(mk("input", "w-date", w.date, "Draw date", "date"));
+          var del = document.createElement("button");
+          del.type = "button"; del.className = "sa-win-del"; del.textContent = "×";
+          del.setAttribute("aria-label", "Delete winner " + (idx + 1));
+          del.addEventListener("click", function(){
+            if (WINNERS.length <= 1){ saWinMsg.textContent = "At least one winner must stay listed."; return; }
+            WINNERS.splice(idx, 1);
+            buildWinRows();
+            renderWinners();
+            saWinMsg.textContent = "Winner removed — the strip and results slide updated.";
+          });
+          row.appendChild(del);
+          return row;
+        }
+        function buildWinRows(){
+          saWinList.innerHTML = "";
+          WINNERS.forEach(function(w, i){ saWinList.appendChild(winRowEl(w, i)); });
+          saWinCount.textContent = WINNERS.length + " of 20";
+          saWinAdd.disabled = WINNERS.length >= 20;
+        }
+        saWinAdd.addEventListener("click", function(){
+          if (WINNERS.length >= 20){ saWinMsg.textContent = "20 winners is the maximum."; return; }
+          WINNERS.push({name:"", ticket:"", prize:1000, tier:"Other", game:"Lottery", date:"2026-11-01"});
+          buildWinRows();
+          saWinMsg.textContent = "New row added — fill it in and press Save Winners.";
+        });
+        document.getElementById("saWinSet").addEventListener("click", function(){
+          var rows = saWinList.querySelectorAll(".sa-win-row");
+          var next = [];
+          for (var i = 0; i < rows.length; i++){
+            var r = rows[i];
+            var name = r.querySelector(".w-name").value.trim().slice(0, 40);
+            var ticket = r.querySelector(".w-ticket").value.trim();
+            var prize = parseInt(r.querySelector(".w-prize").value, 10);
+            var tier = r.querySelector(".w-tier").value;
+            var game = r.querySelector(".w-game").value;
+            var date = r.querySelector(".w-date").value;
+            if (!/^\d{1,6}$/.test(ticket)){ saWinMsg.textContent = "Row " + (i + 1) + ": enter a ticket number of 1–6 digits."; return; }
+            if (isNaN(prize) || prize < 1 || prize > 999999999){ saWinMsg.textContent = "Row " + (i + 1) + ": enter a prize amount between 1 and 999,999,999 QR."; return; }
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(date)){ saWinMsg.textContent = "Row " + (i + 1) + ": pick a draw date."; return; }
+            next.push({name:name, ticket:ticket, prize:prize, tier:tier, game:game, date:date});
+          }
+          if (!next.length){ saWinMsg.textContent = "Add at least one winner first."; return; }
+          WINNERS = next.slice(0, 20);
+          buildWinRows();
+          renderWinners();
+          saWinMsg.textContent = "Saved — " + WINNERS.length + " winner" + (WINNERS.length > 1 ? "s" : "") + " now shown in the strip and on the results slide.";
+        });
+        buildWinRows();
         document.getElementById("saCdSet").addEventListener("click", function(){
           var m = parseInt(saCdMinutes.value, 10);
           if (isNaN(m) || m < 1){ saCdMsg.textContent = "Enter at least 1 minute."; return; }
