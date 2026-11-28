@@ -1965,6 +1965,65 @@
       .hc-res-banner{background:linear-gradient(180deg,#d4002c,#a8001f);box-shadow:0 8px 20px rgba(194,0,37,.45),inset 0 1px 0 rgba(255,255,255,.3)}
       .hc-uae-badge{box-shadow:0 10px 22px rgba(0,0,0,.4),inset 0 1px 0 #fff}
       .rp-head h2,.p2-col h2,.win-sec h2{letter-spacing:.08em}
+
+      /* ============ FINAL 15 — NO BLACK BACKGROUNDS (2026-11-29) ============
+         User order (header screenshot): "kono black background color
+         thakbe na" — no black background anywhere on the page. The page
+         was already mostly light (FINAL 9/10/13/14); this block kills
+         the last dark surfaces, with the text colours that sat on them
+         flipped to dark so everything stays readable. Red brand
+         gradients (buttons, balls, strips, banners) are NOT black and
+         stay exactly as they are. The modal/draw overlays stay as
+         transparent dark veils (they are overlays, not backgrounds). */
+      /* header: solid navy -> cream; nav links dark navy */
+      header.site{background:#fffdf5;border-bottom:1px solid rgba(212,175,55,.5)}
+      .brand{color:#0b1220}
+      .brand .sub{color:#3d3428;background:rgba(255,252,244,.78);text-shadow:none}
+      nav.main a{color:#0b1220;text-shadow:none}
+      nav.main a:hover{background:rgba(212,175,55,.18);color:#0b1220;box-shadow:inset 0 -2px 0 var(--gold)}
+      /* countdown that appears on the light top strip (was white-on-light) */
+      #miniCountdown{color:#b91c1c}
+      /* Next Draw clock chip: dark navy -> cream */
+      .hc-uae-clock-v{background:#fff8ee;color:#0b1220}
+      /* games slide: dark navy -> couple celebration photo, full-bleed,
+         under a light cream veil so the dark text reads; the couple,
+         the baked-in logo and the LET'S PLAY pill stay visible */
+      .hero-slide.hc-app{background:
+        linear-gradient(180deg,rgba(255,253,245,.5),rgba(255,253,245,.35) 50%,rgba(255,253,245,.5)),
+        url("couple-celebration.png") 30% 18%/cover no-repeat}
+      .hero-slide.hc-app .hc-title{color:#0b1220}
+      .hero-slide.hc-app .hc-title b{color:#c78a06}
+      .hero-slide.hc-app .hc-sub{color:#1b2436}
+      .hero-slide.hc-app .btn-outline-w{border-color:rgba(27,36,54,.6);color:#0b1220;background:rgba(255,255,255,.6)}
+      .hero-slide.hc-app .btn-outline-w:hover{background:#ffffff}
+      /* dark buttons (Full prize table, Results, Close, SA Reset/Add)
+         -> real gold, same hardcoded gold as the gold app button
+         (the --gold variables were redefined to light blue by FINAL 13,
+         so var(--gold) would render blue here — hence literal hex) */
+      .btn-dark{background:linear-gradient(180deg,#ffe9a8,#ffd34d 42%,#f6b41e 68%,#d99a06);color:#2a1a00}
+      .btn-dark:hover{background:linear-gradient(180deg,#fff3c4,#ffe27a 45%,#ffd34d 70%,#e8a90c);color:#2a1a00}
+      /* carousel backdrop: blurred banner, darkened -> light */
+      .hero-carousel::before{filter:blur(16px) brightness(.94) saturate(1.05)}
+      /* prev/next arrows: dark translucent circles -> white */
+      .hc-prev,.hc-next{background:rgba(255,255,255,.78);color:#0b1220;border-color:rgba(11,18,32,.25)}
+      .hc-prev:hover,.hc-next:hover{background:rgba(255,255,255,.96)}
+      /* draw preview card: dark maroon -> cream, with its white text flipped */
+      .dm-card{background:linear-gradient(180deg,#fff8ee,#fdf3e0);color:#0b1220}
+      .dm-card h2{color:#0b1220}
+      .dm-sub{color:#454b58}
+      .dm-timer{color:#0b1220}
+      .dm-timer-label{color:#b91c1c}
+      .dm-kicker{color:#c78a06}
+      .dm-full{color:#c78a06}
+      .dm-status{color:#b91c1c}
+      .dm-result-label{color:#b91c1c}
+      .draw-close{background:#fdeef1;color:var(--red-deep)}
+      .draw-close:hover{background:#ffe1e7}
+      .dm-card .btn-outline-w{border-color:rgba(27,36,54,.55);color:#1b2436;background:rgba(255,255,255,.55)}
+      .dm-card .btn-outline-w:hover{background:#ffffff}
+      /* draw video letterbox: black -> cream */
+      .draw-video-wrap{background:#fff8ee}
+      .draw-video{background:#fff8ee}
     </style>
   </head>
   <body>
