@@ -1729,6 +1729,12 @@
          past the 522 viewport) — both fixed 2026-11-29 round 2
          (prize 1.3rem + 10px chip side padding + 8px gap, measured
          "QR 6,000,000" = 141px at 20.8px vs 151px content at 1246).
+         Round 3: the results slide is only as wide as the cover
+         slide's content (the shared grid track is sized by the cover
+         poster+model, 990px at 1246), so the chips are 152px there
+         and "QR 6,000,000" still wrapped at 20.8px — at 761-1400px
+         the prize is 1.15rem (18.4px, measured 124px vs 132px
+         content) so it stays one line.
          Mobile: chips go 2 columns — the old min-width:150px forced
          1 column, so the slide drove the whole 583px box; with
          2 columns each element grows (ticket 14.4->21px, banner
@@ -1747,6 +1753,11 @@
       .hc-res-win .rw-tier{display:block;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
       .hc-res-win .rw-ticket{display:block;font-family:var(--mono);font-weight:700;font-variant-numeric:tabular-nums;font-size:clamp(1.35rem,2.8vw,1.75rem);color:var(--pink);line-height:1.25}
       .hc-res-win .rw-prize{display:block;font-weight:800;font-size:clamp(1rem,1.85vw,1.3rem);color:#15803d}
+      @media (min-width:761px) and (max-width:1400px){
+        /* laptop pinch (see comment above): the results slide is
+           990px wide here, so the 1.3rem prize would wrap */
+        .hc-res-win .rw-prize{font-size:1.15rem}
+      }
       @media (max-width:760px){
         .hc-res-sky{height:36px}
         .hc-res-banner{font-size:1rem;padding:12px 18px}
