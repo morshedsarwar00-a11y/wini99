@@ -174,15 +174,17 @@
       .hc-fair-rows b{color:#8f001c}
       .hc-fair-pill{display:inline-block;background:linear-gradient(180deg,#ffd34d,#f6b41e);color:#5c1a00;font-weight:800;font-size:clamp(.8rem,1.8vw,1rem);letter-spacing:.05em;border-radius:999px;padding:9px 22px;box-shadow:0 6px 14px rgba(0,0,0,.3)}
 
-      /* ---------- slide 5: results — golden briefcase photo ----------
+      /* ---------- slide 5: results — rose-gold briefcase photo ----------
          Same banner + 6 chips as the live results slide (copied values),
-         over the golden-briefcase photo with the same translucent cream
+         over the rose-gold briefcase photo with the same translucent cream
          wash the live slide uses, so the photo shows through softly
-         while the white chips stay crisp. */
+         while the white chips stay crisp. The photo is portrait with the
+         suitcase in its lower half, so it is anchored at 55% to keep the
+         open lid + flying banknotes in the visible band. */
       .hero-slide.hc-results-photo{
         background:
           linear-gradient(180deg, rgba(255,253,245,.82), rgba(255,239,208,.82)),
-          url("gold-briefcase.png") center 35%/cover no-repeat;
+          url("briefcase-rosegold.png") center 55%/cover no-repeat;
       }
       .hero-slide.hc-results-photo .wrap{gap:18px}
       .hc-res-sky{display:block;width:min(720px,88%);height:84px}
@@ -196,6 +198,54 @@
       @media (min-width:761px) and (max-width:1400px){
         .hc-res-win .rw-prize{font-size:1.15rem}
       }
+
+      /* ---------- slides 6-7: next draw — celebration trio photos ----------
+         Same next-draw values as slide 3, over full-bleed photos.
+         Slide 6 (gold): logo + LET'S PLAY are baked in at top-left, so
+         the text sits at the BOTTOM over a subtle bottom gradient.
+         Slide 7 (blue): logo + LET'S PLAY are baked in on the left, so
+         the text sits at the BOTTOM-RIGHT over a subtle right gradient.
+         Both gradients are subtle — the photo stays dominant. */
+      .hero-slide.hc-celeb{justify-content:flex-end}
+      .hero-slide.hc-celeb .wrap{gap:10px;padding:0 clamp(20px,4vw,56px) clamp(28px,4vh,44px)}
+      .hero-slide.hc-celeb-gold{
+        background:
+          linear-gradient(180deg, rgba(14,3,6,0) 40%, rgba(14,3,6,.48) 75%, rgba(14,3,6,.6) 100%),
+          url("celebration-trio-gold.png") center 30%/cover no-repeat;
+      }
+      .hero-slide.hc-celeb-gold .wrap{align-items:flex-start;text-align:left;max-width:760px;margin:0;padding-bottom:14px}
+      /* ^ tighter bottom padding: keeps the NEXT DRAW kicker clear of the
+         baked-in LET'S PLAY pill above it (the pill's bottom edge sits
+         just above the text block on desktop). */
+      .hero-slide.hc-celeb-blue{
+        background:
+          linear-gradient(270deg, rgba(10,3,5,.72) 0%, rgba(10,3,5,.45) 42%, rgba(10,3,5,.1) 68%, rgba(10,3,5,0) 82%),
+          linear-gradient(180deg, rgba(10,3,5,0) 55%, rgba(10,3,5,.42) 100%),
+          url("celebration-trio-blue.png") center 30%/cover no-repeat;
+      }
+      .hero-slide.hc-celeb-blue .wrap{align-items:flex-end;text-align:right;max-width:760px;margin:0 0 0 auto}
+      .hero-slide.hc-celeb-blue .hc-win-chips{justify-content:flex-end}
+      /* Laptop/short screens: slide 6's bottom-left text would sit on the
+         baked-in LET'S PLAY pill, so centre a narrower, slightly smaller
+         block instead — the pill stays clear on the left. */
+      @media (max-width:1400px){
+        .hero-slide.hc-celeb-gold .wrap{max-width:640px;margin:0 auto;align-items:center;text-align:center}
+        .hero-slide.hc-celeb-gold .hc-win-title{font-size:clamp(1.7rem,3.6vw,2.4rem)}
+        .hero-slide.hc-celeb-gold .wp-amt{font-size:clamp(1.9rem,4.4vw,2.6rem)}
+        .hero-slide.hc-celeb-gold .hc-win-chips{justify-content:center}
+      }
+
+      /* ---------- slide 8: next draw — purple lottery machine photo ----------
+         Left half of the photo is dark and empty, so the logo + text sit
+         on the left; the golden ball machine stays clear on the right.
+         Only a subtle left gradient for legibility — the photo dominates. */
+      .hero-slide.hc-purple{
+        background:
+          linear-gradient(90deg, rgba(10,3,5,.55) 0%, rgba(10,3,5,.25) 50%, rgba(10,3,5,0) 78%),
+          url("lottery-purple.png") center/cover no-repeat;
+      }
+      .hero-slide.hc-purple .wrap{align-items:flex-start;text-align:left;max-width:700px;margin:0;padding-left:clamp(20px,4vw,56px);gap:12px}
+      .hc-purple-logo{display:block;width:clamp(120px,13vw,168px);height:auto;filter:drop-shadow(0 4px 14px rgba(0,0,0,.5))}
 
       @media (max-width:760px){
         .hero-slide.hc-info .wrap{gap:12px;padding:14px 16px 26px}
@@ -222,11 +272,16 @@
         .hc-res-win .rw-ticket{font-size:clamp(1.15rem,5.4vw,1.35rem)}
         .hc-res-win .rw-prize{font-size:clamp(1rem,4.4vw,1.15rem)}
         .hero-slide.hc-results-photo .wrap{gap:14px}
+        .hero-slide.hc-celeb .wrap{max-width:100%;gap:8px;padding:0 16px 20px}
+        .hero-slide.hc-celeb-gold .wrap{margin:0}
+        .hero-slide.hc-celeb-blue .wrap{margin:0 0 0 auto}
+        .hero-slide.hc-purple .wrap{max-width:100%;gap:8px;padding-left:16px}
+        .hc-purple-logo{width:110px}
       }
     </style>
   </head>
   <body>
-    <p class="demo-note">DEMO — <b>5 cover slides</b> · Slide 1 is the live banner · Slides 2–5 are new information covers</p>
+    <p class="demo-note">DEMO — <b>8 cover slides</b> · Slide 1 is the live banner · Slides 2–8 are new information covers</p>
 
     <div class="hero-carousel" id="heroCarousel">
       <!-- Slide 1 — the live banner cover, unchanged -->
@@ -321,6 +376,43 @@
         </div>
       </div>
 
+      <!-- Slide 6 — next draw, celebration trio gold photo (text at bottom; logo + LET'S PLAY baked in top-left) -->
+      <div class="hero-slide hc-info hc-celeb hc-celeb-gold" data-slide="5" aria-hidden="true">
+        <div class="wrap">
+          <span class="kicker">Next Draw</span>
+          <h2 class="hc-win-title">Tuesday, <b>1 December 2026</b></h2>
+          <p class="hc-win-time">2:30 PM AST</p>
+          <p class="hc-win-prize"><span class="wp-label">Grand Prize</span><span class="wp-amt">QR 6,000,000</span></p>
+          <div class="hc-win-chips"><span class="hc-win-chip">2nd Prize <b>QR 200,000</b></span><span class="hc-win-chip">3rd Prize <b>QR 80,000</b></span></div>
+          <a class="btn btn-gold" href="https://morshedsarwar00-a11y.github.io/wini99-flutter/" target="_blank" rel="noopener">Play Now</a>
+        </div>
+      </div>
+
+      <!-- Slide 7 — next draw, celebration trio blue photo (text at bottom-right; logo + LET'S PLAY baked in on the left) -->
+      <div class="hero-slide hc-info hc-celeb hc-celeb-blue" data-slide="6" aria-hidden="true">
+        <div class="wrap">
+          <span class="kicker">Next Draw</span>
+          <h2 class="hc-win-title">Tuesday, <b>1 December 2026</b></h2>
+          <p class="hc-win-time">2:30 PM AST</p>
+          <p class="hc-win-prize"><span class="wp-label">Grand Prize</span><span class="wp-amt">QR 6,000,000</span></p>
+          <div class="hc-win-chips"><span class="hc-win-chip">2nd Prize <b>QR 200,000</b></span><span class="hc-win-chip">3rd Prize <b>QR 80,000</b></span></div>
+          <a class="btn btn-gold" href="https://morshedsarwar00-a11y.github.io/wini99-flutter/" target="_blank" rel="noopener">Play Now</a>
+        </div>
+      </div>
+
+      <!-- Slide 8 — next draw, purple lottery machine photo (logo + text on the dark left; machine clear on the right) -->
+      <div class="hero-slide hc-info hc-purple" data-slide="7" aria-hidden="true">
+        <div class="wrap">
+          <img class="hc-purple-logo" src="logo-lockup.png" alt="wini99">
+          <span class="kicker">Next Draw</span>
+          <h2 class="hc-win-title">Tuesday, <b>1 December 2026</b></h2>
+          <p class="hc-win-time">2:30 PM AST</p>
+          <p class="hc-win-prize"><span class="wp-label">Grand Prize</span><span class="wp-amt">QR 6,000,000</span></p>
+          <div class="hc-win-chips"><span class="hc-win-chip">2nd Prize <b>QR 200,000</b></span><span class="hc-win-chip">3rd Prize <b>QR 80,000</b></span></div>
+          <a class="btn btn-gold" href="https://morshedsarwar00-a11y.github.io/wini99-flutter/" target="_blank" rel="noopener">Play Now</a>
+        </div>
+      </div>
+
       <button class="hc-prev" type="button" aria-label="Previous slide">‹</button>
       <button class="hc-next" type="button" aria-label="Next slide">›</button>
       <div class="hc-dots" role="tablist" aria-label="Cover slides">
@@ -329,11 +421,14 @@
         <button class="hc-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 3"></button>
         <button class="hc-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 4"></button>
         <button class="hc-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 5"></button>
+        <button class="hc-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 6"></button>
+        <button class="hc-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 7"></button>
+        <button class="hc-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 8"></button>
       </div>
     </div>
 
     <script>
-      /* ---- sliding hero cover: 5 slides, auto-rotate, dots + arrows + touch swipe (copied from the live page) ---- */
+      /* ---- sliding hero cover: 8 slides, auto-rotate, dots + arrows + touch swipe (copied from the live page) ---- */
       (function(){
         var car = document.getElementById("heroCarousel");
         if (!car) return;
