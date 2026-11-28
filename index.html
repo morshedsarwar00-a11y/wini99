@@ -69,7 +69,7 @@
       .page{
         height:100vh;height:100dvh;
         display:flex;flex-direction:column;
-        overflow:hidden;position:relative;
+        overflow:clip;position:relative;
         scroll-snap-align:start;
       }
 
@@ -1717,7 +1717,7 @@
          Super Admin panel. The banner cover (slide 1) now drives the
          shared box, so this slide is always shorter — it centres
          within the taller box at 1919/1246/390. */
-      .hero-slide.hc-results{background:linear-gradient(180deg,#fffdf5,#ffefd0)}
+      .hero-slide.hc-results{background:linear-gradient(180deg,rgba(255,253,245,.78),rgba(255,239,208,.78))}
       .hero-slide.hc-results .wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:7px;padding:clamp(12px,2vh,18px) 20px clamp(22px,2.8vh,30px)}
       .hc-res-sky{display:block;width:min(520px,86%);height:44px}
       .hc-res-banner{display:inline-block;background:#c20025;color:#fff;font-weight:800;font-size:clamp(.82rem,2vw,1.05rem);letter-spacing:.04em;padding:7px 16px;border-radius:999px;box-shadow:0 6px 16px rgba(194,0,37,.35)}
@@ -1731,7 +1731,7 @@
         .hc-res-sky{height:38px}
         .hc-res-win{flex:1 1 44%;max-width:none}
       }
-      .hero-slide.hc-app{background:linear-gradient(150deg,#16233c 0%,#0e1a2e 60%,#0b1220 100%)}
+      .hero-slide.hc-app{background:linear-gradient(150deg,rgba(22,35,60,.78) 0%,rgba(14,26,46,.78) 60%,rgba(11,18,32,.78) 100%)}
       /* ---------- jackpot banner as the COVER (slide 1, 2026-11-28) ----------
          The multiplier jackpot poster is now the cover in slide 1's
          place, at a FLEXIBLE size so the WHOLE poster shows — the old
@@ -1770,7 +1770,7 @@
       .hc-dot.active{width:26px;background:#fff}
       @media (max-width:760px){.hc-prev,.hc-next{display:none}}
       /* UAE-style jackpot slide (slide 1) — layout from the reference, wini99 data only */
-      .hero-slide.hc-uae{background:radial-gradient(120% 140% at 88% -10%,rgba(255,255,255,.38),transparent 46%),linear-gradient(115deg,#7f1d1d 0%,#b91c1c 34%,#ea580c 68%,#f59e0b 100%)}
+      .hero-slide.hc-uae{background:radial-gradient(120% 140% at 88% -10%,rgba(255,255,255,.38),transparent 46%),linear-gradient(115deg,rgba(127,29,29,.72) 0%,rgba(185,28,28,.72) 34%,rgba(234,88,12,.72) 68%,rgba(245,158,11,.72) 100%)}
       .hero-slide.hc-uae .hc-uae-wrap{display:flex;align-items:center;justify-content:center;gap:clamp(24px,4vw,72px);padding:clamp(14px,2.4vh,22px) clamp(18px,2.4vw,30px) clamp(24px,3vh,32px)}
       .hc-uae-left{display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:640px}
       .hc-uae-eyebrow{font-family:var(--head);font-style:italic;font-weight:700;font-size:clamp(1rem,2.2vw,1.35rem);color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.3)}
@@ -1898,12 +1898,36 @@
          dark chip with light text. Logo, nav links and the app button
          are untouched. The results slide's gold skyline motif and
          every other image stay exactly as they are. */
-      header.site{background:#0a0f1e;border-bottom:1px solid rgba(255,255,255,.09)}
+      header.site{background:#0a0f1e;border-bottom:1px solid rgba(255,255,255,.09);position:sticky;top:0}
       header.site::before,header.site::after{display:none}
       .brand .sub{color:#e3e3ec;background:rgba(6,6,12,.52);text-shadow:0 1px 3px rgba(0,0,0,.85)}
       nav.main a{color:#e8e8ef;text-shadow:0 1px 5px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.9)}
       nav.main a:hover{background:rgba(255,255,255,.12);color:#fff}
 
+      /* ============ COVER PHOTO + PREMIUM POLISH (2026-11-28) ============
+         COVER PHOTO: the banner poster (jackpot-banner.jpg) sits behind the
+         slides as a blurred, darkened backdrop, so the slides' empty solid
+         bands show the poster instead of plain colour. Slides 2-4 use
+         translucent backgrounds (see .hc-uae/.hc-results/.hc-app above);
+         slide 1 keeps its opaque cream so the crisp poster stays crisp.
+         PREMIUM POLISH: richer gold gradients, deeper layered shadows,
+         gold hairlines and refined hovers. HEIGHT-NEUTRAL by design —
+         only shadows, gradients and colours change (no padding, margin or
+         font-size changes), so the one-viewport cover fit and the
+         carousel heights do not move. ============================== */
+      .hero-carousel::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url("jackpot-banner.jpg") center 38%/cover no-repeat;filter:blur(16px) brightness(.58) saturate(1.05);transform:scale(1.12)}
+      .btn-gold{background-image:linear-gradient(180deg,#ffe9a8,#ffd34d 42%,#f6b41e 68%,#d99a06);box-shadow:0 10px 26px rgba(217,154,6,.5),inset 0 1px 0 rgba(255,255,255,.7)}
+      .btn-gold:hover{background-image:linear-gradient(180deg,#fff3c4,#ffe27a 45%,#ffd34d 70%,#e8a90c)}
+      .btn-red{box-shadow:0 10px 26px rgba(228,2,45,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+      header.site{border-bottom:1px solid rgba(212,175,55,.5)}
+      nav.main a:hover{box-shadow:inset 0 -2px 0 var(--gold);color:#fff}
+      .win-card,.hc-res-win,details.faq{box-shadow:inset 0 2px 0 rgba(212,175,55,.5),0 12px 28px rgba(30,40,60,.14),0 2px 6px rgba(30,40,60,.08)}
+      .draw-card{box-shadow:0 12px 28px rgba(30,40,60,.14),0 2px 6px rgba(30,40,60,.08)}
+      .checker{box-shadow:0 14px 32px rgba(30,40,60,.16),0 2px 8px rgba(30,40,60,.1)}
+      .app-sec{box-shadow:0 18px 36px rgba(30,90,150,.2),0 2px 8px rgba(30,90,150,.12)}
+      .hc-res-banner{background:linear-gradient(180deg,#d4002c,#a8001f);box-shadow:0 8px 20px rgba(194,0,37,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+      .hc-uae-badge{box-shadow:0 10px 22px rgba(0,0,0,.4),inset 0 1px 0 #fff}
+      .rp-head h2,.p2-col h2,.win-sec h2{letter-spacing:.08em}
     </style>
   </head>
   <body>
