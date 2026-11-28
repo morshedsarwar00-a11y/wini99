@@ -1689,6 +1689,29 @@
       .hero-slide.hc-banner{display:block;position:absolute;inset:0;grid-area:auto;padding:0;background:linear-gradient(180deg,#fffdf5,#f9ecc8)}
       .hc-banner-link{display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:6px 12px 26px;box-sizing:border-box}
       .hc-banner-link img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+      /* ---------- jackpot poster FULL WIDTH (desktop/laptop, 2026-11-28) ----------
+         The user wants the poster big, left edge to right edge — the
+         contain fit left it 471px wide in a 1919px slide. On desktop the
+         slide is very wide and short (1919x295, 1246x281), while the
+         poster is 2048x1144 (1.79:1), so a full-width fit can only show
+         a horizontal band of it: at 1919 the window is ~26% of the
+         poster height, at 1246 ~37%. The band is therefore the poster's
+         top band — "THE MULTIPLIER JACKPOT!" headline + the "CHOOSE 1 TO
+         10 FOR 9.5x" line (object-position 20% puts the window at about
+         y170-463 at 1919 and y143-572 at 1246). That is the most the
+         geometry allows: the bottom strip ("HOW THEY WON IT ALL...") and
+         the second CHOOSE line are cropped at desktop — they sit ~85% of
+         the poster height below the headline, and no full-width window
+         can span that. The machine on the right still shows PICK 1-10 /
+         9.5x. The link keeps a 20px bottom pad so the image stays clear
+         of the dots (dots sit at the slide's bottom edge); the dots and
+         arrows overlay only the poster's outer edges, never its text.
+         Mobile (<=760px) is untouched — the poster already spans the
+         full width there with contain, and cover would crop it sideways. */
+      @media (min-width:761px){
+        .hc-banner-link{padding:0 0 20px}
+        .hc-banner-link img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center 20%;border-radius:0;box-shadow:none}
+      }
       .hc-prev,.hc-next{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:42px;height:42px;min-height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);background:rgba(11,18,32,.35);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
       .hc-prev{left:10px}
       .hc-next{right:10px}
