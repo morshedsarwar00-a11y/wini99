@@ -2024,6 +2024,106 @@
       /* draw video letterbox: black -> cream */
       .draw-video-wrap{background:#fff8ee}
       .draw-video{background:#fff8ee}
+      /* ============ FINAL 16 — small next-draw label on the slide-1 model (2026-11-29) ============
+         User order (Next task 2): the model picture below the banner poster
+         has no info — put the next draw date + time there, SMALL. A tiny
+         translucent cream/gold pill pinned to the bottom corner of the
+         model image; it never covers the model's face (face is at the top,
+         object-position 8%/15%) and never touches the poster's text. The
+         label text is set by tick() from the SA panel's Next Draw Time
+         (same single source of truth as #hcClock), so a panel change or
+         Reset moves it too. Short month ("1 Dec") so it stays one line
+         even at the 1246px model width (~267px). */
+      .hc-model{position:relative}
+      .hc-model-label{position:absolute;left:8px;right:8px;bottom:8px;z-index:2;display:block;text-align:center;font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.04em;color:#5c1a00;background:rgba(255,253,245,.9);border:1px solid rgba(212,175,55,.65);border-radius:999px;padding:5px 10px;box-shadow:0 4px 10px rgba(0,0,0,.18);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      @media (max-width:760px){.hc-model-label{font-size:.62rem;padding:4px 8px;bottom:6px}}
+      /* ============ FINAL 17 — NO CAROUSEL PEEK (2026-11-29) ============
+         User order (Next task 4): part of the 2nd slide's picture was
+         visible at the edge — that must not happen. The peek card-deck
+         is removed entirely: exactly one slide is in view, filling the
+         carousel box edge to edge. The peek lived in two places — the
+         side margins on .hero-slide (96/48 desktop, 84/44 laptop,
+         52/0 mobile) and the 64px side padding on .hero-carousel —
+         so both are zeroed here. Neighbour slides are never made
+         visible: show() no longer applies the peek classes, and this
+         block forces them hidden as a belt-and-braces override (same
+         specificity as the PEEK block, later in the stylesheet, so it
+         wins). Auto-rotate (6s), dots, Prev/Next arrows and swipe are
+         untouched; the base hidden state (visibility:hidden, opacity:0)
+         already hides every non-active slide. */
+      .hero-carousel{padding:0}
+      .hero-slide{margin:0;transform:none}
+      .hero-slide.peek-next,.hero-slide.peek-prev{transform:none;visibility:hidden;opacity:0;pointer-events:none}
+      /* ============ FINAL 18 — hero/results fit on the phone (2026-11-29) ============
+         User order (Next task 3): on his phone the results heading is in
+         view but the buttons below it are cut off at the fold — the
+         section below is already peeking in. Measured at 360x640: strip
+         27 + header 73 + carousel 499 = 599, hero buttons end at 697,
+         viewport 640 — 57px over. The hero itself is only 98px tall, so
+         the saving comes from the carousel's two tallest slides (the
+         next-draw preview, 499, and the results slide, 494) plus a
+         smaller hero heading. Mobile-only (max-width 760px); desktop
+         and laptop are untouched. Content, numbers, prizes and colours
+         are identical — spacing/sizes only. */
+      @media (max-width:760px){
+        .hero h1{font-size:clamp(.95rem,4.6vw,1.2rem);line-height:1.1}
+        .hero-slide.hc-uae .hc-uae-wrap{padding:10px 16px 18px}
+        .hc-uae-badge{padding:4px 8px}
+        .hc-uae-badge b{font-size:1.15rem}
+        .hc-uae-badge-big b{font-size:1.55rem}
+        .hc-uae-badge i{font-size:.58rem}
+        .hc-uae-cal{padding:6px 8px 8px}
+        .hc-uae-cal-grid span{height:18px}
+        .hc-res-sky{height:28px}
+        .hc-res-banner{font-size:.82rem;padding:8px 14px;line-height:1.25}
+        .hc-res-wins{gap:6px}
+        .hc-res-win{padding:10px 10px 12px}
+        .hc-res-win .rw-tier{font-size:.6rem}
+        .hc-res-win .rw-prize{font-size:clamp(.9rem,4.2vw,1.05rem)}
+      }
+      /* ============ FINAL 19 — games slide readable + LET'S PLAY visible (2026-11-29) ============
+         User order (Next task 5): the games-slide writing can't be read
+         and LET'S PLAY can't be seen. Measured: with cover at 30% 18%
+         the desktop window shows image rows 0.055–0.745 — the gold pill
+         lives at y 0.78–0.89, so it was cropped out entirely, and the
+         sub-line sat on the woman's hair. cover can never show both
+         faces (x 0.23–0.54) and the pill (x 0.75–0.96) together at
+         these slide aspects, so the photo is now contain (the whole
+         photo is visible: both faces, logo, pill) on the cream slide,
+         with a soft light halo behind the centred text block for
+         legibility. The photo stays clearly visible around the halo. */
+      .hero-slide.hc-app{background:
+        linear-gradient(180deg,rgba(255,253,245,.38),rgba(255,253,245,.25) 50%,rgba(255,253,245,.38)),
+        url("couple-celebration.png") center/contain no-repeat}
+      .hero-slide.hc-app .wrap{
+        background:radial-gradient(ellipse 62% 60% at 50% 48%, rgba(255,253,245,.94), rgba(255,253,245,.78) 55%, rgba(255,253,245,0) 80%);
+        border-radius:28px}
+      /* mobile: raise the photo (35% instead of centre) so the baked-in
+         LET'S PLAY pill sits clear above the Free Download button —
+         at centre the button covered the pill's top-left corner */
+      @media (max-width:760px){
+        /* stacked layout: photo on top, text block at the bottom —
+           at any single background position the centred text block
+           crossed the logo/pill (pill 347–371 vs buttons 362–404) and
+           the faces' chins. Photo at 0% (top) + flex-end puts the
+           whole photo (faces, logo, pill) clear above the text. */
+        .hero-slide.hc-app{justify-content:flex-end;
+          background:
+          linear-gradient(180deg,rgba(255,253,245,.38),rgba(255,253,245,.25) 50%,rgba(255,253,245,.38)),
+          url("couple-celebration.png") center 0%/contain no-repeat}
+        .hero-slide.hc-app .wrap{padding:12px 20px 24px}
+      }
+      /* ============ FINAL 20 — rose-gold briefcase on the live results slide (2026-11-29) ============
+         User order (Next task 6): put the rose-gold briefcase picture on
+         the results slide. Same treatment as the demo's results slide:
+         briefcase-rosegold.png (portrait 1122x1402) at center 35%/cover
+         under the same light cream wash (.82), so the photo shows
+         through softly — art-deco fan, suitcase lid, flying banknotes —
+         while the red banner and white chips stay crisp. The gold
+         skyline SVG is kept. Content, numbers and prizes are identical. */
+      .hero-slide.hc-results{background:
+        linear-gradient(180deg,rgba(255,253,245,.82),rgba(255,239,208,.82)),
+        url("briefcase-rosegold.png") center 35%/cover no-repeat}
     </style>
   </head>
   <body>
@@ -2067,10 +2167,10 @@
         <div class="hero-slide hc-banner active" data-slide="0" aria-hidden="false">
           <a class="hc-banner-link" href="https://morshedsarwar00-a11y.github.io/wini99-flutter/" target="_blank" rel="noopener" aria-label="Play the wini99 number game — pick 1-10 for 9.5x, 000-999 for 950x">
             <img class="hc-banner-poster" src="jackpot-banner.jpg" alt="The Multiplier Jackpot — choose 1 to 10 for 9.5x or 000 to 999 for 950x. Jackpot winner, 950x multiplier.">
-            <span class="hc-model"><img src="model-fast-games.webp" alt="wini99 Fast Games hostess with gold coins, red envelopes and prizes"></span>
+            <span class="hc-model"><img src="model-fast-games.webp" alt="wini99 Fast Games hostess with gold coins, red envelopes and prizes"><span class="hc-model-label" id="hcModelLabel">Next Draw · 1 Dec 2026 · 2:30 PM AST</span></span>
           </a>
         </div>
-        <div class="hero-slide hc-uae peek-next" data-slide="1" aria-hidden="true">
+        <div class="hero-slide hc-uae" data-slide="1" aria-hidden="true">
           <div class="wrap hc-uae-wrap">
             <div class="hc-uae-left">
               <span class="hc-uae-eyebrow">Next Draw</span>
@@ -2113,7 +2213,7 @@
             <div class="hc-res-wins" id="hcResWins"></div>
           </div>
         </div>
-        <div class="hero-slide hc-alt hc-app peek-prev" data-slide="3" aria-hidden="true">
+        <div class="hero-slide hc-alt hc-app" data-slide="3" aria-hidden="true">
           <div class="wrap">
             <span class="kicker">wini99 app · Free</span>
             <h2 class="hc-title">Single <b>1–10</b> · 9.5x<br>Triple <b>000–999</b> · 950x</h2>
@@ -3472,6 +3572,7 @@
         var bigDate = document.getElementById("bigCdDate");
         var dateFmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Qatar", weekday: "long", day: "numeric", month: "long", year: "numeric" });
         var shortFmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Qatar", day: "numeric", month: "long", year: "numeric" });
+        var shortMonFmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Qatar", day: "numeric", month: "short", year: "numeric" }); /* for the small model label — keeps it one line */
         var timeFmt = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Qatar", hour: "numeric", minute: "2-digit", hour12: true });
         var revealedFor = 0;
         /* Countdown window: how long before the draw the live HH:MM:SS countdown
@@ -3784,6 +3885,8 @@
           bigDate.textContent = dateFmt.format(target) + " · " + timeStr;
           var hcClock = document.getElementById("hcClock");
           if (hcClock) hcClock.textContent = timeFmt.format(target).toUpperCase();
+          var hcModelLabel = document.getElementById("hcModelLabel");
+          if (hcModelLabel) hcModelLabel.textContent = "Next Draw · " + shortMonFmt.format(target) + " · " + timeFmt.format(target).toUpperCase() + " AST";
           var hcNextDate = document.getElementById("hcNextDate");
           if (hcNextDate) hcNextDate.textContent = shortFmt.format(target);
           var hcNextSub = document.getElementById("hcNextSub");
@@ -3837,8 +3940,6 @@
           i = (n + slides.length) % slides.length;
           slides.forEach(function(s, k){
             s.classList.toggle("active", k === i);
-            s.classList.toggle("peek-next", k === (i + 1) % slides.length);
-            s.classList.toggle("peek-prev", k === (i - 1 + slides.length) % slides.length);
             s.setAttribute("aria-hidden", k === i ? "false" : "true");
           });
           dots.forEach(function(d, k){
