@@ -611,12 +611,15 @@
          Style follows the UAE winners reference: WIN star badge on
          top, masked name, big green amount, tier + game + date.
          Cards are rendered by renderWinners() from the WINNERS list
-         (Super Admin panel is the source). Horizontal scroll on all
-         sizes; swipe on mobile. */
+         (Super Admin panel is the source). The strip GLIDES on its
+         own (marquee, 2026-11-28): two identical copies of the cards
+         scroll sideways at 60px/s and loop seamlessly, pausing on
+         hover/touch; manual scroll/swipe keep working. No scroll
+         snap — it would fight the glide. */
       .win-sec{flex:none;margin-top:clamp(10px,2vh,16px)}
       .win-sec h2{margin:0;font-size:clamp(.92rem, min(1.9vw, 2.7vh), 1.18rem);color:var(--tx)}
       .win-sub{margin:2px 0 8px;font-size:clamp(.72rem,1.5vh,.85rem);color:var(--tx-3)}
-      .win-strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+      .win-strip{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;-webkit-overflow-scrolling:touch;scroll-behavior:auto}
       .win-strip::-webkit-scrollbar{height:6px}
       .win-strip::-webkit-scrollbar-thumb{background:rgba(0,0,0,.25);border-radius:999px}
       .win-card{flex:0 0 208px;scroll-snap-align:start;background:var(--card);border:1px solid var(--gold-line);border-radius:14px;box-shadow:var(--shadow-sm);padding:11px 13px 12px;display:flex;flex-direction:column;gap:1px;min-width:0}
@@ -1883,6 +1886,24 @@
         .hero-slide{transition:none}
       }
 
+      /* ============ HEADER — SOLID DARK NAVY, NO PHOTO (2026-11-28) ============
+         The user asked to take the header's background picture away
+         (2026-11-28 23:49, "ei tar background picture ta tule dao"):
+         the Dubai skyline photo behind the top bar is gone. The header
+         is now solid dark navy (#0a0f1e — the page's own navy, same as
+         the base header and the app slide's deep end), so the white nav
+         text and the gold app button stay readable. The ::before photo
+         and ::after veils are switched off entirely (the photo file is
+         no longer used by the header); the brand sub goes back to its
+         dark chip with light text. Logo, nav links and the app button
+         are untouched. The results slide's gold skyline motif and
+         every other image stay exactly as they are. */
+      header.site{background:#0a0f1e;border-bottom:1px solid rgba(255,255,255,.09)}
+      header.site::before,header.site::after{display:none}
+      .brand .sub{color:#e3e3ec;background:rgba(6,6,12,.52);text-shadow:0 1px 3px rgba(0,0,0,.85)}
+      nav.main a{color:#e8e8ef;text-shadow:0 1px 5px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.9)}
+      nav.main a:hover{background:rgba(255,255,255,.12);color:#fff}
+
     </style>
   </head>
   <body>
@@ -2717,13 +2738,20 @@
         var list = sortedWinners();
         var strip = document.getElementById("winStrip");
         if (strip){
-          strip.innerHTML = list.map(function(w){
-            return "<article class=\"win-card\"><span class=\"win-badge\">★ WIN</span>" +
+          var html = list.map(function(w){
+            return "<article class=\"win-card\"><span class=\"win-badge\">\u2605 WIN</span>" +
               "<span class=\"win-name\">" + escHtml(maskName(w.name)) + "</span>" +
               "<span class=\"win-amt\">" + qr(w.prize) + "</span>" +
               "<span class=\"win-ticket\">Ticket " + escHtml(w.ticket) + "</span>" +
-              "<span class=\"win-meta\">" + escHtml(w.tier) + " · " + escHtml(w.game) + " · " + escHtml(fmtWinDate(w.date)) + "</span></article>";
+              "<span class=\"win-meta\">" + escHtml(w.tier) + " \u00b7 " + escHtml(w.game) + " \u00b7 " + escHtml(fmtWinDate(w.date)) + "</span></article>";
           }).join("");
+          /* second identical copy = the marquee's seamless loop: when
+             the scroll reaches the end of the first copy it wraps to
+             the same spot in the second copy, so the glide never jumps */
+          strip.innerHTML = html + html;
+          var cards = strip.children;
+          for (var k = list.length; k < cards.length; k++) cards[k].setAttribute("aria-hidden", "true");
+          strip.setAttribute("data-win-count", list.length);
         }
         var latest = list.length ? list[0].date : "";
         var dateEl = document.getElementById("hcResDate");
@@ -2738,6 +2766,51 @@
         }
       }
       renderWinners();
+
+      /* ---- recent winners marquee: the strip glides on its own (2026-11-28) ----
+         The user said the strip "does not move" — the cards now glide
+         sideways by themselves at a moderate readable speed (60px/s:
+         about one card every 3.7s) and loop seamlessly: the strip holds
+         two identical copies of the cards (rendered by renderWinners),
+         and when the scroll reaches the end of the first copy it wraps
+         back by exactly one copy-width, so the glide never jumps.
+         Pauses while the pointer hovers the strip, and for 2.5s after
+         any touch / drag / wheel so the user can read or swipe; manual
+         scroll and swipe keep working (the loop resumes from wherever
+         the user left it). Stays still under prefers-reduced-motion
+         and when the cards fit without scrolling. */
+      (function(){
+        var strip = document.getElementById("winStrip");
+        if (!strip) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var SPEED = 60, setW = 0, lastCount = -1, last = null, hover = false, coolUntil = 0;
+        function measure(){
+          var n = parseInt(strip.getAttribute("data-win-count") || "0", 10);
+          var cards = strip.children;
+          if (!n || cards.length < n * 2){ setW = 0; return; }
+          var a = cards[0].getBoundingClientRect(), b = cards[n].getBoundingClientRect();
+          setW = b.left - a.left;
+        }
+        function tick(ts){
+          if (last === null) last = ts;
+          var dt = Math.min(100, ts - last); last = ts;
+          if (strip.children.length !== lastCount){ lastCount = strip.children.length; measure(); }
+          if (!hover && ts >= coolUntil && setW > 0 && strip.scrollWidth > strip.clientWidth + 4){
+            strip.scrollLeft += SPEED * dt / 1000;
+            if (strip.scrollLeft >= setW) strip.scrollLeft %= setW;
+          }
+          requestAnimationFrame(tick);
+        }
+        strip.addEventListener("mouseenter", function(){ hover = true; });
+        strip.addEventListener("mouseleave", function(){ hover = false; });
+        strip.addEventListener("pointerdown", function(){ coolUntil = performance.now() + 2500; });
+        strip.addEventListener("touchstart", function(){ coolUntil = performance.now() + 2500; }, {passive:true});
+        strip.addEventListener("touchend", function(){ coolUntil = performance.now() + 2500; });
+        strip.addEventListener("wheel", function(){ coolUntil = performance.now() + 2500; }, {passive:true});
+        window.addEventListener("resize", measure);
+        measure();
+        requestAnimationFrame(tick);
+      })();
 
       /* ---- shared ticket check: one source of truth for the lower checker and the ticket modal ---- */
       function runTicketCheck(t, drawKey, out){
