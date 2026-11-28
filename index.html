@@ -1840,6 +1840,49 @@
         .hero-slide.hc-alt .wrap{gap:6px;padding:12px 20px 18px}
       }
 
+      /* ============ PEEK CARD-DECK CAROUSEL (2026-11-28) ============
+         The user pointed at a reference card deck (2026-11-28 23:44):
+         the active slide fills the box and the NEXT slide visibly
+         peeks in from the right edge, one slide after another, with
+         the previous slide peeking from the left. Mechanism only —
+         no Black Friday / iPhone / EUR content copied.
+         Each slide is inset with asymmetric side margins, so the
+         neighbouring slides have room to peek without covering the
+         active slide's text: the peek strip is the margin minus the
+         12px gap (desktop 96-12 = 84px next / 48-12 = 36px prev;
+         laptop 84-12 = 72px / 44-12 = 32px; mobile 52-10 = 42px
+         next, no left peek — the mobile slide is full-width on the
+         left). Peek slides sit slightly behind (scale .97, dimmed)
+         like a deck of cards; the active slide stays on top. The
+         off slide (neither active nor neighbour) fades out in place
+         behind the active slide. Visibility flips instantly when a
+         slide appears and only after the .5s fade when it leaves, so
+         no slide can ever be left invisible by a stalled transition
+         — the final class state always wins. */
+      .hero-slide{
+        margin:0 96px 0 48px;
+        transform:scale(.94);
+        transition:transform .5s cubic-bezier(.22,.61,.36,1),opacity .5s ease,visibility 0s linear .5s;
+      }
+      .hero-slide.active{transform:none;z-index:2;transition:transform .5s cubic-bezier(.22,.61,.36,1),opacity .5s ease,visibility 0s linear 0s}
+      .hero-slide.peek-next,.hero-slide.peek-prev{
+        visibility:visible;opacity:.94;pointer-events:none;z-index:1;
+        transition:transform .5s cubic-bezier(.22,.61,.36,1),opacity .5s ease,visibility 0s linear 0s;
+      }
+      .hero-slide.peek-next{transform:translateX(calc(100% + 12px)) scale(.97);transform-origin:left center}
+      .hero-slide.peek-prev{transform:translateX(calc(-100% - 12px)) scale(.97);transform-origin:right center}
+      @media (max-width:1246px){
+        .hero-slide{margin:0 84px 0 44px}
+      }
+      @media (max-width:760px){
+        .hero-slide{margin:0 52px 0 0}
+        .hero-slide.peek-next{transform:translateX(calc(100% + 10px)) scale(.97)}
+        .hero-slide.peek-prev{transform:translateX(calc(-100% - 10px)) scale(.97)}
+      }
+      @media (prefers-reduced-motion: reduce){
+        .hero-slide{transition:none}
+      }
+
     </style>
   </head>
   <body>
@@ -1885,7 +1928,7 @@
             <span class="hc-model"><img src="model-fast-games.webp" alt="wini99 Fast Games hostess with gold coins, red envelopes and prizes"></span>
           </a>
         </div>
-        <div class="hero-slide hc-uae" data-slide="1" aria-hidden="true">
+        <div class="hero-slide hc-uae peek-next" data-slide="1" aria-hidden="true">
           <div class="wrap hc-uae-wrap">
             <div class="hc-uae-left">
               <span class="hc-uae-eyebrow">Now Every Month</span>
@@ -1928,7 +1971,7 @@
             <div class="hc-res-wins" id="hcResWins"></div>
           </div>
         </div>
-        <div class="hero-slide hc-alt hc-app" data-slide="3" aria-hidden="true">
+        <div class="hero-slide hc-alt hc-app peek-prev" data-slide="3" aria-hidden="true">
           <div class="wrap">
             <span class="kicker">wini99 app · Free</span>
             <h2 class="hc-title">Single <b>1–10</b> · 9.5x<br>Triple <b>000–999</b> · 950x</h2>
@@ -3600,6 +3643,8 @@
           i = (n + slides.length) % slides.length;
           slides.forEach(function(s, k){
             s.classList.toggle("active", k === i);
+            s.classList.toggle("peek-next", k === (i + 1) % slides.length);
+            s.classList.toggle("peek-prev", k === (i - 1 + slides.length) % slides.length);
             s.setAttribute("aria-hidden", k === i ? "false" : "true");
           });
           dots.forEach(function(d, k){
@@ -3626,6 +3671,7 @@
           if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
           auto();
         }, {passive:true});
+        show(0);
         auto();
       })();
     </script>
