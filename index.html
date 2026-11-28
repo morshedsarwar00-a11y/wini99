@@ -1933,15 +1933,13 @@
   </head>
   <body>
 
-    <!-- ================= PAGE 1 ================= -->
-    <div class="page page1" id="top">
-      <div class="topstrip">
-        <div class="wrap">
-          <span class="next"><span class="dot" aria-hidden="true"></span> Next draw <b style="color:#fff" id="miniDrawDate">1 December 2026</b> · <span id="miniCountdown">2:30pm Qatar time</span></span>
-        </div>
+    <div class="topstrip" id="top">
+      <div class="wrap">
+        <span class="next"><span class="dot" aria-hidden="true"></span> Next draw <b style="color:#fff" id="miniDrawDate">1 December 2026</b> · <span id="miniCountdown">2:30pm Qatar time</span></span>
       </div>
+    </div>
 
-      <header class="site">
+    <header class="site">
         <div class="wrap">
           <a class="brand" href="#top" aria-label="wini99 — home">
             <img class="brand-logo" src="logo-lockup.png" alt="wini99">
@@ -1960,6 +1958,9 @@
           </nav>
         </div>
       </header>
+
+    <!-- ================= PAGE 1 ================= -->
+    <div class="page page1">
 
       <!-- Sliding hero cover (2026-11-27) — 4 slides, wini99 data only —
            no UAE brand, dates or amounts. Slide 1 (2026-11-28) is the
@@ -3706,7 +3707,7 @@
             /* waiting: static date/time only — no running countdown anywhere */
             strip.classList.add("is-waiting"); strip.classList.remove("is-live");
             labelEl.textContent = "Next Draw";
-            noteEl.textContent = shortFmt.format(target) + " · " + timeStr + " Qatar time · countdown starts " + leadShort() + " before";
+            noteEl.textContent = shortFmt.format(target) + " · " + timeFmt.format(target).toUpperCase() + " Qatar time · countdown starts " + leadShort() + " before";
             waitTime.textContent = timeStr;
             if (waitSub) waitSub.textContent = "Countdown starts " + leadShort() + " before";
             mini.textContent = timeFmt.format(target) + " Qatar time";
