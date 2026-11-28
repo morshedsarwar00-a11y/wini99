@@ -4044,7 +4044,7 @@
         function auto(){
           stop();
           if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-          timer = setInterval(function(){ show(i + 1); }, 6000);
+          timer = setInterval(function(){ show(i + 1); }, 4000);
         }
         function stop(){ if (timer){ clearInterval(timer); timer = null; } }
         if (prev) prev.addEventListener("click", function(){ stop(); show(i - 1); auto(); });
