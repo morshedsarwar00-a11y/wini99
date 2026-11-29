@@ -156,8 +156,14 @@
       .btn-outline-w{border-color:rgba(255,255,255,.75);color:#fff;background:transparent}
       .btn-outline-w:hover{background:rgba(255,255,255,.14)}
       .btn-app{margin-left:8px;flex:none}
+      /* FINAL 28 (2026-11-30) — Super Admin button in the header too:
+         the footer link was too hard to find, so the Draw Controls now
+         open from the header as well (same openSa panel). Class "keep"
+         keeps it visible on phones (nav links hide below 1020px). */
+      .sa-top{margin-left:8px;flex:none;background:transparent;border:1px solid rgba(11,18,32,.3);color:#0b1220;font:inherit;font-weight:700;font-size:.9rem;padding:9px 14px;border-radius:999px;min-height:42px;cursor:pointer}
+      .sa-top:hover{background:rgba(212,175,55,.18);color:#0b1220}
       @media (max-width:1020px){ nav.main a:not(.keep){display:none} }
-      @media (max-width:560px){ .brand .sub{font-size:.5rem;letter-spacing:.16em} .btn-app{padding:0 13px;font-size:.85rem} .cta-extra{display:none} }
+      @media (max-width:560px){ .brand .sub{font-size:.5rem;letter-spacing:.16em} .btn-app{padding:0 13px;font-size:.85rem} .sa-top{padding:9px 10px;font-size:.85rem;min-height:38px} .cta-extra{display:none} }
 
       .page1{height:auto;min-height:100vh;min-height:100dvh}
 
@@ -2384,6 +2390,7 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14 7.8 9.8M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Open wini99 app
             </a>
+            <button class="sa-top keep" id="saOpenTop" type="button">Super Admin</button>
           </nav>
         </div>
       </header>
@@ -3985,6 +3992,7 @@
           if (saLastFocus && saLastFocus.focus) saLastFocus.focus({ preventScroll: true });
         }
         document.getElementById("saOpen").addEventListener("click", openSa);
+        document.getElementById("saOpenTop").addEventListener("click", openSa);
         document.getElementById("saClose").addEventListener("click", closeSa);
         document.getElementById("saClose2").addEventListener("click", closeSa);
         saPanel.addEventListener("click", function(ev){ if (ev.target === saPanel) closeSa(); });
