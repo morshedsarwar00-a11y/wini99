@@ -2317,6 +2317,26 @@
         .hc-today-card{gap:6px;padding:8px 16px 10px}
         .hc-today-games{gap:10px}
       }
+
+      /* ============ FINAL 26 — slide 7 trophy photo (2026-11-29) ============
+         User: "ঐ টা বাদ দিয়ে সেই পেজ হবে এই টা" + "হুবো হুব এটাই হবে" —
+         drop the blue trio photo (banknotes, no trophy); slide 7's photo
+         must be the trophy photo from the user's own reference screenshot
+         (three people + gold trophy, purple, confetti), cropped to its
+         exact banner box (33,446)-(818,762) = 785x316 and saved as
+         celebration-trophy.webp with the reference's rounded corners
+         baked into the alpha (radius 30). Presented like the reference:
+         a full rounded-corner banner above the dark card (separate image,
+         gap above the card), faces + trophy fully visible, never cropped.
+         background-size contain + aspect-ratio keep the whole photo in
+         frame on every size; lazy .bg-on behaviour unchanged. Everything
+         else on slide 7 stays as-is (Batch, title, date, balls, cards,
+         recent row, 2nd Prize QR 200,000). */
+      .hero-slide.hc-today.bg-on .hc-today-photo{background-image:url("celebration-trophy.webp");background-size:contain;background-position:center;background-repeat:no-repeat}
+      .hc-today-photo{margin:12px 16px 6px;border-radius:14px}
+      @media (max-width:760px){
+        .hc-today-photo{height:auto;aspect-ratio:785/316;margin:10px 12px 8px}
+      }
     </style>
   </head>
   <body>
