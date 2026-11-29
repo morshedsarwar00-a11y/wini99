@@ -2337,6 +2337,27 @@
       @media (max-width:760px){
         .hc-today-photo{height:auto;aspect-ratio:785/316;margin:10px 12px 8px}
       }
+      /* ============ FINAL 27 — per-slide carousel height (2026-11-29) ============
+         User order 14:49 (phone screenshots of www): "এত ফাকা রেখে নিচে
+         নামিয়ে দিয়েছো কেন? আগের টাই ঠিক ছিল" — BIG empty gaps on slides
+         1 + 4. Cause (measured at 390x844): all 7 slides share one grid
+         cell, so the box is the TALLEST slide's height (slide 7, 611px)
+         and the shorter slides stretch inside it — slide 1's content
+         centred with 91px empty above + below; slide 4's text (flex-end)
+         left a 178px empty band under its top-anchored photo. Fix:
+         (1) non-active slides leave the flow (position:absolute), so they
+         no longer size the shared track — an explicit height alone does
+         NOT work (measured: forcing 440px left the slides at 611px, the
+         grid's min-content floor); (2) JS in show() sets the carousel to
+         the height the ACTIVE slide needs — slide 1's height for slides
+         1–6 (428px mobile; that IS the compact pre-v2 box the user
+         approved, and slide 3's 435px / slide 4's 432px are covered by
+         taking the max), slide 7 keeps its own 611px. Height animates
+         .45s so rotation is smooth, not jumpy. Auto-rotate (4s), dots,
+         hover-pause, swipe and lazy .bg-on are untouched. */
+      .hero-carousel{transition:height .45s ease}
+      .hero-slide:not(.active){position:absolute;inset:0}
+      @media (prefers-reduced-motion: reduce){.hero-carousel{transition:none}}
     </style>
   </head>
   <body>
@@ -4278,6 +4299,43 @@
         var prev = car.querySelector(".hc-prev");
         var next = car.querySelector(".hc-next");
         var i = 0, timer = null, tx = null;
+        /* FINAL 27 — per-slide carousel height: the box follows the active
+           slide (see CSS note). natH measures a slide's own content height
+           (first child top -> last child bottom + padding); slide 4's photo
+           is a background, so its height is the contain photo (carousel
+           width / 1672x941 aspect) + the text wrap. Slides 1-6 share slide
+           1's height (the compact pre-v2 box); slide 7 keeps its own. */
+        var COUPLE_AR = 1672 / 941; /* couple-celebration.webp (slide 4 photo) */
+        var firstSync = true;
+        function natH(s){
+          var kids = s.children, cs = getComputedStyle(s);
+          if(!kids.length) return s.offsetHeight;
+          var top = kids[0].getBoundingClientRect().top;
+          var bot = kids[kids.length - 1].getBoundingClientRect().bottom;
+          return Math.ceil(bot - top + parseFloat(cs.paddingTop || 0) + parseFloat(cs.paddingBottom || 0));
+        }
+        function needH(k){
+          var s = slides[k];
+          if(k === slides.length - 1) return natH(s);
+          if(s.classList.contains("hc-app") && window.innerWidth <= 760){
+            var w = s.querySelector(".wrap");
+            return Math.ceil(car.clientWidth / COUPLE_AR + (w ? w.offsetHeight : 0));
+          }
+          return Math.max(natH(slides[0]), natH(s));
+        }
+        function syncH(){
+          var h = needH(i);
+          if(h <= 0) return;
+          if(firstSync){
+            firstSync = false;
+            car.style.transition = "none";
+            car.style.height = h + "px";
+            void car.offsetHeight;
+            car.style.transition = "";
+          } else {
+            car.style.height = h + "px";
+          }
+        }
         /* PERF (2026-11-29): lazy slide photos — the active slide and the
            next one get .bg-on (their photo layer, see CSS); the rest fetch
            nothing until they are about to show, so first paint stays light. */
@@ -4297,6 +4355,7 @@
             d.classList.toggle("active", k === i);
             d.setAttribute("aria-selected", k === i ? "true" : "false");
           });
+          syncH(); /* FINAL 27 — box follows the active slide */
         }
         function auto(){
           stop();
@@ -4317,6 +4376,13 @@
           if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
           auto();
         }, {passive:true});
+        /* FINAL 27 — re-measure when layout inputs change (images/fonts/
+           viewport), so the box never clips or gaps after a late load. */
+        var rsT = null;
+        window.addEventListener("resize", function(){ if(rsT) clearTimeout(rsT); rsT = setTimeout(syncH, 150); });
+        window.addEventListener("load", syncH);
+        if(document.fonts && document.fonts.ready) document.fonts.ready.then(syncH);
+        car.querySelectorAll("img").forEach(function(im){ if(!im.complete) im.addEventListener("load", syncH); });
         show(0);
         auto();
       })();
