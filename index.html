@@ -2210,6 +2210,48 @@
       @media (min-width:761px) and (max-width:1400px){
         .hc-model-label{white-space:normal;line-height:1.35}
       }
+      /* ============ FINAL 23 — "Today's winning numbers" carousel slide 7 (2026-11-29) ============
+         User order (08:42): the wini99 app's "Today's winning numbers" page
+         joins the live carousel as slide 7, rotating after the 6 existing
+         slides. Dark purple card like the screenshot: celebration trio photo
+         strip on top (celebration-trio-blue.webp — dark background matches
+         the purple card; neither trio photo is the screenshot's trophy
+         photo), green-dot Batch pill, big title, date line, two game cards
+         (Single purple ball 9x, Triple gold balls 720x/900x), and a
+         "Recent draw results & next draw" row linking to #results. The
+         whole slide links to the Flutter app like slide 1. Multipliers
+         stay 9x / 720x / 900x (live settings baseline) — slide 4's
+         9.5x/950x text untouched. Photo is lazy via the shared .bg-on
+         mechanism (loadBg in show()). Heights are clamped so the slide
+         never exceeds slide 1's box: photo strip + compact card at
+         1246x522, stacked games on mobile. */
+      .hero-slide.hc-today{padding:0;background:linear-gradient(180deg,#2a0a4d 0%,#1c0533 100%)}
+      .hc-today-link{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;width:100%;text-decoration:none;color:#fff}
+      .hc-today-photo{display:block;flex:none;height:clamp(64px,17vh,150px);
+        background:linear-gradient(180deg,#241040,#1c0533)}
+      .hero-slide.hc-today.bg-on .hc-today-photo{background:url("celebration-trio-blue.webp") center 22%/cover no-repeat}
+      .hc-today-card{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(4px,.9vh,8px);padding:clamp(8px,1.6vh,14px) clamp(14px,3vw,40px) clamp(10px,1.8vh,16px)}
+      .hc-today-batch{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 14px;font-family:var(--mono);font-size:clamp(.72rem,1.6vh,.85rem);font-weight:700;letter-spacing:.04em;color:#fff}
+      .hc-today-batch i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e}
+      .hc-today-title{font-family:var(--display);font-weight:400;font-size:clamp(1.45rem,3.6vw,2.5rem);line-height:1.05;color:#fff;margin:0}
+      .hc-today-date{font-family:var(--mono);font-size:clamp(.8rem,1.9vh,1rem);font-weight:700;letter-spacing:.05em;color:#d8b4fe;margin:0}
+      .hc-today-games{display:flex;gap:clamp(10px,1.6vw,16px);width:100%;max-width:880px}
+      .hc-today-game{flex:1 1 0;min-width:0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:clamp(8px,1.8vh,14px) 10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+      .hc-today-gname{font-weight:800;font-size:clamp(.92rem,2vw,1.15rem);color:#fff}
+      .hc-today-gsub{font-size:clamp(.72rem,1.6vh,.85rem);color:#d8b4fe}
+      .hc-today-balls{display:flex;gap:clamp(8px,1.4vw,14px);margin-top:clamp(4px,1vh,8px)}
+      .hc-today-ball{display:inline-flex;align-items:center;justify-content:center;width:clamp(44px,8.5vh,62px);height:clamp(44px,8.5vh,62px);border-radius:50%;font-family:var(--display);font-size:clamp(1.5rem,3.6vh,2rem);line-height:1}
+      .hc-today-ball-purple{background:radial-gradient(circle at 32% 28%,#e879f9,#a21caf 55%,#701a75);color:#fff;border:2px solid rgba(255,255,255,.4);box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 -4px 8px rgba(0,0,0,.25)}
+      .hc-today-ball-gold{background:radial-gradient(circle at 32% 28%,#fef08a,#fbbf24 55%,#b45309);color:#1c1005;border:2px solid rgba(255,255,255,.45);box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 -4px 8px rgba(0,0,0,.25)}
+      .hc-today-recent{flex:none;display:block;text-align:center;font-weight:800;font-size:clamp(.9rem,2vw,1.15rem);color:#fff;text-decoration:none;padding:0 16px clamp(26px,4vh,34px)}
+      .sa-field-wide input{width:260px;text-align:left;padding:0 10px;font-size:.95rem}
+      @media (max-width:760px){
+        .hc-today-photo{height:52px}
+        .hc-today-games{flex-direction:column;gap:8px;max-width:420px}
+        .hc-today-game{padding:6px 10px}
+        .hc-today-ball{width:38px;height:38px;font-size:1.3rem}
+        .hc-today-card{gap:5px;padding:8px 16px 10px}
+      }
     </style>
   </head>
   <body>
@@ -2331,6 +2373,30 @@
             <a class="btn btn-gold" href="https://morshedsarwar00-a11y.github.io/wini99-flutter/" target="_blank" rel="noopener">Play Now</a>
           </div>
         </div>
+        <!-- Slide 7 — Today's winning numbers (Single / Triple), dark purple card from the wini99 app results page (2026-11-29) -->
+        <div class="hero-slide hc-today" data-slide="6" aria-hidden="true">
+          <a class="hc-today-link" href="https://morshedsarwar00-a11y.github.io/wini99-flutter/" target="_blank" rel="noopener" aria-label="Today's winning numbers — open the wini99 app">
+            <span class="hc-today-photo" role="img" aria-label="Winners celebrating with a gold trophy"></span>
+            <span class="hc-today-card">
+              <span class="hc-today-batch"><i aria-hidden="true"></i>Batch&nbsp;<b id="hcTodayBatch">1004880</b></span>
+              <span class="hc-today-title">Today&rsquo;s winning numbers</span>
+              <span class="hc-today-date" id="hcTodayDate">29 Nov 2026, 8:00 PM</span>
+              <span class="hc-today-games">
+                <span class="hc-today-game">
+                  <span class="hc-today-gname">10-Number game</span>
+                  <span class="hc-today-gsub">Winning digit &middot; 9x</span>
+                  <span class="hc-today-balls"><span class="hc-today-ball hc-today-ball-purple" id="hcTodaySingle">7</span></span>
+                </span>
+                <span class="hc-today-game">
+                  <span class="hc-today-gname">Triple Number (3D) game</span>
+                  <span class="hc-today-gsub">Winning number &middot; 720x / 900x</span>
+                  <span class="hc-today-balls" id="hcTodayTriple"><span class="hc-today-ball hc-today-ball-gold">2</span><span class="hc-today-ball hc-today-ball-gold">5</span><span class="hc-today-ball hc-today-ball-gold">7</span></span>
+                </span>
+              </span>
+            </span>
+          </a>
+          <a class="hc-today-recent" href="#results">Recent draw results &amp; next draw&nbsp;&rarr;</a>
+        </div>
         <button class="hc-prev" type="button" aria-label="Previous slide">‹</button>
         <button class="hc-next" type="button" aria-label="Next slide">›</button>
         <div class="hc-dots" role="tablist" aria-label="Hero slides">
@@ -2340,6 +2406,7 @@
           <button class="hc-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 4"></button>
           <button class="hc-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 5"></button>
           <button class="hc-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 6"></button>
+          <button class="hc-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 7"></button>
         </div>
       </div>
 
@@ -2921,6 +2988,34 @@
             <button class="btn btn-gold" id="saWinSet" type="button">Save Winners</button>
           </div>
           <p class="sa-msg" id="saWinMsg" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="sa-section">
+          <h3><span class="sa-num">6</span>Today's Winning Numbers (Single / Triple)</h3>
+          <p class="sa-note">Shown on carousel slide 7 — the "Today's winning numbers" slide. Batch, draw date &amp; time, Single digit and Triple number all follow this panel (this browser session only).</p>
+          <p class="sa-current">Current: Batch <b id="saTodayCurrent">1004880</b> · <b id="saTodayDateCurrent">29 Nov 2026, 8:00 PM</b> · Single <b id="saTodaySingleCurrent">7</b> · Triple <b id="saTodayTripleCurrent">257</b></p>
+          <div class="sa-form">
+            <div class="sa-field">
+              <label for="saTodayBatch">Batch number</label>
+              <input id="saTodayBatch" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="1004880" />
+            </div>
+            <div class="sa-field sa-field-wide">
+              <label for="saTodayDate">Draw date &amp; time</label>
+              <input id="saTodayDate" type="text" autocomplete="off" maxlength="40" placeholder="29 Nov 2026, 8:00 PM" />
+            </div>
+          </div>
+          <div class="sa-form">
+            <div class="sa-field">
+              <label for="saTodaySingle">Single digit (0–9)</label>
+              <input id="saTodaySingle" type="text" inputmode="numeric" autocomplete="off" maxlength="1" placeholder="7" />
+            </div>
+            <div class="sa-field">
+              <label for="saTodayTriple">Triple number (000–999)</label>
+              <input id="saTodayTriple" type="text" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="257" />
+            </div>
+            <button class="btn btn-gold" id="saTodaySet" type="button">Save Today's Numbers</button>
+          </div>
+          <p class="sa-msg" id="saTodayMsg" role="status" aria-live="polite"></p>
         </div>
 
         <div class="modal-actions">
@@ -3771,6 +3866,9 @@
           if (saResCur) saResCur.textContent = DRAWS["2026-11-01"].first;
           var saResMsg = document.getElementById("saResultMsg");
           if (saResMsg) saResMsg.textContent = "";
+          refreshTodayInputs();
+          var saTodayMsg = document.getElementById("saTodayMsg");
+          if (saTodayMsg) saTodayMsg.textContent = "";
           saMsg.textContent = "";
           saCdMsg.textContent = "";
           saPanel.hidden = false;
@@ -3865,6 +3963,53 @@
           if (!/^\d{6}$/.test(v)){ msg.textContent = "Enter a full 6-digit number (000000–999999)."; return; }
           applyResult(v);
           msg.textContent = "Saved — the latest result is now " + v + " everywhere on this page (Results, ticket checker, draw preview, winners).";
+        });
+        /* ---------- Super Admin: Today's Winning Numbers (carousel slide 7) ----------
+           Single source of truth for slide 7: Batch, draw date & time,
+           Single winning digit and Triple winning number. Invalid input
+           changes nothing — the panel message explains what is wrong. */
+        var TODAY = { batch: "1004880", date: "29 Nov 2026, 8:00 PM", single: "7", triple: "257" };
+        function refreshTodayInputs(){
+          var b = document.getElementById("saTodayBatch");
+          if (b && document.activeElement !== b) b.value = TODAY.batch;
+          var d = document.getElementById("saTodayDate");
+          if (d && document.activeElement !== d) d.value = TODAY.date;
+          var s = document.getElementById("saTodaySingle");
+          if (s && document.activeElement !== s) s.value = TODAY.single;
+          var t = document.getElementById("saTodayTriple");
+          if (t && document.activeElement !== t) t.value = TODAY.triple;
+        }
+        function applyToday(){
+          var b = document.getElementById("hcTodayBatch");
+          if (b) b.textContent = TODAY.batch;
+          var d = document.getElementById("hcTodayDate");
+          if (d) d.textContent = TODAY.date;
+          var s = document.getElementById("hcTodaySingle");
+          if (s) s.textContent = TODAY.single;
+          var tb = document.querySelectorAll("#hcTodayTriple .hc-today-ball");
+          TODAY.triple.split("").forEach(function(digit, i){ if (tb[i]) tb[i].textContent = digit; });
+          var cb = document.getElementById("saTodayCurrent");
+          if (cb) cb.textContent = TODAY.batch;
+          var cd = document.getElementById("saTodayDateCurrent");
+          if (cd) cd.textContent = TODAY.date;
+          var cs = document.getElementById("saTodaySingleCurrent");
+          if (cs) cs.textContent = TODAY.single;
+          var ct = document.getElementById("saTodayTripleCurrent");
+          if (ct) ct.textContent = TODAY.triple;
+        }
+        document.getElementById("saTodaySet").addEventListener("click", function(){
+          var msg = document.getElementById("saTodayMsg");
+          var batch = (document.getElementById("saTodayBatch").value || "").trim();
+          var date = (document.getElementById("saTodayDate").value || "").trim();
+          var single = (document.getElementById("saTodaySingle").value || "").trim();
+          var triple = (document.getElementById("saTodayTriple").value || "").trim();
+          if (!/^\d+$/.test(batch)){ msg.textContent = "Batch must be digits only."; return; }
+          if (!date){ msg.textContent = "Enter a draw date & time."; return; }
+          if (!/^[0-9]$/.test(single)){ msg.textContent = "Single must be one digit (0–9)."; return; }
+          if (!/^\d{3}$/.test(triple)){ msg.textContent = "Triple must be 3 digits (000–999)."; return; }
+          TODAY = { batch: batch, date: date, single: single, triple: triple };
+          applyToday();
+          msg.textContent = "Saved — slide 7 now shows Batch " + batch + " · " + date + " · Single " + single + " · Triple " + triple + ".";
         });
         /* ---------- Super Admin: Winners editor (section 5) ----------
            One row per winner (max 20): name, ticket, prize (QR), tier,
@@ -4039,7 +4184,7 @@
         tick();
         setInterval(tick, 1000);
       })();
-      /* ---- sliding hero cover: 6 slides, auto-rotate, dots + arrows + touch swipe ---- */
+      /* ---- sliding hero cover: 7 slides, auto-rotate, dots + arrows + touch swipe ---- */
       (function(){
         var car = document.getElementById("heroCarousel");
         if (!car) return;
