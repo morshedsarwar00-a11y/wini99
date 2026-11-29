@@ -1942,7 +1942,7 @@
       nav.main a:hover{background:rgba(255,255,255,.12);color:#fff}
 
       /* ============ COVER PHOTO + PREMIUM POLISH (2026-11-28) ============
-         COVER PHOTO: the banner poster (jackpot-banner.jpg) sits behind the
+         COVER PHOTO: the banner poster (jackpot-banner.webp) sits behind the
          slides as a blurred, darkened backdrop, so the slides' empty solid
          bands show the poster instead of plain colour. Slides 2-4 use
          translucent backgrounds (see .hc-uae/.hc-results/.hc-app above);
@@ -1952,7 +1952,7 @@
          only shadows, gradients and colours change (no padding, margin or
          font-size changes), so the one-viewport cover fit and the
          carousel heights do not move. ============================== */
-      .hero-carousel::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url("jackpot-banner.jpg") center 38%/cover no-repeat;filter:blur(16px) brightness(.58) saturate(1.05);transform:scale(1.12)}
+      .hero-carousel::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url("jackpot-banner.webp") center 38%/cover no-repeat;filter:blur(16px) brightness(.58) saturate(1.05);transform:scale(1.12)}
       .btn-gold{background-image:linear-gradient(180deg,#ffe9a8,#ffd34d 42%,#f6b41e 68%,#d99a06);box-shadow:0 10px 26px rgba(217,154,6,.5),inset 0 1px 0 rgba(255,255,255,.7)}
       .btn-gold:hover{background-image:linear-gradient(180deg,#fff3c4,#ffe27a 45%,#ffd34d 70%,#e8a90c)}
       .btn-red{box-shadow:0 10px 26px rgba(228,2,45,.5),inset 0 1px 0 rgba(255,255,255,.35)}
@@ -1989,8 +1989,7 @@
          under a light cream veil so the dark text reads; the couple,
          the baked-in logo and the LET'S PLAY pill stay visible */
       .hero-slide.hc-app{background:
-        linear-gradient(180deg,rgba(255,253,245,.5),rgba(255,253,245,.35) 50%,rgba(255,253,245,.5)),
-        url("couple-celebration.png") 30% 18%/cover no-repeat}
+        linear-gradient(180deg,rgba(255,253,245,.5),rgba(255,253,245,.35) 50%,rgba(255,253,245,.5))}
       .hero-slide.hc-app .hc-title{color:#0b1220}
       .hero-slide.hc-app .hc-title b{color:#c78a06}
       .hero-slide.hc-app .hc-sub{color:#1b2436}
@@ -2093,8 +2092,14 @@
          with a soft light halo behind the centred text block for
          legibility. The photo stays clearly visible around the halo. */
       .hero-slide.hc-app{background:
+        linear-gradient(180deg,rgba(255,253,245,.38),rgba(255,253,245,.25) 50%,rgba(255,253,245,.38))}
+      /* PERF (2026-11-29) — lazy slide photos: the photo layer lives only
+         on .bg-on, added by loadBg() in the carousel script for the active
+         slide and the next one. Without it the slide shows just its wash
+         (never blank), and the photo is never fetched upfront. */
+      .hero-slide.hc-app.bg-on{background:
         linear-gradient(180deg,rgba(255,253,245,.38),rgba(255,253,245,.25) 50%,rgba(255,253,245,.38)),
-        url("couple-celebration.png") center/contain no-repeat}
+        url("couple-celebration.webp") center/contain no-repeat}
       .hero-slide.hc-app .wrap{
         background:radial-gradient(ellipse 62% 60% at 50% 48%, rgba(255,253,245,.94), rgba(255,253,245,.78) 55%, rgba(255,253,245,0) 80%);
         border-radius:28px}
@@ -2109,21 +2114,25 @@
            whole photo (faces, logo, pill) clear above the text. */
         .hero-slide.hc-app{justify-content:flex-end;
           background:
+          linear-gradient(180deg,rgba(255,253,245,.38),rgba(255,253,245,.25) 50%,rgba(255,253,245,.38))}
+        .hero-slide.hc-app.bg-on{background:
           linear-gradient(180deg,rgba(255,253,245,.38),rgba(255,253,245,.25) 50%,rgba(255,253,245,.38)),
-          url("couple-celebration.png") center 0%/contain no-repeat}
+          url("couple-celebration.webp") center 0%/contain no-repeat}
         .hero-slide.hc-app .wrap{padding:12px 20px 24px}
       }
       /* ============ FINAL 20 — rose-gold briefcase on the live results slide (2026-11-29) ============
          User order (Next task 6): put the rose-gold briefcase picture on
          the results slide. Same treatment as the cover preview's results slide:
-         briefcase-rosegold.png (portrait 1122x1402) at center 35%/cover
+         briefcase-rosegold.webp (portrait 1122x1402, WebP since PERF 2026-11-29) at center 35%/cover
          under the same light cream wash (.82), so the photo shows
          through softly — art-deco fan, suitcase lid, flying banknotes —
          while the red banner and white chips stay crisp. The gold
          skyline SVG is kept. Content, numbers and prizes are identical. */
       .hero-slide.hc-results{background:
+        linear-gradient(180deg,rgba(255,253,245,.82),rgba(255,239,208,.82))}
+      .hero-slide.hc-results.bg-on{background:
         linear-gradient(180deg,rgba(255,253,245,.82),rgba(255,239,208,.82)),
-        url("briefcase-rosegold.png") center 35%/cover no-repeat}
+        url("briefcase-rosegold.webp") center 35%/cover no-repeat}
       /* ============ FINAL 21 — celebration trio slides on the live carousel (2026-11-29) ============
          User order ("live page e dao"): the cover preview's slides 6-7 join
          the live carousel as slides 5-6, after the games slide. Same markup,
@@ -2147,15 +2156,24 @@
       .hero-slide.hc-celeb .kicker{color:#ffe9a8;text-shadow:0 2px 8px rgba(0,0,0,.6)}
       .hero-slide.hc-celeb-gold{
         background:
+          linear-gradient(180deg, rgba(14,3,6,0) 40%, rgba(14,3,6,.48) 75%, rgba(14,3,6,.6) 100%);
+      }
+      .hero-slide.hc-celeb-gold.bg-on{
+        background:
           linear-gradient(180deg, rgba(14,3,6,0) 40%, rgba(14,3,6,.48) 75%, rgba(14,3,6,.6) 100%),
-          url("celebration-trio-gold.png") center 30%/cover no-repeat;
+          url("celebration-trio-gold.webp") center 30%/cover no-repeat;
       }
       .hero-slide.hc-celeb-gold .wrap{align-items:flex-start;text-align:left;max-width:760px;margin:0;padding-bottom:14px}
       .hero-slide.hc-celeb-blue{
         background:
           linear-gradient(270deg, rgba(10,3,5,.72) 0%, rgba(10,3,5,.45) 42%, rgba(10,3,5,.1) 68%, rgba(10,3,5,0) 82%),
+          linear-gradient(180deg, rgba(10,3,5,0) 55%, rgba(10,3,5,.42) 100%);
+      }
+      .hero-slide.hc-celeb-blue.bg-on{
+        background:
+          linear-gradient(270deg, rgba(10,3,5,.72) 0%, rgba(10,3,5,.45) 42%, rgba(10,3,5,.1) 68%, rgba(10,3,5,0) 82%),
           linear-gradient(180deg, rgba(10,3,5,0) 55%, rgba(10,3,5,.42) 100%),
-          url("celebration-trio-blue.png") center 30%/cover no-repeat;
+          url("celebration-trio-blue.webp") center 30%/cover no-repeat;
       }
       .hero-slide.hc-celeb-blue .wrap{align-items:flex-end;text-align:right;max-width:760px;margin:0 0 0 auto}
       .hero-slide.hc-celeb-blue .hc-win-chips{justify-content:flex-end}
@@ -2205,7 +2223,7 @@
     <header class="site">
         <div class="wrap">
           <a class="brand" href="#top" aria-label="wini99 — home">
-            <img class="brand-logo" src="logo-lockup.png" alt="wini99">
+            <img class="brand-logo" src="logo-lockup.webp" alt="wini99" decoding="async">
           </a>
           <nav class="main" aria-label="Main">
             <a href="#top">Home</a>
@@ -2227,15 +2245,15 @@
 
       <!-- Sliding hero cover (2026-11-27) — 4 slides, wini99 data only —
            no UAE brand, dates or amounts. Slide 1 (2026-11-28) is the
-           multiplier jackpot poster (jackpot-banner.jpg) at a flexible
+           multiplier jackpot poster (jackpot-banner.webp) at a flexible
            size — the whole poster shows — with an original Fast Games
            hostess model beside it; slide 2 is the next-draw preview hero with
            the dynamic calendar. -->
       <div class="hero-carousel" id="heroCarousel">
         <div class="hero-slide hc-banner active" data-slide="0" aria-hidden="false">
           <a class="hc-banner-link" href="https://morshedsarwar00-a11y.github.io/wini99-flutter/" target="_blank" rel="noopener" aria-label="Play the wini99 number game — pick 1-10 for 9.5x, 000-999 for 950x">
-            <img class="hc-banner-poster" src="jackpot-banner.jpg" alt="The Multiplier Jackpot — choose 1 to 10 for 9.5x or 000 to 999 for 950x. Jackpot winner, 950x multiplier.">
-            <span class="hc-model"><img src="model-fast-games.webp" alt="wini99 Fast Games hostess with gold coins, red envelopes and prizes"><span class="hc-model-label" id="hcModelLabel">Next Draw · 1 Dec 2026 · 2:30 PM AST</span></span>
+            <img class="hc-banner-poster" src="jackpot-banner.webp" fetchpriority="high" decoding="async" alt="The Multiplier Jackpot — choose 1 to 10 for 9.5x or 000 to 999 for 950x. Jackpot winner, 950x multiplier.">
+            <span class="hc-model"><img src="model-fast-games.webp" decoding="async" alt="wini99 Fast Games hostess with gold coins, red envelopes and prizes"><span class="hc-model-label" id="hcModelLabel">Next Draw · 1 Dec 2026 · 2:30 PM AST</span></span>
           </a>
         </div>
         <div class="hero-slide hc-uae" data-slide="1" aria-hidden="true">
@@ -4030,8 +4048,17 @@
         var prev = car.querySelector(".hc-prev");
         var next = car.querySelector(".hc-next");
         var i = 0, timer = null, tx = null;
+        /* PERF (2026-11-29): lazy slide photos — the active slide and the
+           next one get .bg-on (their photo layer, see CSS); the rest fetch
+           nothing until they are about to show, so first paint stays light. */
+        function loadBg(k){
+          var s = slides[(k + slides.length) % slides.length];
+          if (s && !s.classList.contains("bg-on")) s.classList.add("bg-on");
+        }
         function show(n){
           i = (n + slides.length) % slides.length;
+          loadBg(i);
+          loadBg(i + 1);
           slides.forEach(function(s, k){
             s.classList.toggle("active", k === i);
             s.setAttribute("aria-hidden", k === i ? "false" : "true");
