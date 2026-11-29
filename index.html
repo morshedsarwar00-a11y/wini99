@@ -2285,6 +2285,38 @@
         .hc-today-game{padding:5px 10px}
         .hc-today-recent{line-height:1.15;padding-bottom:20px}
       }
+
+      /* ============ FINAL 25 — slide 7 tall photo + roomy cards (2026-11-29) ============
+         User compared live slide 7 with the app reference again (12:20):
+         "এমন হবে না" — the photo was still a thin 64px strip (faces
+         cropped) vs the reference's TALL banner (~150px on mobile, faces
+         fully visible), and the game cards were compact vs the
+         reference's tall roomy cards. Balls already match the reference
+         (mobile Single 70px / Triple 54px, FINAL 24) and stay unchanged.
+         Photo: 150px on mobile — cover shows ~68% of the 16:9 image
+         height; mobile position 0% puts the window at ~0-68% of the
+         image, so the headscarf top (~2%), all faces, the W logo and
+         the LET'S PLAY pill are in frame (26% cut the headscarf top).
+         Desktop keeps 26% (eyes-centred band — a full-head framing is
+         geometrically impossible in a ~100-160px wide banner).
+         Cards: mobile game padding 12px/14px + balls margin 8px → ~144px per card,
+         matching the reference's ~142px. Desktop: photo
+         clamp(96px,18.5vh,160px), game padding clamp(12px,2.4vh,18px) —
+         slide 7 stays inside the 426px box at 1246 (~426px, measured)
+         and the 779px box at 1919 (~527px). Cost: mobile carousel box
+         grows ~463px -> ~596px (slide 7 now drives it); accepted —
+         matching the reference costs height. */
+      .hero-slide.hc-today.bg-on .hc-today-photo{background-position:center 26%}
+      .hc-today-photo{height:clamp(96px,18.5vh,160px)}
+      .hc-today-game{padding:clamp(12px,2.4vh,18px) 12px}
+      @media (max-width:760px){
+        .hero-slide.hc-today.bg-on .hc-today-photo{background-position:center 0%}
+        .hc-today-photo{height:150px}
+        .hc-today-game{padding:12px 10px 14px}
+        .hc-today-balls{margin-top:8px}
+        .hc-today-card{gap:6px;padding:8px 16px 10px}
+        .hc-today-games{gap:10px}
+      }
     </style>
   </head>
   <body>
