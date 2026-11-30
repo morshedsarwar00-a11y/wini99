@@ -1339,7 +1339,7 @@
 
       /* ===== FINAL 6 — wini99 app band back on Page 2 + header button =====
          The app band lives on Page 2 again, in its pre-14-November spot:
-         below the All winning numbers box, above the footer. Its content,
+         below the archive section, above the footer. Its content,
          buttons and links are unchanged; at short heights the phone mockup
          gives a little height back so Page 2's grid is not squeezed.
          The header gold button now reads "Open wini99 app" and is a touch
@@ -3062,19 +3062,6 @@
         </section>
 
 
-        <details class="allnums" id="allPrizes">
-          <summary>All winning numbers — 01 November 2026</summary>
-          <div class="an-body">
-            <h3>2nd Prize <span class="amt">· 5 prizes · QR 200,000 each</span></h3>
-            <div class="chip-grid" id="p2"></div>
-            <h3>3rd Prize <span class="amt">· 10 prizes · QR 80,000 each</span></h3>
-            <div class="chip-grid" id="p3"></div>
-            <h3>4th Prize <span class="amt">· 50 prizes · QR 40,000 each</span></h3>
-            <div class="chip-grid" id="p4"></div>
-            <h3>5th Prize <span class="amt">· 100 prizes · QR 20,000 each</span></h3>
-            <div class="chip-grid" id="p5"></div>
-          </div>
-            </details>
 
         <section class="win-sec" id="winners" aria-label="Recent winners">
           <h2>Recent Winners</h2>
@@ -3576,18 +3563,7 @@
         }
       }
 
-      /* ---- render full prize lists for the latest draw ---- */
-      (function(){
-        var d = DRAWS["2026-11-01"];
-        [["p2", d.second], ["p3", d.third], ["p4", d.fourth], ["p5", d.fifth]].forEach(function(pair){
-          var box = document.getElementById(pair[0]);
-          pair[1].forEach(function(n){
-            var s = document.createElement("span");
-            s.className = "num-chip"; s.textContent = n;
-            box.appendChild(s);
-          });
-        });
-      })();
+      
 
       /* ---- copy latest results ---- */
       (function(){
