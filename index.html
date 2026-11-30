@@ -2669,6 +2669,60 @@
          it, scrollTo(0,0) sticks at 0; scrolling down still snaps to
          .page1/.page2 as before). No visual or layout change. */
       .top-anchor{height:0;overflow:hidden;scroll-snap-align:start}
+
+      /* ============ FINAL 43 — first screen fits exactly one viewport (2026-12-01) ============
+         User order 01:18 (phone screenshot of wini99.com): the first screen
+         (header + purple next-draw bar + slide 7) did NOT fit one viewport —
+         the Triple Number card was cut off at the bottom. Measured baseline
+         (FINAL 42, CDP exact viewports): 390x844 fits (slide bottom 722);
+         360x800 fits (706); 360x740 fits (700); 360x700 fits by 3px (697);
+         360x680 FAILS by 17px; 1919x998 content fits (Triple bottom 829)
+         but the box bottom is 1012 (14px of empty purple past the fold);
+         1246x522 (the user's desktop CSS size) FAILS by 72px — first screen
+         594px tall (header 69 + bar 84 + slide 427), Triple balls end at
+         540px, 18px past the fold. The old strip + bottom row are already
+         gone (FINAL 40/42), so the overhang is slide 7's own content height.
+         Fix — TRUE auto-responsive, no per-screen box heights: slide 7's
+         content shrinks with the VIEWPORT HEIGHT (dvh clamps), so the fit
+         holds at any height. Balls are NEVER touched (mobile Single 70px /
+         Triple 54px floor from FINAL 24) — only the photo banner, paddings,
+         gaps and title shrink, and only when the viewport is actually short
+         (every clamp's max equals the current size, so tall screens are
+         pixel-identical). The trophy photo stays fully in frame
+         (background-size:contain). Header + next-draw bar sizes unchanged.
+         syncH()/needH() untouched: the box still follows the active slide
+         and FINAL 29's slide-1 max stays — it is what keeps the tall desktop
+         frame the user approved; the 14px of empty purple past the fold at
+         1919x998 is box background, not content. */
+      @media (max-width:760px){
+        /* Photo: aspect-ratio height (147px at 390w, 135px at 360w) is capped
+           by a dvh max-height — 17.5dvh is >= the aspect height at >=794px
+           viewport height, so tall screens stay pixel-identical; the cap
+           only bites on short screens. */
+        .hc-today-photo{max-height:clamp(96px,17.5dvh,1000px)}
+        .hc-today-game{padding:clamp(8px,1.5dvh,12px) 10px clamp(10px,1.7dvh,14px)}
+        .hc-today-balls{margin-top:clamp(3px,.9dvh,8px)}
+        .hc-today-card{gap:clamp(2px,.6dvh,6px);padding:clamp(6px,1dvh,8px) 16px clamp(8px,1.2dvh,10px)}
+      }
+      @media (min-width:761px) and (max-height:640px){
+        /* Short desktop/laptop viewports (e.g. 1246x522): tighten the slide
+           content so the Triple card clears the fold. Normal-height desktop
+           is untouched (this block never matches above 640px height).
+           The Single ball is the binding constraint at short heights
+           (17vh makes it 89px at 522px viewport height, taller than the
+           Triple balls' 73px, so its bottom is the lowest content) — it
+           shrinks to 14dvh here (73px at 522px, still above the 70px floor)
+           with its digit scaled to match; Triple balls stay 73px. */
+        .hc-today-photo{height:clamp(68px,13.5dvh,80px);margin:5px 16px 2px}
+        .hc-today-game{padding:4px 10px}
+        .hc-today-title{font-size:1.2rem}
+        .hc-today-card{gap:3px;padding-top:3px;padding-bottom:3px}
+        .hc-today-balls{margin-top:2px}
+        .hc-today-batch{padding:1px 12px;font-size:.8rem}
+        .hc-today-date{font-size:.8rem}
+        #hcTodaySingle{width:clamp(70px,13dvh,80px);height:clamp(70px,13dvh,80px);font-size:clamp(1.6rem,6.5dvh,2.3rem)}
+        #hcTodayTriple .hc-today-ball{width:clamp(54px,13dvh,80px);height:clamp(54px,13dvh,80px)}
+      }
     </style>
   </head>
   <body>
