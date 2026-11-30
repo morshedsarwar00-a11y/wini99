@@ -2389,14 +2389,26 @@
          !important on the buttons themselves, so no carousel JS can ever
          bring them back. */
       .hc-prev,.hc-next{display:none !important}
+      /* ============ FINAL 32 — nav labels = the reference's five (2026-11-30) ============
+         User correction 22:44 (re-sent the pill screenshot): "tomake bole silam
+         ei rokom lekha kore dite" + "r tumi ki koreso" — he wanted the nav
+         WRITING changed to the reference's labels, not just the pill style.
+         FINAL 31 only restyled the container and kept the old six labels —
+         that was wrong. Now the pill holds exactly FIVE links in order:
+         Results -> #results, Check -> #checker, Archive -> #past-draws,
+         App -> #app, Agent -> the Flutter app URL (same as the gold
+         "Open wini99 app" button — the agent panel lives in the app, not
+         on this page). Pill style (lavender #ece9f5, radius 999px, shadow)
+         unchanged from FINAL 31. */
       /* ============ FINAL 31 — pill-style header nav (2026-11-30) ============
          User order 22:33 (two screenshots: current plain-text header nav vs
          target pill bar in a light-lavender rounded pill): "er bodole ei
          rokom kore dao" — make it like this instead. STYLE ONLY from the
-         reference: the website keeps its own six links + destinations
+         reference: the website kept its own six links + destinations
          (Home, Results, Check Ticket, Prize Table, Past Draws, FAQ); the
          target's items (Results/Check/Archive/App/Agent) are the app's nav,
-         NOT this page's sections. The "Open wini99 app" gold button was
+         NOT this page's sections. [SUPERSEDED by FINAL 32 above: the labels
+         are now the reference's five.] The "Open wini99 app" gold button was
          moved out of <nav> in the markup (same href, same classes) so the
          pill wraps only the six text links; logo + button are otherwise
          untouched. FINAL 30 (hidden carousel arrows) stays in place above.
@@ -2437,12 +2449,11 @@
             <img class="brand-logo" src="logo-lockup.webp" alt="wini99" decoding="async">
           </a>
           <nav class="main" aria-label="Main">
-            <a href="#top">Home</a>
             <a href="#results">Results</a>
-            <a href="#checker" data-open-ticket>Check Ticket</a>
-            <a href="#prizes">Prize Table</a>
-            <a href="#past-draws">Past Draws</a>
-            <a href="#faq">FAQ</a>
+            <a href="#checker">Check</a>
+            <a href="#past-draws">Archive</a>
+            <a href="#app">App</a>
+            <a href="https://morshedsarwar00-a11y.github.io/wini99-flutter/" target="_blank" rel="noopener">Agent</a>
           </nav>
           <a class="btn btn-gold btn-app keep" href="https://morshedsarwar00-a11y.github.io/wini99-flutter/" target="_blank" rel="noopener">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14 7.8 9.8M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
