@@ -2524,6 +2524,54 @@
         .download-sec .download-btns{flex-direction:column;gap:12px}
         .download-sec .dl-btn{flex:none;width:100%}
       }
+      /* ============ FINAL 34 — "Ticket checker" + "Archive & transparency" (2026-11-30) ============
+         User order 23:29 (two screenshots) + 23:30: "ei jaiga te ei rokom option
+         toiri kore dao" / "theme color ekoi rekho" — new section between the
+         "Play Now — As Easy As 1,2,3" steps bar and the Prize table / Past draws /
+         FAQ 3-column row; page theme kept (cream, red/gold, dark navy) — NOT the
+         screenshot's lavender. Buttons reuse the page's red gradient (.btn-red);
+         chips are page gold (hardcoded hex — var(--gold) is trapped to light
+         blue since FINAL 13, see line 1579).
+         PAGE-2 HEIGHT: .page2 is exactly 100dvh with overflow:clip, and its wrap
+         already overflows by 46px at 1246x522 (app-sec bottom clipped). Adding a
+         ~500px section inside the clip would push the winners + app sections
+         below the clip and make them invisible. So .page2 grows with its content
+         (height:auto; min-height:100dvh). Side effect: the .p2-grid (flex:1,
+         min-height:0) no longer has to absorb the deficit, so the 3-column row
+         renders at full height — the known collapse disappears as a consequence
+         of the page growing (the grid itself is untouched). */
+      .page2{height:auto;min-height:100dvh}
+      .gc-sec{flex:none;display:flex;flex-direction:column;gap:clamp(10px,1.8vw,18px)}
+      .gc-card{background:#fff;border:1px solid #e8e2d6;border-radius:20px;box-shadow:0 8px 22px rgba(27,36,54,.08);padding:clamp(14px,2.4vw,24px)}
+      .gc-card h2{margin:0 0 4px;font-size:clamp(1.05rem,2.4vw,1.5rem);color:#1b2436}
+      .gc-card .gc-sub{margin:0 0 14px;color:#5f6a7a;font-size:clamp(.85rem,1.8vw,1rem)}
+      .gc-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      .gc-form select,.gc-form input{min-height:48px;border:1px solid #e0d9c8;border-radius:12px;background:#fdf8ec;padding:10px 14px;font:inherit;font-size:1rem;color:#1b2436}
+      .gc-form select{cursor:pointer}
+      .gc-form input::placeholder{color:#8a94a6}
+      .gc-form .gc-btn{grid-column:1/-1}
+      .gc-result{margin-top:12px;font-weight:700;display:none;border-radius:12px;padding:12px 14px}
+      .gc-result.show{display:block}
+      .gc-result.win{background:#e9f9ef;color:#0d7a34;border:1px solid #bfe8cc}
+      .gc-result.lose{background:#fdf3e3;color:#7a4a00;border:1px solid #f3ddae}
+      .gc-result.err{background:#fdeef1;color:#c20025;border:1px solid #f3c2cb}
+      .gc-search{width:100%;min-height:48px;border:1px solid #e0d9c8;border-radius:12px;background:#fdf8ec;padding:10px 14px;font:inherit;font-size:1rem;color:#1b2436;margin-bottom:12px}
+      .gc-search::placeholder{color:#8a94a6}
+      .gc-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+      .gc-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fdf8ec;border:1px solid #e8e2d6;border-radius:14px;padding:12px 16px}
+      .gc-row .gc-batch b{display:block;font-size:1.02rem;color:#1b2436}
+      .gc-row .gc-batch span{font-size:.88rem;color:#5f6a7a}
+      .gc-chips{display:flex;gap:8px;flex:none}
+      .gc-chip{min-width:44px;text-align:center;font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:700;font-size:1.05rem;border-radius:10px;padding:8px 10px;color:#2a1a00;font-variant-numeric:tabular-nums}
+      .gc-chip.single{background:#fff3c4}
+      .gc-chip.triple{background:#ffd34d}
+      .gc-empty{margin:4px 0 0;color:#5f6a7a;font-weight:700;display:none}
+      .gc-empty.show{display:block}
+      @media (max-width:640px){
+        .gc-form{grid-template-columns:1fr}
+        .gc-row{padding:10px 12px}
+        .gc-chip{min-width:38px;font-size:.95rem}
+      }
     </style>
   </head>
   <body>
@@ -2972,6 +3020,47 @@
             <span class="es-step"><i>3</i> Check your ticket here</span>
           </div>
         </div>
+
+        <section class="gc-sec" id="game-checker" aria-label="Ticket checker and archive">
+          <div class="gc-card">
+            <h2>Ticket checker</h2>
+            <p class="gc-sub">Pick a game, enter your batch and number — checked instantly against the published results below.</p>
+            <div class="gc-form">
+              <select id="gcGame" aria-label="Game">
+                <option value="single" selected>10-Number game</option>
+                <option value="triple">Triple Number (3D) game</option>
+              </select>
+              <input id="gcBatch" type="text" inputmode="numeric" autocomplete="off" placeholder="Batch number" aria-label="Batch number" />
+              <input id="gcNumber" type="text" inputmode="numeric" autocomplete="off" placeholder="Your number" aria-label="Your number" />
+              <button class="btn btn-red gc-btn" type="button" id="gcBtn">Check ticket</button>
+            </div>
+            <div class="gc-result" id="gcResult" role="status" aria-live="polite"></div>
+          </div>
+          <div class="gc-card">
+            <h2>Archive &amp; transparency</h2>
+            <p class="gc-sub">Every published result is listed here with its batch number and time.</p>
+            <input class="gc-search" id="gcSearch" type="search" autocomplete="off" placeholder="Search by batch or date" aria-label="Search by batch or date" />
+            <ul class="gc-rows" id="gcRows">
+              <li class="gc-row" data-batch="1004880" data-single="7" data-triple="257" data-dt="29 Nov 2026, 8:00 PM">
+                <span class="gc-batch"><b>Batch 1004880</b><span>29 Nov 2026, 8:00 PM</span></span>
+                <span class="gc-chips"><span class="gc-chip single">7</span><span class="gc-chip triple">257</span></span>
+              </li>
+              <li class="gc-row" data-batch="1004879" data-single="3" data-triple="810" data-dt="29 Nov 2026, 6:00 PM">
+                <span class="gc-batch"><b>Batch 1004879</b><span>29 Nov 2026, 6:00 PM</span></span>
+                <span class="gc-chips"><span class="gc-chip single">3</span><span class="gc-chip triple">810</span></span>
+              </li>
+              <li class="gc-row" data-batch="1004878" data-single="10" data-triple="046" data-dt="29 Nov 2026, 4:00 PM">
+                <span class="gc-batch"><b>Batch 1004878</b><span>29 Nov 2026, 4:00 PM</span></span>
+                <span class="gc-chips"><span class="gc-chip single">10</span><span class="gc-chip triple">046</span></span>
+              </li>
+              <li class="gc-row" data-batch="1004877" data-single="5" data-triple="992" data-dt="29 Nov 2026, 2:00 PM">
+                <span class="gc-batch"><b>Batch 1004877</b><span>29 Nov 2026, 2:00 PM</span></span>
+                <span class="gc-chips"><span class="gc-chip single">5</span><span class="gc-chip triple">992</span></span>
+              </li>
+            </ul>
+            <p class="gc-empty" id="gcEmpty">No results match your search.</p>
+          </div>
+        </section>
 
         <div class="p2-grid">
           <section class="p2-col" id="prizes" aria-label="Prize table">
@@ -4583,6 +4672,67 @@
         car.querySelectorAll("img").forEach(function(im){ if(!im.complete) im.addEventListener("load", syncH); });
         show(0);
         auto();
+      })();
+    </script>
+    <script>
+      /* FINAL 34 — game ticket checker + archive search (2026-11-30).
+         Data lives ONLY in the archive rows' data-* attributes (single source
+         of truth); the checker reads them. Triple compare is a STRING compare
+         so "046" stays "046" and never becomes 46. */
+      (function(){
+        var rows = Array.prototype.slice.call(document.querySelectorAll('#gcRows .gc-row'));
+        var data = {};
+        rows.forEach(function(r){
+          data[r.getAttribute('data-batch')] = {
+            single: r.getAttribute('data-single'),
+            triple: r.getAttribute('data-triple'),
+            dt: r.getAttribute('data-dt')
+          };
+        });
+        var gameEl = document.getElementById('gcGame'),
+            batchEl = document.getElementById('gcBatch'),
+            numEl = document.getElementById('gcNumber'),
+            btn = document.getElementById('gcBtn'),
+            res = document.getElementById('gcResult');
+        function show(cls, msg){ res.className = 'gc-result show ' + cls; res.textContent = msg; }
+        btn.addEventListener('click', function(){
+          var game = gameEl.value,
+              batch = batchEl.value.trim(),
+              num = numEl.value.trim();
+          if(!batch || !num){ show('err', 'Please enter both the batch number and your number.'); return; }
+          if(!/^\d+$/.test(batch)){ show('err', 'Batch number must contain digits only.'); return; }
+          var d = data[batch];
+          if(!d){ show('err', 'Batch ' + batch + ' was not found — check the batch number.'); return; }
+          if(game === 'single'){
+            if(!/^\d+$/.test(num)){ show('err', 'Your number must contain digits only.'); return; }
+            var n = parseInt(num, 10);
+            if(n < 1 || n > 10){ show('err', 'For the 10-Number game your number must be between 1 and 10.'); return; }
+            if(String(n) === d.single){
+              show('win', 'You won! Your number ' + n + ' matches the winning Single digit for Batch ' + batch + ' (' + d.dt + ').');
+            } else {
+              show('lose', 'No win — the winning Single digit for Batch ' + batch + ' (' + d.dt + ') was ' + d.single + '.');
+            }
+          } else {
+            if(!/^\d{3}$/.test(num)){ show('err', 'For the Triple Number (3D) game your number must be exactly 3 digits (e.g. 046).'); return; }
+            if(num === d.triple){
+              show('win', 'You won! Your number ' + num + ' matches the winning Triple number for Batch ' + batch + ' (' + d.dt + ').');
+            } else {
+              show('lose', 'No win — the winning Triple number for Batch ' + batch + ' (' + d.dt + ') was ' + d.triple + '.');
+            }
+          }
+        });
+        var search = document.getElementById('gcSearch'),
+            empty = document.getElementById('gcEmpty');
+        search.addEventListener('input', function(){
+          var q = search.value.trim().toLowerCase(), visible = 0;
+          rows.forEach(function(r){
+            var hay = (r.getAttribute('data-batch') + ' ' + r.getAttribute('data-dt')).toLowerCase();
+            var ok = !q || hay.indexOf(q) !== -1;
+            r.style.display = ok ? '' : 'none';
+            if(ok) visible++;
+          });
+          empty.classList.toggle('show', visible === 0);
+        });
       })();
     </script>
   </body>
