@@ -2358,33 +2358,28 @@
       .hero-carousel{transition:height .45s ease}
       .hero-slide:not(.active){position:absolute;inset:0}
       @media (prefers-reduced-motion: reduce){.hero-carousel{transition:none}}
-      /* ============ FINAL 28 — only slide 7 (2026-11-30) ============
-         User order 21:46-21:48 (tapped "পুরো পেজে শুধু এই slide", then
-         clarified "ei ekta picture shudhu thakbe, kono carousel hobe na,
-         baki gulo hide hoye thakbe"): the whole page shows ONLY slide 7
-         ("Today's winning numbers" — trophy photo, Batch, title, date,
-         both game cards, balls, Recent row). No carousel: no rotation, no
-         dots, no arrows, no swipe. Everything else is hidden — top red
-         strip, header, the hero section under the carousel, and the whole
-         of page 2 (results, prize table, past draws, FAQ, winners, app,
-         footer + its Super Admin link). Slide 7 itself is untouched
-         (trophy photo, Batch 1004880, balls 7 / 2-5-7; the 2nd Prize
-         QR 200,000 values elsewhere in the file are not edited); the SA
-         panel code stays in the file, hidden modals stay hidden, and the
-         Recent row keeps its #results link (its target is hidden, so it
-         simply does nothing). The slide keeps its natural height (JS
-         syncH) and .page1's min-height:100dvh + the dark purple page
-         background fill the rest of the view, so the view is slide 7 on
-         dark purple edge to edge — no cream/white bands, no blank area.
-         JS (carousel IIFE): auto() is a no-op, the page opens on show(6),
-         and the touchend swipe is disabled. */
-      html,body{background:#1c0533 !important}
-      .page.page1{background:#1c0533 !important}
-      .topstrip,header.site,.page.page1>:not(.hero-carousel),.page.page2{display:none !important}
-      .hero-slide:not(.hc-today){display:none !important}
-      .hero-slide.hc-today{display:flex !important;visibility:visible !important;opacity:1 !important;pointer-events:auto !important;position:relative !important}
-      .hc-dots,.hc-prev,.hc-next{display:none !important}
-      .hero-carousel::before{display:none !important}
+      /* ============ FINAL 29 — carousel shows ONLY slide 7's cover photo (2026-11-30) ============
+         User order 22:07 (desktop screenshot of the full page): "page er
+         ager design sob thik thakbe. shudhu matro ei cover photo ta thakbe,
+         baki cover photo gulo hide hoye thakbe" — the page's earlier design
+         ALL stays as-is; only this cover photo (slide 7, trophy photo)
+         stays; the other cover photos (slides 1–6) stay hidden. FINAL 28
+         (whole page = only slide 7) is REVERTED by the user's decision.
+         So: slides 1–6 stay hidden, slide 7
+         (data-slide 6, .hc-today) is the only visible slide, auto-rotate is
+         stopped (JS auto() is a no-op) and show() clamps every navigation
+         request to slide 7 — arrows + 7 dots stay visible exactly as in
+         FINAL 27, but clicking one keeps slide 7 (no blank page). NOTHING
+         else on the page changes: header + nav, red strip, results,
+         prize table, past draws, winners, app section, footer + its
+         Super Admin link, and the SA panel code all stay as FINAL 27.
+         NOTE (measured 22:15): slides 1–6 are deliberately NOT
+         display:none — FINAL 27 leaves them position:absolute +
+         visibility:hidden, which keeps them measurable, and needH() needs
+         slide 1's height so the box keeps FINAL 27's height at every
+         width (at 1919 slide 1 is 779px while slide 7's own content is
+         only 566px — the user's screenshot shows the taller frame). */
+      .hero-slide[data-slide="6"]{display:flex !important;visibility:visible !important;opacity:1 !important;pointer-events:auto !important}
     </style>
   </head>
   <body>
@@ -2425,7 +2420,7 @@
            hostess model beside it; slide 2 is the next-draw preview hero with
            the dynamic calendar. -->
       <div class="hero-carousel" id="heroCarousel">
-        <div class="hero-slide hc-banner active" data-slide="0" aria-hidden="false">
+        <div class="hero-slide hc-banner" data-slide="0" aria-hidden="true">
           <a class="hc-banner-link" href="https://morshedsarwar00-a11y.github.io/wini99-flutter/" target="_blank" rel="noopener" aria-label="Play the wini99 number game — pick 1-10 for 9.5x, 000-999 for 950x">
             <img class="hc-banner-poster" src="jackpot-banner.webp" fetchpriority="high" decoding="async" alt="The Multiplier Jackpot — choose 1 to 10 for 9.5x or 000 to 999 for 950x. Jackpot winner, 950x multiplier.">
             <span class="hc-model"><img src="model-fast-games.webp" decoding="async" alt="wini99 Fast Games hostess with gold coins, red envelopes and prizes"><span class="hc-model-label" id="hcModelLabel">Next Draw · 1 Dec 2026 · 2:30 PM AST</span></span>
@@ -2507,7 +2502,7 @@
           </div>
         </div>
         <!-- Slide 7 — Today's winning numbers (Single / Triple), dark purple card from the wini99 app results page (2026-11-29) -->
-        <div class="hero-slide hc-today" data-slide="6" aria-hidden="true">
+        <div class="hero-slide hc-today active" data-slide="6" aria-hidden="false">
           <a class="hc-today-link" href="https://morshedsarwar00-a11y.github.io/wini99-flutter/" target="_blank" rel="noopener" aria-label="Today's winning numbers — open the wini99 app">
             <span class="hc-today-photo" role="img" aria-label="Winners celebrating with a gold trophy"></span>
             <span class="hc-today-card">
@@ -2533,13 +2528,13 @@
         <button class="hc-prev" type="button" aria-label="Previous slide">‹</button>
         <button class="hc-next" type="button" aria-label="Next slide">›</button>
         <div class="hc-dots" role="tablist" aria-label="Hero slides">
-          <button class="hc-dot active" type="button" role="tab" aria-selected="true" aria-label="Slide 1"></button>
+          <button class="hc-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 1"></button>
           <button class="hc-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 2"></button>
           <button class="hc-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 3"></button>
           <button class="hc-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 4"></button>
           <button class="hc-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 5"></button>
           <button class="hc-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 6"></button>
-          <button class="hc-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 7"></button>
+          <button class="hc-dot active" type="button" role="tab" aria-selected="true" aria-label="Slide 7"></button>
         </div>
       </div>
 
@@ -4343,7 +4338,12 @@
         }
         function needH(k){
           var s = slides[k];
-          if(k === slides.length - 1) return natH(s);
+          /* FINAL 29 — slide 7's box is max(slide 1, slide 7), exactly as
+             FINAL 27 sized every slide: at desktop slide 1 (779px) is
+             taller than slide 7's own content (566px), and the user's
+             screenshot shows that taller frame. Slides 1–6 stay measurable
+             (visibility:hidden, not display:none) so this still works. */
+          if(k === slides.length - 1) return Math.max(natH(slides[0]), natH(s));
           if(s.classList.contains("hc-app") && window.innerWidth <= 760){
             var w = s.querySelector(".wrap");
             return Math.ceil(car.clientWidth / COUPLE_AR + (w ? w.offsetHeight : 0));
@@ -4371,6 +4371,7 @@
           if (s && !s.classList.contains("bg-on")) s.classList.add("bg-on");
         }
         function show(n){
+          n = slides.length - 1; /* FINAL 29 — carousel locked to slide 7: every navigation request (arrows, dots, swipe, timer) resolves to slide 7, so no hidden slide can ever show. */
           i = (n + slides.length) % slides.length;
           loadBg(i);
           loadBg(i + 1);
@@ -4385,7 +4386,8 @@
           syncH(); /* FINAL 27 — box follows the active slide */
         }
         function auto(){
-          /* FINAL 28 — rotation disabled: only slide 7 shows, no carousel */
+          /* FINAL 29 — auto-rotate stopped: the carousel shows only slide 7. */
+          stop();
         }
         function stop(){ if (timer){ clearInterval(timer); timer = null; } }
         if (prev) prev.addEventListener("click", function(){ stop(); show(i - 1); auto(); });
@@ -4395,8 +4397,11 @@
         car.addEventListener("mouseleave", auto);
         car.addEventListener("touchstart", function(ev){ tx = ev.touches[0].clientX; stop(); }, {passive:true});
         car.addEventListener("touchend", function(ev){
-          /* FINAL 28 — no swipe: only slide 7 */
+          if (tx === null) return;
+          var dx = ev.changedTouches[0].clientX - tx;
           tx = null;
+          if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+          auto();
         }, {passive:true});
         /* FINAL 27 — re-measure when layout inputs change (images/fonts/
            viewport), so the box never clips or gaps after a late load. */
@@ -4405,7 +4410,8 @@
         window.addEventListener("load", syncH);
         if(document.fonts && document.fonts.ready) document.fonts.ready.then(syncH);
         car.querySelectorAll("img").forEach(function(im){ if(!im.complete) im.addEventListener("load", syncH); });
-        show(6); /* FINAL 28 — only slide 7, no rotation */
+        show(0);
+        auto();
       })();
     </script>
   </body>
