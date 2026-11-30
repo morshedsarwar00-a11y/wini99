@@ -2603,6 +2603,31 @@
         .agent-modal-card .agent-btns,.app-modal-card .download-btns{flex-direction:column;gap:12px}
         .agent-modal-card .agent-btn,.app-modal-card .dl-btn{flex:none;width:100%}
       }
+      /* ============ FINAL 38 — Next-draw bar at the heading (2026-12-01) ============
+         User order 00:46: show the next draw time BOLD at the heading — a
+         purple-to-pink gradient bar directly below the site header and above
+         the carousel: left "Batch <next>" + bold "Next draw in", right a big
+         bold live HH:MM:SS countdown to the panel's Next Draw Time (the SAME
+         `target` tick() uses for the top red strip, so a panel change moves
+         this bar too; hours NOT capped at 24). Batch = panel slide-7 batch
+         + 1 (default 1004880 + 1 = 1004881). The countdown is set by JS on
+         load — the "--:--:--" in the markup is only a pre-JS placeholder,
+         never a real value. */
+      .ndb-wrap{max-width:1220px;margin:14px auto 0;padding:0 20px;width:100%}
+      .ndb-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(90deg,#7c3aed 0%,#a855f7 45%,#ec4899 100%);border-radius:18px;padding:16px 28px;color:#fff;box-shadow:0 8px 24px rgba(124,58,237,.28)}
+      .ndb-left{display:flex;flex-direction:column;gap:2px;min-width:0}
+      .ndb-batch{font-size:.95rem;font-weight:600;color:rgba(255,255,255,.92)}
+      .ndb-label{font-size:clamp(1.05rem,2.4vw,1.5rem);font-weight:800;line-height:1.15;white-space:nowrap}
+      .ndb-time{font-size:clamp(1.9rem,5vw,3rem);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.02em}
+      .ndb-time.past{font-size:clamp(1.05rem,2.4vw,1.5rem)}
+      @media (max-width:640px){
+        .ndb-wrap{padding:0 14px;margin-top:10px}
+        .ndb-bar{padding:12px 16px;border-radius:14px;gap:10px}
+        .ndb-batch{font-size:.8rem}
+        .ndb-label{font-size:1rem}
+        .ndb-time{font-size:1.6rem}
+        .ndb-time.past{font-size:1rem}
+      }
     </style>
   </head>
   <body>
@@ -2626,6 +2651,20 @@
           </nav>
         </div>
       </header>
+
+    <!-- next-draw bar (FINAL 38): bold next-draw countdown at the heading,
+         below the header and above the carousel. Batch = panel slide-7 batch
+         + 1 (default 1004881); the countdown is driven by tick() from the
+         panel's Next Draw Time — "--:--:--" is only a pre-JS placeholder. -->
+    <div class="ndb-wrap" role="status" aria-label="Next draw countdown">
+      <div class="ndb-bar">
+        <div class="ndb-left">
+          <span class="ndb-batch">Batch <b id="ndbBatch">1004881</b></span>
+          <span class="ndb-label">Next draw in</span>
+        </div>
+        <span class="ndb-time" id="ndbTime">--:--:--</span>
+      </div>
+    </div>
 
     <!-- ================= PAGE 1 ================= -->
     <div class="page page1">
@@ -3911,6 +3950,11 @@
            Single winning digit and Triple winning number. Invalid input
            changes nothing — the panel message explains what is wrong. */
         var TODAY = { batch: "1004880", date: "29 Nov 2026, 8:00 PM", single: "7", triple: "257" };
+        /* FINAL 38 — the next-draw bar shows the NEXT batch: panel batch + 1
+           (default 1004880 + 1 = 1004881). Non-numeric batch falls back to
+           the batch text itself (cannot happen via the panel — it validates
+           digits-only — but never show NaN). */
+        function nextBatch(){ var n = parseInt(TODAY.batch, 10); return isNaN(n) ? TODAY.batch : String(n + 1); }
         function refreshTodayInputs(){
           var b = document.getElementById("saTodayBatch");
           if (b && document.activeElement !== b) b.value = TODAY.batch;
@@ -3938,6 +3982,7 @@
           if (cs) cs.textContent = TODAY.single;
           var ct = document.getElementById("saTodayTripleCurrent");
           if (ct) ct.textContent = TODAY.triple;
+          refreshNdb(); /* FINAL 38 — panel batch change moves the bar's batch too */
         }
         document.getElementById("saTodaySet").addEventListener("click", function(){
           var msg = document.getElementById("saTodayMsg");
@@ -4059,6 +4104,28 @@
         });
         refreshSaCurrent();
         refreshSaCd();
+        /* FINAL 38 — next-draw bar refresh: the SAME `target` as the red
+           strip, so a Super Admin Next Draw change moves this bar too.
+           Hours are NOT capped at 24 (pad() never truncates), so the bar
+           stays sensible more than a day out. If the draw time has passed
+           (diff <= 0) the bar shows the panel's draw date-time text
+           instead of a negative countdown — tick() advances `target` to
+           the next draw right after, so this text only flashes briefly. */
+        var ndbTime = document.getElementById("ndbTime");
+        var ndbBatchEl = document.getElementById("ndbBatch");
+        function refreshNdb(){
+          if (ndbBatchEl) ndbBatchEl.textContent = nextBatch();
+          if (!ndbTime || !target) return;
+          var d = target.getTime() - Date.now();
+          if (d <= 0){
+            ndbTime.classList.add("past");
+            ndbTime.textContent = shortFmt.format(target) + " · " + timeFmt.format(target).toUpperCase() + " AST";
+            return;
+          }
+          ndbTime.classList.remove("past");
+          var hh = Math.floor(d / 3600000);
+          ndbTime.textContent = pad(hh) + ":" + pad(Math.floor(d % 3600000 / 60000)) + ":" + pad(Math.floor(d % 60000 / 1000));
+        }
         function tick(){
           if (!target) return;
           var diff = target.getTime() - Date.now();
@@ -4069,6 +4136,7 @@
             }
             customDraw = false;
             target = nextDraw();
+            refreshNdb(); /* FINAL 38 — bar flips to the next draw at once */
             return;
           }
           var timeStr = timeFmt.format(target).toUpperCase() + " AST";
@@ -4122,6 +4190,7 @@
             mini.textContent = "LIVE DRAW SOON · Draw starts in " + pad(hh) + ":" + pad(mi) + ":" + pad(ss);
           }
           refreshSaCurrent();
+          refreshNdb(); /* FINAL 38 — bar ticks every second with the strip */
         }
         tick();
         setInterval(tick, 1000);
