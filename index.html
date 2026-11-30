@@ -2433,6 +2433,69 @@
         header.site nav.main a{display:inline-flex !important;flex:none}
         header.site .btn-app{margin-left:auto}
       }
+      /* ============ FINAL 32 — "Become or contact an agent" section (2026-11-30) ============
+         User order 22:49 (screenshot of the card) + 22:50: "ei option ta page
+         er niche toiri kore dao" / "agent e click korle ei option chole ashbe"
+         — section sits after the app section, before the footer, id="agent";
+         the nav "Agent" link jumps here. Look copied from the screenshot:
+         light-lavender section, white rounded card, dark-navy heading,
+         grey-blue body text, three bold buttons in a row (WhatsApp green,
+         Telegram blue, Call us purple-to-pink gradient). Contact links come
+         from the admin panel (GET /api/settings -> contact, public read):
+         WhatsApp +966 654384984 -> https://wa.me/966654384984 (app's exact
+         digits-only wa.me rule); "Call us" -> tel:+966654384984 (no phone
+         field exists in settings, so the WhatsApp number is used).
+         Telegram -> https://t.me/+966654384984 (user order 22:55, exact
+         values from the saved Contact Info form: the Telegram field holds
+         the same phone number, and the user said to use t.me/+966654384984).
+         Mobile (<=640px): the three buttons stack vertically, full width.
+         FOOTER BOTTOM PADDING (420px): the document's scrollHeight ends
+         ~390px short of the footer (pre-existing Page-2 3-column collapse
+         — the clipped columns don't count toward scrollHeight), so without
+         this the #agent anchor cannot scroll the section into view at all
+         on short viewports (at 1246x522 the section sat 52px below the
+         fold after an Agent click). The padding gives the anchor room; the
+         section then lands fully visible at 390/1246/1919. It does NOT fix
+         the collapse itself. [SUPERSEDED — padding did NOT work: the footer
+         sits inside the clipped .page2 container, so padding inside the clip
+         never extends the document. Instead the agent section AND the footer
+         were moved OUT of .page2 (direct body children, agent first, then
+         footer) — see below. Page 2's own layout is untouched.] */
+      .agent-sec{background:#edeaf6;padding:44px 16px 52px}
+      .agent-sec .agent-card{max-width:1100px;margin:0 auto;background:#fff;border-radius:24px;box-shadow:0 10px 30px rgba(35,30,70,.10);padding:34px 40px 38px}
+      .agent-sec h2{margin:0 0 10px;font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.15;color:#1f2340;font-weight:800}
+      .agent-sec p{margin:0 0 24px;font-size:clamp(1rem,2vw,1.2rem);line-height:1.5;color:#6b7194}
+      .agent-sec .agent-btns{display:flex;gap:16px}
+      .agent-sec .agent-btn{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:58px;padding:14px 10px;border-radius:14px;color:#fff !important;font-weight:800;font-size:clamp(1rem,2vw,1.25rem);text-decoration:none;text-align:center}
+      .agent-sec .agent-btn.wa{background:#1faa55}
+      .agent-sec .agent-btn.tg{background:#1e9bd7}
+      .agent-sec .agent-btn.call{background:linear-gradient(135deg,#7c3aed,#ec4899)}
+      .agent-sec .agent-btn:hover{filter:brightness(1.07)}
+      /* Agent section + footer moved OUT of .page2 (2026-11-30, FINAL 32 fix):
+         .page2 is exactly one viewport tall (height:100dvh) with
+         overflow:clip, and its .wrap overflows it — the document's
+         scrollHeight ends ~390px short of the footer, so #agent (and the
+         footer itself) could never be scrolled into view at 1246x522
+         (Agent click left the section 52px below the fold; at 390 only its
+         heading showed). Footer bottom padding did NOT help — padding inside
+         the clip never extends the document. As direct body children after
+         .page2, both are in normal flow: the Agent anchor now lands the
+         whole section visible at 390/1246/1919, and the footer is reachable
+         too. Page 2's own squeezed layout (incl. the known 3-column
+         collapse) is untouched. The footer keeps its light-theme page-2
+         colours via the body> rules below (the base footer.site colours are
+         light-grey text meant for a dark background). */
+      body > footer.site{color:#5f6a7a;padding:14px 16px 22px}
+      body > footer.site .f-brand{color:#1b2436}
+      body > footer.site a{color:#3d4a5e}
+      body > footer.site a:hover{color:#b97e04}
+      body > footer.site .fine{color:#66707f}
+      @media (max-width:640px){
+        .agent-sec{padding:28px 12px 34px}
+        .agent-sec .agent-card{padding:24px 20px 26px;border-radius:20px}
+        .agent-sec .agent-btns{flex-direction:column;gap:12px}
+        .agent-sec .agent-btn{flex:none;width:100%}
+      }
     </style>
   </head>
   <body>
@@ -2453,7 +2516,7 @@
             <a href="#checker">Check</a>
             <a href="#past-draws">Archive</a>
             <a href="#app">App</a>
-            <a href="https://morshedsarwar00-a11y.github.io/wini99-flutter/" target="_blank" rel="noopener">Agent</a>
+            <a href="#agent">Agent</a>
           </nav>
           <a class="btn btn-gold btn-app keep" href="https://morshedsarwar00-a11y.github.io/wini99-flutter/" target="_blank" rel="noopener">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14 7.8 9.8M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -3043,21 +3106,33 @@
           </div>
         </section>
 
-        <footer class="site">
-          <div class="f-row">
-            <span class="f-brand">WINI99</span>
-            <a href="#results">Latest result</a>
-            <a href="#checker" data-open-ticket>Check ticket</a>
-            <a href="#prizes">Prize table</a>
-            <a href="#past-draws">Past draws</a>
-            <a href="#faq">FAQ</a>
-            <button class="sa-link" id="saOpen" type="button">Super Admin</button>
-            <span class="fine">This page does not sell tickets · Play responsibly, 18+</span>
-          </div>
-        </footer>
-
       </div>
     </div>
+
+    <section class="agent-sec" id="agent" aria-label="Become or contact an agent">
+      <div class="agent-card">
+        <h2>Become or contact an agent</h2>
+        <p>Want to top up, cash out or work as an agent? Message us and an agent will reply.</p>
+        <div class="agent-btns">
+          <a class="agent-btn wa" href="https://wa.me/966654384984" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="agent-btn tg" href="https://t.me/+966654384984" target="_blank" rel="noopener">Telegram</a>
+          <a class="agent-btn call" href="tel:+966654384984">Call us</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site">
+      <div class="f-row">
+        <span class="f-brand">WINI99</span>
+        <a href="#results">Latest result</a>
+        <a href="#checker" data-open-ticket>Check ticket</a>
+        <a href="#prizes">Prize table</a>
+        <a href="#past-draws">Past draws</a>
+        <a href="#faq">FAQ</a>
+        <button class="sa-link" id="saOpen" type="button">Super Admin</button>
+        <span class="fine">This page does not sell tickets · Play responsibly, 18+</span>
+      </div>
+    </footer>
 
     <!-- ================= WINNER LIST MODAL (Previous Draw) ================= -->
     <div class="modal-overlay" id="winnerModal" hidden role="dialog" aria-modal="true" aria-labelledby="winnerModalTitle">
