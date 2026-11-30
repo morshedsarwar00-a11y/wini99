@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <meta name="description" content="wini99 results — latest winning numbers, ticket checker, prize table, past draws, and our own wini99 app — open it free." />
+    <meta name="description" content="wini99 results — latest winning numbers, ticket checker, archive, and our own wini99 app — open it free." />
     <link rel="icon" href="data:," />
     <title>wini99 — Results, Ticket Checker &amp; App</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1995,7 +1995,7 @@
       .hero-slide.hc-app .hc-sub{color:#1b2436}
       .hero-slide.hc-app .btn-outline-w{border-color:rgba(27,36,54,.6);color:#0b1220;background:rgba(255,255,255,.6)}
       .hero-slide.hc-app .btn-outline-w:hover{background:#ffffff}
-      /* dark buttons (Full prize table, Results, Close, SA Reset/Add)
+      /* dark buttons (Results, Close, SA Reset/Add)
          -> real gold, same hardcoded gold as the gold app button
          (the --gold variables were redefined to light blue by FINAL 13,
          so var(--gold) would render blue here — hence literal hex) */
@@ -2395,7 +2395,7 @@
          WRITING changed to the reference's labels, not just the pill style.
          FINAL 31 only restyled the container and kept the old six labels —
          that was wrong. Now the pill holds exactly FIVE links in order:
-         Results -> #results, Check -> #checker, Archive -> #past-draws,
+         Results -> #results, Check -> #checker, Archive -> #game-checker,
          App -> #app, Agent -> the Flutter app URL (same as the gold
          "Open wini99 app" button — the agent panel lives in the app, not
          on this page). Pill style (lavender #ece9f5, radius 999px, shadow)
@@ -2590,7 +2590,7 @@
           <nav class="main" aria-label="Main">
             <a href="#results">Results</a>
             <a href="#checker">Check</a>
-            <a href="#past-draws">Archive</a>
+            <a href="#game-checker">Archive</a>
             <a href="#app">App</a>
             <a href="#agent">Agent</a>
           </nav>
@@ -2738,7 +2738,7 @@
             <div class="hero-actions">
               <a class="btn btn-red" href="#checker">Play Now!</a>
               <a class="btn btn-outline-w" href="#checker" data-open-ticket>Check Ticket</a>
-              <a class="btn btn-outline-w" href="#prizes">Prize Table</a>
+              <a class="btn btn-outline-w" href="#results">Results</a>
             </div>
           </div>
 
@@ -2872,7 +2872,6 @@
               <span class="grp"><b>Last 2 · QR 2,000</b><span class="num-chip">85</span></span>
             </div>
             <div class="rp-actions">
-              <a class="btn btn-dark" href="#prizes">Full prize table</a>
               <button class="btn btn-white" id="copyResults" type="button" style="border-color:var(--line)">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                 Copy results
@@ -3062,86 +3061,6 @@
           </div>
         </section>
 
-        <div class="p2-grid">
-          <section class="p2-col" id="prizes" aria-label="Prize table">
-            <h2>Prize table</h2>
-            <table class="prizes">
-              <thead><tr><th scope="col">Prize</th><th scope="col" class="n-col">Winning numbers</th><th scope="col" class="amt">Per winner</th></tr></thead>
-              <tbody>
-                <tr class="hl"><td>1st prize</td><td class="n-col">1</td><td class="amt">QR 6,000,000</td></tr>
-                <tr><td>Next to 1st prize (±1)</td><td class="n-col">2</td><td class="amt">QR 100,000</td></tr>
-                <tr><td>2nd prize</td><td class="n-col">5</td><td class="amt">QR 200,000</td></tr>
-                <tr><td>3rd prize</td><td class="n-col">10</td><td class="amt">QR 80,000</td></tr>
-                <tr><td>4th prize</td><td class="n-col">50</td><td class="amt">QR 40,000</td></tr>
-                <tr><td>5th prize</td><td class="n-col">100</td><td class="amt">QR 20,000</td></tr>
-                <tr><td>First 3 digits</td><td class="n-col">2</td><td class="amt">QR 4,000</td></tr>
-                <tr><td>Last 3 digits</td><td class="n-col">2</td><td class="amt">QR 4,000</td></tr>
-                <tr><td>Last 2 digits</td><td class="n-col">1</td><td class="amt">QR 2,000</td></tr>
-              </tbody>
-            </table>
-            <p class="table-note">9 prize categories per draw · ticket QR 80 · prize figures in Qatari Riyal (QR). Play responsibly, 18+.</p>
-
-          </section>
-
-          <section class="p2-col" id="past-draws" aria-label="Past draws">
-            <h2>Past draws</h2>
-            <div class="draws-stack">
-              <article class="draw-card c1">
-                <div class="d-top"><div class="d-row1"><span class="d-date">01 November 2026</span> <span class="tag-latest">Latest</span> <span class="d-lbl">1st prize</span></div><div class="d-row2"><span class="d-val" id="pdWinNum">423224</span><button class="mini-link" type="button" data-check-draw="2026-11-01">Check a ticket from this draw</button></div></div>
-                <div class="d-meta">
-                  <span class="dm"><b>First 3</b> <span>300·950</span></span>
-                  <span class="dm"><b>Last 3</b> <span>393·804</span></span>
-                  <span class="dm dm-l2"><b>Last 2</b> <span>85</span></span>
-                  <span class="dm dm-nx"><b>Next ±1</b> <span id="pdNear">423223·423225</span></span>
-                </div>
-              </article>
-              <article class="draw-card c2">
-                <div class="d-top"><div class="d-row1"><span class="d-date">16 October 2026</span> <span class="d-lbl">1st prize</span></div><div class="d-row2"><span class="d-val">011781</span><button class="mini-link" type="button" data-check-draw="2026-10-16">Check a ticket from this draw</button></div></div>
-                <div class="d-meta">
-                  <span class="dm"><b>First 3</b> <span>392·402</span></span>
-                  <span class="dm"><b>Last 3</b> <span>171·255</span></span>
-                  <span class="dm dm-l2"><b>Last 2</b> <span>48</span></span>
-                  <span class="dm dm-nx"><b>Next ±1</b> <span>011780·011782</span></span>
-                </div>
-              </article>
-              <article class="draw-card c3">
-                <div class="d-top"><div class="d-row1"><span class="d-date">01 October 2026</span> <span class="d-lbl">1st prize</span></div><div class="d-row2"><span class="d-val">402701</span><button class="mini-link" type="button" data-check-draw="2026-10-01">Check a ticket from this draw</button></div></div>
-                <div class="d-meta">
-                  <span class="dm"><b>First 3</b> <span>791·912</span></span>
-                  <span class="dm"><b>Last 3</b> <span>058·396</span></span>
-                  <span class="dm dm-l2"><b>Last 2</b> <span>70</span></span>
-                  <span class="dm dm-nx"><b>Next ±1</b> <span>402700·402702</span></span>
-                </div>
-              </article>
-            </div>
-          </section>
-
-          <section class="p2-col faq-col" id="faq" aria-label="Frequently asked questions">
-            <h2>FAQ</h2>
-            <div class="faq-list">
-              <details class="faq">
-                <summary>When are wini99 draws held?</summary>
-                <p>The next draw date and time are shown at the top of this page — Qatar time (AST).</p>
-              </details>
-              <details class="faq">
-                <summary>Can residents and visitors in Qatar use this page?</summary>
-                <p>Yes — Qatar is home to a large international community, and this page is written for residents and visitors alike. This page does not sell tickets; to play, use the wini99 app.</p>
-              </details>
-              <details class="faq">
-                <summary>Are the prize amounts on this page final?</summary>
-                <p>No — every prize amount here is shown in Qatari Riyal (QR).</p>
-              </details>
-              <details class="faq">
-                <summary>How long do I have to claim a prize?</summary>
-                <p>There is nothing to claim from this page.</p>
-              </details>
-              <details class="faq">
-                <summary>Is the wini99 app the official lottery app?</summary>
-                <p>No. wini99 is our own number game app — Single Number (predict 1 digit, 9.5x) and Triple Number (predict 3 digits, up to 950x). It does not sell official lottery tickets and is not connected to any official lottery body.</p>
-              </details>
-            </div>
-          </section>
-        </div>
 
         <details class="allnums" id="allPrizes">
           <summary>All winning numbers — 01 November 2026</summary>
@@ -3259,9 +3178,7 @@
         <span class="f-brand">WINI99</span>
         <a href="#results">Latest result</a>
         <a href="#checker" data-open-ticket>Check ticket</a>
-        <a href="#prizes">Prize table</a>
-        <a href="#past-draws">Past draws</a>
-        <a href="#faq">FAQ</a>
+        <a href="#game-checker">Archive</a>
         <button class="sa-link" id="saOpen" type="button">Super Admin</button>
         <span class="fine">This page does not sell tickets · Play responsibly, 18+</span>
       </div>
@@ -4302,7 +4219,7 @@
         });
         /* ---------- Super Admin: Latest Result (01 November 2026) ----------
            The panel's value is the single source of truth for the latest
-           result number: the RESULTS card, the past-draws card, the
+           result number: the RESULTS card, the
            ticket checker (via DRAWS), the draw preview and the winners
            list (1st prize + next-to-1st tickets for 01 November 2026)
            all follow it. Only the 1st-prize number changes; the other
