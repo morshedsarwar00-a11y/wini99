@@ -2628,6 +2628,36 @@
         .ndb-time{font-size:1.6rem}
         .ndb-time.past{font-size:1rem}
       }
+      /* ============ FINAL 39 — compact single-row header nav (2026-12-01) ============
+         User order 01:02 (phone screenshot of the pill nav): "এইটা উপরে Logo
+         এর পাশে একটু ছোট করে দাও" — make the pill smaller and put it up
+         beside the logo. FINAL 31 had dropped the pill to a full-width
+         second row at <=1020px, so the header was 131px tall at 390; this
+         override keeps ONE header row at every size: the pill stays beside
+         the logo, shrunk so logo + nav fit at 390. The LOGO is untouched
+         (still 64px tall / ~75px wide at 390; wrap content is 362px, the
+         shrunk nav is ~220px). All four labels stay visible and tappable —
+         no label dropped, no hamburger. The nav may only scroll inside
+         itself on ultra-narrow screens (<360px) as a safety net (min-width:0
+         + overflow-x:auto, hidden scrollbar); at 390 it fits without
+         scrolling (verified). Next-draw bar stays directly below the header;
+         the header at 390 is now ~72px instead of 131px. Pure CSS — no HTML
+         moved. */
+      header.site nav.main a{font-size:.85rem;padding:7px 10px;min-height:36px}
+      header.site nav.main{padding:3px 6px;gap:2px}
+      @media (max-width:1020px){
+        header.site .wrap{flex-wrap:nowrap;row-gap:0}
+        header.site nav.main{order:0;flex:0 1 auto;min-width:0;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+        header.site nav.main::-webkit-scrollbar{display:none}
+      }
+      @media (max-width:760px){
+        header.site .wrap{gap:8px}
+        header.site nav.main a{font-size:.75rem;padding:5px 8px;min-height:30px}
+        header.site nav.main{padding:3px 4px;gap:0}
+      }
+      @media (max-width:380px){
+        header.site nav.main a{font-size:.7rem;padding:4px 6px;min-height:28px}
+      }
     </style>
   </head>
   <body>
