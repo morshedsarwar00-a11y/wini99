@@ -2658,17 +2658,23 @@
       @media (max-width:380px){
         header.site nav.main a{font-size:.7rem;padding:4px 6px;min-height:28px}
       }
+
+      /* ===== FINAL 40 — top snap anchor + local time =====
+         The removed top strip used to be the document's FIRST scroll-snap
+         point (scroll-snap-align:start) under html{scroll-snap-type:y
+         proximity}. Without it the browser snap-scrolled the page on load
+         to .page1 (147px down), hiding the purple next-draw bar above the
+         viewport — and scrollTo(0,0) snapped straight back. This
+         zero-height anchor restores the snap point at 0 (verified: with
+         it, scrollTo(0,0) sticks at 0; scrolling down still snaps to
+         .page1/.page2 as before). No visual or layout change. */
+      .top-anchor{height:0;overflow:hidden;scroll-snap-align:start}
     </style>
   </head>
   <body>
 
-    <div class="topstrip" id="top">
-      <div class="wrap">
-        <span class="next"><span class="dot" aria-hidden="true"></span> Next draw <b style="color:#fff" id="miniDrawDate">1 December 2026</b> · <span id="miniCountdown">2:30pm Qatar time</span></span>
-      </div>
-    </div>
-
-    <header class="site">
+    <div class="top-anchor" aria-hidden="true"></div>
+    <header class="site" id="top">
         <div class="wrap">
           <a class="brand" href="#top" aria-label="wini99 — home">
             <img class="brand-logo" src="logo-lockup.webp" alt="wini99" decoding="async">
@@ -2709,7 +2715,7 @@
         <div class="hero-slide hc-banner" data-slide="0" aria-hidden="true">
           <a class="hc-banner-link" href="https://morshedsarwar00-a11y.github.io/wini99-flutter/" target="_blank" rel="noopener" aria-label="Play the wini99 number game — pick 1-10 for 9.5x, 000-999 for 950x">
             <img class="hc-banner-poster" src="jackpot-banner.webp" fetchpriority="high" decoding="async" alt="The Multiplier Jackpot — choose 1 to 10 for 9.5x or 000 to 999 for 950x. Jackpot winner, 950x multiplier.">
-            <span class="hc-model"><img src="model-fast-games.webp" decoding="async" alt="wini99 Fast Games hostess with gold coins, red envelopes and prizes"><span class="hc-model-label" id="hcModelLabel">Next Draw · 1 Dec 2026 · 2:30 PM AST</span></span>
+            <span class="hc-model"><img src="model-fast-games.webp" decoding="async" alt="wini99 Fast Games hostess with gold coins, red envelopes and prizes"><span class="hc-model-label" id="hcModelLabel">Next Draw · 1 Dec 2026 · 5:30 PM</span></span>
           </a>
         </div>
         <div class="hero-slide hc-uae" data-slide="1" aria-hidden="true">
@@ -2717,7 +2723,7 @@
             <div class="hc-uae-left">
               <span class="hc-uae-eyebrow">Next Draw</span>
               <h2 class="hc-uae-head" id="hcNextDate">1 December 2026</h2>
-              <div class="hc-uae-sub" id="hcNextSub">Tuesday · 2:30 PM AST</div>
+              <div class="hc-uae-sub" id="hcNextSub">Tuesday · 5:30 PM</div>
               <div class="hc-uae-badges">
                 <span class="hc-uae-badge"><b>QR 200,000</b><i>2nd Prize</i></span>
                 <span class="hc-uae-badge hc-uae-badge-big"><b>QR 6,000,000</b><i>Grand Prize</i></span>
@@ -2726,7 +2732,7 @@
             </div>
             <div class="hc-uae-right">
               <div class="hc-uae-cal" id="hcCal" role="img" aria-label="Calendar of the next draw month — next draw day circled"></div>
-              <div class="hc-uae-clock"><span class="hc-uae-clock-tag">Draw Time</span><span class="hc-uae-clock-v" id="hcClock">2:30 PM</span></div>
+              <div class="hc-uae-clock"><span class="hc-uae-clock-tag">Draw Time</span><span class="hc-uae-clock-v" id="hcClock">5:30 PM</span></div>
             </div>
           </div>
         </div>
@@ -2769,7 +2775,7 @@
           <div class="wrap">
             <span class="kicker">Next Draw</span>
             <h2 class="hc-win-title">Tuesday, <b>1 December 2026</b></h2>
-            <p class="hc-win-time">2:30 PM AST</p>
+            <p class="hc-win-time">5:30 PM</p>
             <p class="hc-win-prize"><span class="wp-label">Grand Prize</span><span class="wp-amt">QR 6,000,000</span></p>
             <div class="hc-win-chips"><span class="hc-win-chip">2nd Prize <b>QR 200,000</b></span><span class="hc-win-chip">3rd Prize <b>QR 80,000</b></span></div>
             <a class="btn btn-gold" href="https://morshedsarwar00-a11y.github.io/wini99-flutter/" target="_blank" rel="noopener">Play Now</a>
@@ -2781,7 +2787,7 @@
           <div class="wrap">
             <span class="kicker">Next Draw</span>
             <h2 class="hc-win-title">Tuesday, <b>1 December 2026</b></h2>
-            <p class="hc-win-time">2:30 PM AST</p>
+            <p class="hc-win-time">5:30 PM</p>
             <p class="hc-win-prize"><span class="wp-label">Grand Prize</span><span class="wp-amt">QR 6,000,000</span></p>
             <div class="hc-win-chips"><span class="hc-win-chip">2nd Prize <b>QR 200,000</b></span><span class="hc-win-chip">3rd Prize <b>QR 80,000</b></span></div>
             <a class="btn btn-gold" href="https://morshedsarwar00-a11y.github.io/wini99-flutter/" target="_blank" rel="noopener">Play Now</a>
@@ -2878,7 +2884,7 @@
             <div class="advantages">
               <div class="adv">
                 <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 2.6v5.2c0 4.6-3 8.4-7 10.2-4-1.8-7-5.6-7-10.2V5.6z" stroke="#c20025" stroke-width="1.9" stroke-linejoin="round"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4" stroke="#c20025" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                <div><b>Fair Draw</b><span>Draw date &amp; time announced in advance — Qatar time.</span></div>
+                <div><b>Fair Draw</b><span>Draw date &amp; time announced in advance.</span></div>
               </div>
               <div class="adv">
                 <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="#c20025" stroke-width="1.9"/><path d="m15.5 15.5 5 5" stroke="#c20025" stroke-width="1.9" stroke-linecap="round"/><path d="m7.8 10.6 1.9 1.9 3.4-3.6" stroke="#c20025" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -3078,7 +3084,7 @@
             <button class="btn btn-gold" id="saSet" type="button">Set Draw Time</button>
           </div>
           <div class="sa-form">
-            <span class="sa-form-label">Or set a date &amp; time (Qatar time)</span>
+            <span class="sa-form-label">Or set a date &amp; time (your local time)</span>
             <div class="sa-field">
               <label for="saDateTime">Draw date &amp; time</label>
               <input id="saDateTime" type="datetime-local" />
@@ -3087,7 +3093,7 @@
           </div>
           <p class="sa-msg" id="saMsg" role="status" aria-live="polite"></p>
           <div class="modal-actions">
-            <button class="btn btn-dark" id="saReset" type="button">Reset to 1 December 2026, 2:30 PM AST</button>
+            <button class="btn btn-dark" id="saReset" type="button">Reset to Tuesday, 1 December 2026 · 5:30 PM</button>
           </div>
         </div>
 
@@ -3788,10 +3794,13 @@
         var bigS = document.getElementById("bigCdS");
         var bigCells = document.getElementById("bigCdCells");
         var bigDate = document.getElementById("bigCdDate");
-        var dateFmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Qatar", weekday: "long", day: "numeric", month: "long", year: "numeric" });
-        var shortFmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Qatar", day: "numeric", month: "long", year: "numeric" });
-        var shortMonFmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Qatar", day: "numeric", month: "short", year: "numeric" }); /* for the small model label — keeps it one line */
-        var timeFmt = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Qatar", hour: "numeric", minute: "2-digit", hour12: true });
+        /* FINAL 40 — local time: no timeZone option, so every draw date/time
+           display renders in the VISITOR'S local timezone. The draw instant
+           itself is unchanged (1 Dec 2026, 2:30 PM AST = 11:30 UTC). */
+        var dateFmt = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+        var shortFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
+        var shortMonFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" }); /* for the small model label — keeps it one line */
+        var timeFmt = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", hour12: true });
         var revealedFor = 0;
         /* Countdown window: how long before the draw the live HH:MM:SS countdown
            appears. Default 2 minutes (test setting) — the Super Admin panel's
@@ -3802,21 +3811,21 @@
         function leadShort(){ return countdownLeadMin === 1 ? "1 min" : countdownLeadMin + " min"; }
 
         /* ---------- dynamic calendar on slide 1 ----------
-           Rendered from the panel's Next Draw Time (Qatar wall time):
+           Rendered from the panel's Next Draw Time in the VISITOR'S local
+           time (FINAL 40 — no Qatar time anywhere on the page):
            the month of the next draw, correct weekday alignment and
            days-in-month, prev/next-month spillover days greyed; a red
            ring on the next-draw day itself (the panel's date) — no
            other day is marked. Re-renders whenever the target changes. */
         var calKey = "";
         var CAL_MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-        function qatarParts(d){
-          var q = new Date(d.getTime() + 3 * 3600 * 1000);
-          return { y: q.getUTCFullYear(), m: q.getUTCMonth(), day: q.getUTCDate() };
+        function localParts(d){
+          return { y: d.getFullYear(), m: d.getMonth(), day: d.getDate() };
         }
         function renderCalendar(){
           var cal = document.getElementById("hcCal");
           if (!cal || !target) return;
-          var p = qatarParts(target);
+          var p = localParts(target);
           var key = p.y + "-" + p.m + "-" + p.day;
           if (key === calKey) return;
           calKey = key;
@@ -3862,7 +3871,7 @@
           if (saCdMinutes && document.activeElement !== saCdMinutes) saCdMinutes.value = countdownLeadMin;
         }
         var saLastFocus = null;
-        function fullTimeStr(d){ return dateFmt.format(d) + " · " + timeFmt.format(d).toUpperCase() + " AST"; }
+        function fullTimeStr(d){ return dateFmt.format(d) + " · " + timeFmt.format(d).toUpperCase(); }
         function refreshSaCurrent(){
           if (!target || !saCurrent) return;
           saCurrent.textContent = fullTimeStr(target) + (customDraw ? " (custom time set by Super Admin)" : "");
@@ -3913,8 +3922,8 @@
           if (!v){ saMsg.textContent = "Pick a date and time first."; return; }
           var parts = v.split("T");
           var dp = parts[0].split("-"), tp = (parts[1] || "00:00").split(":");
-          var t = new Date(Date.UTC(+dp[0], +dp[1] - 1, +dp[2], +tp[0], +(tp[1] || 0), 0) - 3 * 3600 * 1000); /* entered as Qatar wall time */
-          if (isNaN(t.getTime()) || t.getTime() <= Date.now()){ saMsg.textContent = "Pick a future date and time (Qatar time)."; return; }
+          var t = new Date(+dp[0], +dp[1] - 1, +dp[2], +tp[0], +(tp[1] || 0), 0); /* datetime-local is the admin's local time (FINAL 40) */
+          if (isNaN(t.getTime()) || t.getTime() <= Date.now()){ saMsg.textContent = "Pick a future date and time."; return; }
           target = t;
           customDraw = true;
           revealedFor = 0;
@@ -4130,12 +4139,15 @@
           tick();
           renderCalendar();
           refreshSaCurrent();
-          saMsg.textContent = "Reset — Next Draw is back to 1 December 2026, 2:30 PM AST.";
+          saMsg.textContent = "Reset — Next Draw is back to " + fullTimeStr(target) + ".";
         });
         refreshSaCurrent();
         refreshSaCd();
-        /* FINAL 38 — next-draw bar refresh: the SAME `target` as the red
-           strip, so a Super Admin Next Draw change moves this bar too.
+        /* FINAL 40 — Reset button shows the default draw in LOCAL time. */
+        var saResetBtn = document.getElementById("saReset");
+        if (saResetBtn) saResetBtn.textContent = "Reset to " + fullTimeStr(new Date(Date.UTC(2026, 11, 1, 11, 30, 0)));
+        /* FINAL 38 — next-draw bar refresh: the SAME `target` as tick(),
+           so a Super Admin Next Draw change moves this bar too.
            Hours are NOT capped at 24 (pad() never truncates), so the bar
            stays sensible more than a day out. If the draw time has passed
            (diff <= 0) the bar shows the panel's draw date-time text
@@ -4149,7 +4161,7 @@
           var d = target.getTime() - Date.now();
           if (d <= 0){
             ndbTime.classList.add("past");
-            ndbTime.textContent = shortFmt.format(target) + " · " + timeFmt.format(target).toUpperCase() + " AST";
+            ndbTime.textContent = shortFmt.format(target) + " · " + timeFmt.format(target).toUpperCase();
             return;
           }
           ndbTime.classList.remove("past");
@@ -4169,9 +4181,9 @@
             refreshNdb(); /* FINAL 38 — bar flips to the next draw at once */
             return;
           }
-          var timeStr = timeFmt.format(target).toUpperCase() + " AST";
+          var timeStr = timeFmt.format(target).toUpperCase();
           if (titleEl) titleEl.textContent = dateFmt.format(target) + " · " + timeStr;
-          miniDate.textContent = shortFmt.format(target);
+          if (miniDate) miniDate.textContent = shortFmt.format(target);
           /* big premium countdown block in Page 1's open space — the SAME
              target as the strip, so a Super Admin Next Draw change moves
              this block too. It runs ONLY in the last 24 hours before the
@@ -4183,11 +4195,20 @@
           var hcClock = document.getElementById("hcClock");
           if (hcClock) hcClock.textContent = timeFmt.format(target).toUpperCase();
           var hcModelLabel = document.getElementById("hcModelLabel");
-          if (hcModelLabel) hcModelLabel.textContent = "Next Draw · " + shortMonFmt.format(target) + " · " + timeFmt.format(target).toUpperCase() + " AST";
+          if (hcModelLabel) hcModelLabel.textContent = "Next Draw · " + shortMonFmt.format(target) + " · " + timeFmt.format(target).toUpperCase();
           var hcNextDate = document.getElementById("hcNextDate");
           if (hcNextDate) hcNextDate.textContent = shortFmt.format(target);
           var hcNextSub = document.getElementById("hcNextSub");
           if (hcNextSub) hcNextSub.textContent = dateFmt.format(target).split(",")[0] + " · " + timeStr;
+          /* FINAL 40 — slides 5–6 overlays in local time too (hidden slides,
+             but their text must not carry AST either). */
+          var winTimes = document.querySelectorAll(".hc-win-time");
+          for (var w = 0; w < winTimes.length; w++) winTimes[w].textContent = timeFmt.format(target).toUpperCase();
+          var winTitles = document.querySelectorAll(".hc-win-title");
+          for (var w2 = 0; w2 < winTitles.length; w2++){
+            var df = dateFmt.format(target), c = df.indexOf(",");
+            winTitles[w2].innerHTML = df.slice(0, c + 1) + " <b>" + df.slice(c + 2) + "</b>";
+          }
           renderCalendar();
           if (diff > 24 * 3600 * 1000){
             /* more than 24h to go: date only, no countdown tiles */
@@ -4202,25 +4223,25 @@
             /* waiting: static date/time only — no running countdown anywhere */
             if (strip){ strip.classList.add("is-waiting"); strip.classList.remove("is-live"); }
             if (labelEl) labelEl.textContent = "Next Draw";
-            if (noteEl) noteEl.textContent = shortFmt.format(target) + " · " + timeFmt.format(target).toUpperCase() + " Qatar time · countdown starts " + leadShort() + " before";
+            if (noteEl) noteEl.textContent = shortFmt.format(target) + " · " + timeFmt.format(target).toUpperCase() + " · countdown starts " + leadShort() + " before";
             if (waitTime) waitTime.textContent = timeStr;
             if (waitSub) waitSub.textContent = "Countdown starts " + leadShort() + " before";
-            mini.textContent = timeFmt.format(target) + " Qatar time";
+            if (mini) mini.textContent = timeFmt.format(target);
           } else {
             /* inside the Super-Admin-set window: live HH:MM:SS countdown, ticking every second */
             if (strip){ strip.classList.add("is-live"); strip.classList.remove("is-waiting"); }
             if (labelEl) labelEl.textContent = "Draw Starts In";
-            if (noteEl) noteEl.textContent = "Live Draw Soon — draw at " + timeStr + " Qatar time · countdown window " + leadText();
+            if (noteEl) noteEl.textContent = "Live Draw Soon — draw at " + timeStr + " · countdown window " + leadText();
             var hh = Math.floor(diff / 3600000);
             var mi = Math.floor(diff % 3600000 / 60000);
             var ss = Math.floor(diff % 60000 / 1000);
             var cdHEl = document.getElementById("cdH"); if (cdHEl) cdHEl.textContent = pad(hh);
             var cdMEl = document.getElementById("cdM"); if (cdMEl) cdMEl.textContent = pad(mi);
             var cdSEl = document.getElementById("cdS"); if (cdSEl) cdSEl.textContent = pad(ss);
-            mini.textContent = "LIVE DRAW SOON · Draw starts in " + pad(hh) + ":" + pad(mi) + ":" + pad(ss);
+            if (mini) mini.textContent = "LIVE DRAW SOON · Draw starts in " + pad(hh) + ":" + pad(mi) + ":" + pad(ss);
           }
           refreshSaCurrent();
-          refreshNdb(); /* FINAL 38 — bar ticks every second with the strip */
+          refreshNdb(); /* FINAL 38 — bar ticks every second with tick() */
         }
         tick();
         setInterval(tick, 1000);
