@@ -2389,6 +2389,38 @@
          !important on the buttons themselves, so no carousel JS can ever
          bring them back. */
       .hc-prev,.hc-next{display:none !important}
+      /* ============ FINAL 31 — pill-style header nav (2026-11-30) ============
+         User order 22:33 (two screenshots: current plain-text header nav vs
+         target pill bar in a light-lavender rounded pill): "er bodole ei
+         rokom kore dao" — make it like this instead. STYLE ONLY from the
+         reference: the website keeps its own six links + destinations
+         (Home, Results, Check Ticket, Prize Table, Past Draws, FAQ); the
+         target's items (Results/Check/Archive/App/Agent) are the app's nav,
+         NOT this page's sections. The "Open wini99 app" gold button was
+         moved out of <nav> in the markup (same href, same classes) so the
+         pill wraps only the six text links; logo + button are otherwise
+         untouched. FINAL 30 (hidden carousel arrows) stays in place above.
+         Mobile/tablet (<=1020px): the pill drops to a full-width second row
+         and scrolls horizontally inside itself, so all six links stay
+         reachable with no overflow and no cut-off; the header stays two
+         compact rows, logo + app button on the first row as before. */
+      header.site nav.main{
+        background:#ece9f5;
+        border-radius:999px;
+        box-shadow:0 2px 10px rgba(35,30,70,.14), inset 0 0 0 1px rgba(35,30,70,.06);
+        padding:4px 8px;
+        gap:2px;
+        justify-content:space-evenly;
+      }
+      header.site nav.main a{color:#23263a;text-shadow:none}
+      header.site nav.main a:hover{background:rgba(35,30,70,.08);color:#23263a;box-shadow:none}
+      @media (max-width:1020px){
+        header.site .wrap{flex-wrap:wrap;row-gap:8px}
+        header.site nav.main{order:3;flex:1 1 100%;margin-left:0;overflow-x:auto;scrollbar-width:none}
+        header.site nav.main::-webkit-scrollbar{display:none}
+        header.site nav.main a{display:inline-flex !important;flex:none}
+        header.site .btn-app{margin-left:auto}
+      }
     </style>
   </head>
   <body>
@@ -2411,11 +2443,11 @@
             <a href="#prizes">Prize Table</a>
             <a href="#past-draws">Past Draws</a>
             <a href="#faq">FAQ</a>
-            <a class="btn btn-gold btn-app keep" href="https://morshedsarwar00-a11y.github.io/wini99-flutter/" target="_blank" rel="noopener">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14 7.8 9.8M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Open wini99 app
-            </a>
           </nav>
+          <a class="btn btn-gold btn-app keep" href="https://morshedsarwar00-a11y.github.io/wini99-flutter/" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14 7.8 9.8M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Open wini99 app
+          </a>
         </div>
       </header>
 
