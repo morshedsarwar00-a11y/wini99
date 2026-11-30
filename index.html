@@ -2572,6 +2572,37 @@
         .gc-row{padding:10px 12px}
         .gc-chip{min-width:38px;font-size:.95rem}
       }
+      /* ============ FINAL 37 — Agent + App modals (2026-12-01) ============
+         User order 00:32 + 00:34: nav "Agent" click opens ONLY the agent card
+         as a popup modal; nav "App" click opens ONLY the "Download the app"
+         card as a popup modal — same pattern as the Check Ticket modal
+         (overlay + centered card + × + overlay-click + Esc + scrollY save /
+         lock / restore). The modal cards reuse the sections' own styles
+         (agent-btns/agent-btn, download-btns/dl-btn) so each modal looks
+         exactly like its card. Bottom sections #agent / #download / #app
+         are unchanged and still reachable by scrolling. */
+      .agent-modal-card,.app-modal-card{border-radius:24px;padding:34px 40px 38px;box-shadow:0 10px 30px rgba(35,30,70,.10)}
+      .agent-modal-card h2,.app-modal-card h2{margin:0 44px 10px 0;font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.15;color:#1f2340;font-weight:800}
+      .agent-modal-card p{margin:0 0 24px;font-size:clamp(1rem,2vw,1.2rem);line-height:1.5;color:#6b7194}
+      .agent-modal-card .agent-btns{display:flex;gap:16px}
+      .agent-modal-card .agent-btn{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:58px;padding:14px 10px;border-radius:14px;color:#fff !important;font-weight:800;font-size:clamp(1rem,2vw,1.25rem);text-decoration:none;text-align:center}
+      .agent-modal-card .agent-btn.wa{background:#1faa55}
+      .agent-modal-card .agent-btn.tg{background:#1e9bd7}
+      .agent-modal-card .agent-btn.call{background:linear-gradient(135deg,#7c3aed,#ec4899)}
+      .agent-modal-card .agent-btn:hover{filter:brightness(1.07)}
+      .app-modal-card h2{margin-bottom:16px}
+      .app-modal-card .download-btns{display:flex;gap:16px}
+      .app-modal-card .dl-btn{flex:1 1 0;display:flex;align-items:center;gap:14px;min-height:76px;padding:16px 22px;border-radius:16px;background:#1d1038;color:#fff !important;text-decoration:none}
+      .app-modal-card .dl-btn svg{flex:none;width:30px;height:30px}
+      .app-modal-card .dl-btn .dl-txt{display:flex;flex-direction:column;line-height:1.25}
+      .app-modal-card .dl-btn .dl-small{font-size:.92rem;font-weight:600;opacity:.92}
+      .app-modal-card .dl-btn .dl-big{font-size:clamp(1.05rem,2.2vw,1.35rem);font-weight:800}
+      .app-modal-card .dl-btn:hover{filter:brightness(1.18)}
+      @media (max-width:640px){
+        .agent-modal-card,.app-modal-card{padding:24px 20px 26px;border-radius:20px}
+        .agent-modal-card .agent-btns,.app-modal-card .download-btns{flex-direction:column;gap:12px}
+        .agent-modal-card .agent-btn,.app-modal-card .dl-btn{flex:none;width:100%}
+      }
     </style>
   </head>
   <body>
@@ -2590,8 +2621,8 @@
           <nav class="main" aria-label="Main">
             <a href="#ticket-checker">Check</a>
             <a href="#archive">Archive</a>
-            <a href="#app">App</a>
-            <a href="#agent">Agent</a>
+            <a href="#app" data-open-app>App</a>
+            <a href="#agent" data-open-agent>Agent</a>
           </nav>
         </div>
       </header>
@@ -3130,6 +3161,38 @@
       </div>
     </div>
 
+    <!-- agent modal (FINAL 37): the same card as the bottom agent section, opened from nav "Agent" -->
+    <div class="modal-overlay" id="agentModal" hidden role="dialog" aria-modal="true" aria-labelledby="agentModalTitle">
+      <div class="modal-card agent-modal-card">
+        <button class="modal-close" id="agentModalClose" type="button" aria-label="Close agent contact">&times;</button>
+        <h2 id="agentModalTitle">Become or contact an agent</h2>
+        <p>Want to top up, cash out or work as an agent? Message us and an agent will reply.</p>
+        <div class="agent-btns">
+          <a class="agent-btn wa" href="https://wa.me/966654384984" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="agent-btn tg" href="https://t.me/+966654384984" target="_blank" rel="noopener">Telegram</a>
+          <a class="agent-btn call" href="tel:+966654384984">Call us</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- app modal (FINAL 37): the same card as the bottom download section, opened from nav "App" -->
+    <div class="modal-overlay" id="appModal" hidden role="dialog" aria-modal="true" aria-labelledby="appModalTitle">
+      <div class="modal-card app-modal-card">
+        <button class="modal-close" id="appModalClose" type="button" aria-label="Close app download">&times;</button>
+        <h2 id="appModalTitle">Download the app</h2>
+        <div class="download-btns">
+          <a class="dl-btn" href="https://raw.githubusercontent.com/morshedsarwar00-a11y/wini99-flutter/main/wini99-latest.apk">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-2.86-1.21-6.08-1.21-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg>
+            <span class="dl-txt"><span class="dl-small">Get it for</span><span class="dl-big">Android (APK)</span></span>
+          </a>
+          <a class="dl-btn" href="https://morshedsarwar00-a11y.github.io/wini99-flutter/" target="_blank" rel="noopener">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/></svg>
+            <span class="dl-txt"><span class="dl-small">Get it for</span><span class="dl-big">iPhone / iPad</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+
     <script>
       "use strict";
       /* Draw data for the wini99 page — update when official draw data is available (snapshot: 10 Nov 2026). */
@@ -3364,6 +3427,52 @@
         document.getElementById("ticketModalClose").addEventListener("click", closeTicketModal);
         modal.addEventListener("click", function(ev){ if (ev.target === modal) closeTicketModal(); });
         document.addEventListener("keydown", function(ev){ if (ev.key === "Escape" && !modal.hidden) closeTicketModal(); });
+      })();
+
+      /* ---- agent + app modals (FINAL 37): same pattern as the ticket modal ----
+         Nav "Agent" opens only the agent card; nav "App" opens only the
+         download card. Opening one closes the other if open; each closes
+         independently via × / overlay click / Esc. Scroll position is saved
+         on open and restored exactly on close (only once — when the last
+         open modal closes). */
+      (function(){
+        var agentModal = document.getElementById("agentModal");
+        var appModal = document.getElementById("appModal");
+        var lastFocus = null;
+        var savedScrollY = 0;
+        var openModal = null;
+        function openModalEl(m){
+          if (openModal && openModal !== m) closeModalEl(openModal);
+          if (!openModal){
+            lastFocus = document.activeElement;
+            savedScrollY = window.scrollY;
+            document.documentElement.style.overflow = "hidden";
+          }
+          openModal = m;
+          m.hidden = false;
+          var c = m.querySelector(".modal-close");
+          if (c) c.focus({ preventScroll: true });
+        }
+        function closeModalEl(m){
+          m.hidden = true;
+          if (openModal === m){
+            openModal = null;
+            document.documentElement.style.overflow = "";
+            if (window.scrollY !== savedScrollY) window.scrollTo({ top: savedScrollY, behavior: "instant" });
+            if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+          }
+        }
+        document.querySelectorAll("[data-open-agent]").forEach(function(a){
+          a.addEventListener("click", function(ev){ ev.preventDefault(); openModalEl(agentModal); });
+        });
+        document.querySelectorAll("[data-open-app]").forEach(function(a){
+          a.addEventListener("click", function(ev){ ev.preventDefault(); openModalEl(appModal); });
+        });
+        document.getElementById("agentModalClose").addEventListener("click", function(){ closeModalEl(agentModal); });
+        document.getElementById("appModalClose").addEventListener("click", function(){ closeModalEl(appModal); });
+        agentModal.addEventListener("click", function(ev){ if (ev.target === agentModal) closeModalEl(agentModal); });
+        appModal.addEventListener("click", function(ev){ if (ev.target === appModal) closeModalEl(appModal); });
+        document.addEventListener("keydown", function(ev){ if (ev.key === "Escape" && openModal) closeModalEl(openModal); });
       })();
 
       /* ---- next-draw countdown + big animated ticket preview ----
