@@ -2380,6 +2380,15 @@
          width (at 1919 slide 1 is 779px while slide 7's own content is
          only 566px — the user's screenshot shows the taller frame). */
       .hero-slide[data-slide="6"]{display:flex !important;visibility:visible !important;opacity:1 !important;pointer-events:auto !important}
+      /* ============ FINAL 30 — hide the carousel prev/next arrows (2026-11-30) ============
+         User order 22:30 (cropped screenshot of the right › arrow): "hide kore dao"
+         — hide BOTH arrows (‹ and ›); hiding only one would leave a stray arrow
+         on the other side. The 7 dots stay visible (7th active), slide 7 stays
+         locked, no auto-rotate. The base CSS only hides the arrows at
+         max-width:760px, so they still showed on desktop. display:none
+         !important on the buttons themselves, so no carousel JS can ever
+         bring them back. */
+      .hc-prev,.hc-next{display:none !important}
     </style>
   </head>
   <body>
