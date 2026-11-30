@@ -2723,6 +2723,19 @@
         #hcTodaySingle{width:clamp(70px,13dvh,80px);height:clamp(70px,13dvh,80px);font-size:clamp(1.6rem,6.5dvh,2.3rem)}
         #hcTodayTriple .hc-today-ball{width:clamp(54px,13dvh,80px);height:clamp(54px,13dvh,80px)}
       }
+      /* ============ FINAL 44 — archive rows scroll inside their own box (2026-12-01) ============
+         User order 01:22 (phone screenshot of checker + archive): when there
+         are many batches, results should be seen by scrolling. Only the rows
+         list scrolls: .gc-rows gets a max-height of ~4 rows + overflow-y:auto,
+         so adding batches never grows the page. Heading, subtext and search
+         are siblings ABOVE the list, so they stay fixed by construction.
+         Measured row heights: 70px at 390w, 74px at 1246w -> 4 rows =
+         312px / 328px incl. 3x10px gaps. max-height 340px shows all 4 real
+         rows fully at every width (no cut-off) and lets a 5th row peek in
+         slightly, signalling scrollability. No data/markup/JS touched: the
+         rows' data-* attributes stay the single source of truth for the
+         checker, and the search handler (load-time snapshot) is unaffected. */
+      .gc-rows{max-height:340px;overflow-y:auto;-webkit-overflow-scrolling:touch}
     </style>
   </head>
   <body>
