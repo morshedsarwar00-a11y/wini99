@@ -2868,6 +2868,24 @@
          (jackpot band and everything below) rises up directly behind the slide-7 box.
          No content, balls, photo, theme or JS touched. */
       .page1{height:auto;min-height:0}
+
+      /* ============ FINAL 49 — app's 4-step "How to play" at the very bottom (2026-12-01) ============
+         Reference: ~/workspace/user/files/1000166411_2_l91q.jpg — dark navy-purple panel, white
+         heading, light lavender-grey step text, bold white lead-ins. This is the APP's How to
+         play (4 steps only); the FINAL 45 version (ticket QR 80, prize list) was removed in
+         FINAL 47 and must NOT come back. */
+      .howto-sec{background:#1e1038;color:#c9c2e0;padding:56px 20px 64px}
+      .howto-sec .howto-inner{max-width:1100px;margin:0 auto}
+      .howto-sec h2{color:#fff;font-size:2rem;line-height:1.2;margin:0 0 28px;font-weight:800}
+      .howto-sec ol{list-style:none;margin:0;padding:0;counter-reset:howto}
+      .howto-sec li{counter-increment:howto;font-size:1.08rem;line-height:1.65;margin:0 0 18px;padding-left:2.1em;position:relative}
+      .howto-sec li::before{content:counter(howto) ".";position:absolute;left:0;top:0;color:#c9c2e0}
+      .howto-sec li b{color:#fff;font-weight:700}
+      @media (max-width:640px){
+        .howto-sec{padding:40px 18px 48px}
+        .howto-sec h2{font-size:1.6rem;margin-bottom:22px}
+        .howto-sec li{font-size:.98rem;margin-bottom:14px}
+      }
     </style>
   </head>
   <body>
@@ -3235,6 +3253,18 @@
             <span class="dl-txt"><span class="dl-small">Get it for</span><span class="dl-big">iPhone / iPad</span></span>
           </a>
         </div>
+      </div>
+    </section>
+
+    <section class="howto-sec" id="how-to-play" aria-label="How to play">
+      <div class="howto-inner">
+        <h2>How to play</h2>
+        <ol>
+          <li><b>Pick a game.</b> 10-Number: choose 1–10. Triple Number: type 000–999.</li>
+          <li><b>Choose your amount.</b> Tap a chip from 10 to 1,000.</li>
+          <li><b>Confirm before the draw.</b> Bets lock when the timer reaches 00:00.</li>
+          <li><b>Check this page.</b> The winning numbers appear at the top after each batch.</li>
+        </ol>
       </div>
     </section>
 
