@@ -3618,9 +3618,9 @@
             <video id="drawVideo" class="draw-video" data-src="draw-animation-video.mp4" playsinline preload="none" aria-label="Draw video: a girl in a pink dress opens a golden treasure chest and golden balls rise"></video>
           </div>
           <div id="dmResult" hidden>
-            <div class="dm-balls" id="dmBalls" role="img" aria-label="Golden balls showing the winning ticket number 4 2 3 2 2 4"></div>
+            <div class="dm-balls" id="dmBalls" role="img" aria-label="Golden balls showing the winning no 4 2 3 2 2 4"></div>
             <div class="dm-full" id="dmFull"></div>
-            <p class="dm-result-label">Winning Ticket Number</p>
+            <p class="dm-result-label">Winning No</p>
           </div>
         </div>
         <p class="dm-status" id="dmStatus" role="status" aria-live="polite">Countdown running…</p>
@@ -4046,8 +4046,8 @@
           revealState = "done";
           dmFull.textContent = PREVIEW_NUMBER;
           dmFull.classList.add("show");
-          dmBalls.setAttribute("aria-label", "Winning ticket number " + PREVIEW_NUMBER.split("").join(" "));
-          dmStatus.textContent = "Winning ticket number";
+          dmBalls.setAttribute("aria-label", "Winning no " + PREVIEW_NUMBER.split("").join(" "));
+          dmStatus.textContent = "Winning no";
           dmSkip.style.display = "none";
         }
         function showResultShell(){
@@ -4055,7 +4055,7 @@
           dmRevealWrap.hidden = false;
           if (drawVideoWrap) drawVideoWrap.hidden = true;
           if (dmResult) dmResult.hidden = false;
-          dmTitle.textContent = "Winning Ticket Number";
+          dmTitle.textContent = "Winning No";
         }
         function popBall(idx){
           var b = dmBalls.children[idx];
