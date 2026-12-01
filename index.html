@@ -3478,7 +3478,6 @@
         <span class="f-brand">WINI99</span>
         <a href="#ticket-checker" data-open-ticket>Check ticket</a>
         <a href="#archive">Archive</a>
-        <button class="sa-link" id="saOpen" type="button">Super Admin</button>
         <span class="fine">This page does not sell tickets · Play responsibly, 18+</span>
       </div>
     </footer>
@@ -4320,7 +4319,8 @@
           saPanel.hidden = true;
           if (saLastFocus && saLastFocus.focus) saLastFocus.focus({ preventScroll: true });
         }
-        document.getElementById("saOpen").addEventListener("click", openSa);
+        var saOpenBtn = document.getElementById("saOpen");
+        if (saOpenBtn) saOpenBtn.addEventListener("click", openSa);
         document.getElementById("saClose").addEventListener("click", closeSa);
         document.getElementById("saClose2").addEventListener("click", closeSa);
         saPanel.addEventListener("click", function(ev){ if (ev.target === saPanel) closeSa(); });
