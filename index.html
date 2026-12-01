@@ -4313,8 +4313,12 @@
         /* FINAL 59 — open the Super Admin panel from the app: the app's
            Lottery Admin tile opens https://www.wini99.com/#admin, and a
            #admin URL opens the panel on load. No visible button on the
-           public page (FINAL 54 stays: no footer link). */
-        if (window.location.hash === "#admin") openSa();
+           public page (FINAL 54 stays: no footer link).
+           FINAL 59b — deferred with setTimeout(0): calling openSa() here
+           threw, because refreshTodayInputs() reads TODAY, which is only
+           assigned later in this script; the throw killed the rest of the
+           script (no tick interval, frozen countdown, panel never opened). */
+        if (window.location.hash === "#admin") setTimeout(openSa, 0);
         document.getElementById("saClose").addEventListener("click", closeSa);
         document.getElementById("saClose2").addEventListener("click", closeSa);
         saPanel.addEventListener("click", function(ev){ if (ev.target === saPanel) closeSa(); });
