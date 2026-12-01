@@ -3584,8 +3584,8 @@
           </div>
           <div class="sa-form">
             <div class="sa-field">
-              <label for="saTodaySingle">Single digit (0–9)</label>
-              <input id="saTodaySingle" type="text" inputmode="numeric" autocomplete="off" maxlength="1" placeholder="7" />
+              <label for="saTodaySingle">Single (1–10)</label>
+              <input id="saTodaySingle" type="text" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="7" />
             </div>
             <div class="sa-field">
               <label for="saTodayTriple">Triple number (000–999)</label>
@@ -3618,7 +3618,7 @@
             <video id="drawVideo" class="draw-video" data-src="draw-animation-video.mp4" playsinline preload="none" aria-label="Draw video: a girl in a pink dress opens a golden treasure chest and golden balls rise"></video>
           </div>
           <div id="dmResult" hidden>
-            <div class="dm-balls" id="dmBalls" role="img" aria-label="Golden balls showing the winning no 4 2 3 2 2 4"></div>
+            <div class="dm-balls" id="dmBalls" role="img" aria-label="Golden balls showing the winning no 7"></div>
             <div class="dm-full" id="dmFull"></div>
             <p class="dm-result-label">Winning No</p>
           </div>
@@ -4016,8 +4016,11 @@
         var dmKicker = document.getElementById("dmKicker");
         var dmSub = document.getElementById("dmSub");
         var timers = [], cyclers = [], lastFocus = null, isPreview = true;
-        var PREVIEW_NUMBER = DRAWS["2026-11-01"].first; /* the latest result number — set from the Super Admin panel (default 423224) */
-        function refreshPreviewNumber(){ PREVIEW_NUMBER = DRAWS["2026-11-01"].first; }
+        /* FINAL 56 — the draw animation shows the Single winning digit (1–10),
+           read from slide 7 (#hcTodaySingle), NOT the 6-digit latest result. */
+        function singleWinningDigit(){ var el = document.getElementById("hcTodaySingle"); var v = el ? (el.textContent || "").trim() : ""; return /^(10|[1-9])$/.test(v) ? v : "7"; }
+        var PREVIEW_NUMBER = singleWinningDigit();
+        function refreshPreviewNumber(){ PREVIEW_NUMBER = singleWinningDigit(); }
         function later(fn, ms){ var id = setTimeout(fn, ms); timers.push(id); return id; }
         function clearAll(){
           timers.forEach(clearTimeout); timers = [];
@@ -4404,7 +4407,7 @@
           var v = (input.value || "").trim();
           if (!/^\d{6}$/.test(v)){ msg.textContent = "Enter a full 6-digit number (000000–999999)."; return; }
           applyResult(v);
-          msg.textContent = "Saved — the latest result is now " + v + " everywhere on this page (ticket checker, draw preview, winners).";
+          msg.textContent = "Saved — the latest result is now " + v + " everywhere on this page (ticket checker, winners). The draw animation shows the slide-7 Single digit.";
         });
         /* ---------- Super Admin: Today's Winning Numbers (carousel slide 7) ----------
            Single source of truth for slide 7: Batch, draw date & time,
@@ -4444,6 +4447,7 @@
           var ct = document.getElementById("saTodayTripleCurrent");
           if (ct) ct.textContent = TODAY.triple;
           refreshNdb(); /* FINAL 38 — panel batch change moves the bar's batch too */
+          refreshPreviewNumber(); /* FINAL 56 — a Single-digit change moves the draw animation too */
         }
         document.getElementById("saTodaySet").addEventListener("click", function(){
           var msg = document.getElementById("saTodayMsg");
@@ -4453,7 +4457,7 @@
           var triple = (document.getElementById("saTodayTriple").value || "").trim();
           if (!/^\d+$/.test(batch)){ msg.textContent = "Batch must be digits only."; return; }
           if (!date){ msg.textContent = "Enter a draw date & time."; return; }
-          if (!/^[0-9]$/.test(single)){ msg.textContent = "Single must be one digit (0–9)."; return; }
+          if (!/^(10|[1-9])$/.test(single)){ msg.textContent = "Single must be 1–10."; return; }
           if (!/^\d{3}$/.test(triple)){ msg.textContent = "Triple must be 3 digits (000–999)."; return; }
           TODAY = { batch: batch, date: date, single: single, triple: triple };
           applyToday();
