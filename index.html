@@ -2736,6 +2736,34 @@
          rows' data-* attributes stay the single source of truth for the
          checker, and the search handler (load-time snapshot) is unaffected. */
       .gc-rows{max-height:340px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+      /* ============ FINAL 45 — How to Play section (bottom, above footer) ============
+         User order 01:23, text drafted from the page's own facts only (user
+         tap 01:27). Same look as the agent/download sections: #edeaf6 section
+         background, white card, dark-navy headings, gold prize chips (hardcoded
+         gold hex — var(--gold) is light blue since FINAL 13, never use it).
+         No new facts: ticket QR 80, Single 9x, Triple 720x exact / 900x box,
+         prizes from the DRAWS / runTicketCheck amounts, 18+, page sells no
+         tickets (agent contact only). No draw schedule stated anywhere. */
+      .howto-sec{background:#edeaf6;padding:12px 16px 52px}
+      .howto-sec .howto-card{max-width:1100px;margin:0 auto;background:#fff;border-radius:24px;box-shadow:0 10px 30px rgba(35,30,70,.10);padding:34px 40px 38px}
+      .howto-sec h2{margin:0 0 10px;font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.15;color:#1f2340;font-weight:800}
+      .howto-sec .howto-sub{margin:0 0 22px;font-size:clamp(1rem,2vw,1.2rem);line-height:1.5;color:#6b7194}
+      .howto-sec .howto-steps{margin:0 0 26px;padding-left:22px;display:flex;flex-direction:column;gap:12px;font-size:clamp(1rem,2vw,1.15rem);line-height:1.55;color:#3a3f5c}
+      .howto-sec .howto-steps b{color:#1f2340}
+      .howto-sec .howto-steps a{color:#7c3aed;font-weight:700}
+      .howto-sec h3{margin:0 0 12px;font-size:clamp(1.15rem,2.6vw,1.4rem);line-height:1.2;color:#1f2340;font-weight:800}
+      .howto-sec .howto-prizes{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+      .howto-sec .howto-prizes li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff8e1;border:1px solid #ffe9a8;border-radius:12px;padding:10px 14px;font-size:1rem;color:#3a3f5c}
+      .howto-sec .howto-prizes li b{color:#1f2340;white-space:nowrap}
+      .howto-sec .howto-note{margin:0;font-size:.95rem;line-height:1.5;color:#6b7194}
+      @media(max-width:760px){
+        .howto-sec{padding:12px 12px 34px}
+        .howto-sec .howto-card{padding:24px 20px 26px;border-radius:20px}
+        .howto-sec .howto-prizes{grid-template-columns:1fr 1fr}
+      }
+      @media(max-width:420px){
+        .howto-sec .howto-prizes{grid-template-columns:1fr}
+      }
     </style>
   </head>
   <body>
@@ -3103,6 +3131,32 @@
             <span class="dl-txt"><span class="dl-small">Get it for</span><span class="dl-big">iPhone / iPad</span></span>
           </a>
         </div>
+      </div>
+    </section>
+
+    <section class="howto-sec" id="how-to-play" aria-label="How to play">
+      <div class="howto-card">
+        <h2>How to Play</h2>
+        <p class="howto-sub">One ticket, one draw — here is how it works.</p>
+        <ol class="howto-steps">
+          <li><b>Get a ticket.</b> Each lottery ticket costs <b>QR 80</b>. This page does not sell tickets — get yours through an agent (<a href="https://wa.me/966654384984">WhatsApp</a>, <a href="https://t.me/+966654384984">Telegram</a> or <a href="tel:+966654384984">Call us</a>).</li>
+          <li><b>The draw.</b> A 6-digit winning number is drawn. The next draw date and time are shown at the top of this page in your local time, and the countdown bar counts down to it.</li>
+          <li><b>Check your ticket.</b> Enter your 6-digit ticket number, pick the draw date, and see instantly whether it wins and which prize. Every published result is listed in the Archive with its batch number and time.</li>
+          <li><b>More ways to play.</b> <b>10-Number game</b> — one winning digit, pays <b>9x</b>. <b>Triple Number (3D) game</b> — one winning 3-digit number (000–999), pays <b>720x</b> exact or <b>900x</b> box.</li>
+        </ol>
+        <h3>Lottery prizes</h3>
+        <ul class="howto-prizes">
+          <li><span>1st Prize</span><b>QR 6,000,000</b></li>
+          <li><span>Next to 1st</span><b>QR 100,000</b></li>
+          <li><span>2nd Prize</span><b>QR 200,000</b></li>
+          <li><span>3rd Prize</span><b>QR 80,000</b></li>
+          <li><span>4th Prize</span><b>QR 40,000</b></li>
+          <li><span>5th Prize</span><b>QR 20,000</b></li>
+          <li><span>First 3 Digits</span><b>QR 4,000</b></li>
+          <li><span>Last 3 Digits</span><b>QR 4,000</b></li>
+          <li><span>Last 2 Digits</span><b>QR 2,000</b></li>
+        </ul>
+        <p class="howto-note">18+ only. Play responsibly.</p>
       </div>
     </section>
 
