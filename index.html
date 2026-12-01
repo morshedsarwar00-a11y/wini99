@@ -4050,7 +4050,7 @@
           dmFull.textContent = PREVIEW_NUMBER;
           dmFull.classList.add("show");
           dmBalls.setAttribute("aria-label", "Winning no " + PREVIEW_NUMBER.split("").join(" "));
-          dmStatus.textContent = "Winning no";
+          if (dmStatus) dmStatus.style.display = "none"; /* FINAL 57 — the status line repeats the Winning No label; hide it at the end so only one line shows */
           dmSkip.style.display = "none";
         }
         function showResultShell(){
@@ -4179,6 +4179,7 @@
             ? "Preview — the 2-minute countdown, compressed into a few seconds. This preview does not change the draw time or the results."
             : "The draw time has arrived — revealing the winning no.";
           modal.hidden = false;
+          if (dmStatus) dmStatus.style.display = ""; /* FINAL 57 — show the status line again for the next run */
           ensureVideoLoaded(); /* start fetching the video during the countdown */
           document.getElementById("drawModalClose").focus({ preventScroll: true });
           if (preview) runCountdownPhase(); else { clearAll(); reveal(); }
