@@ -2886,6 +2886,199 @@
         .howto-sec h2{font-size:1.6rem;margin-bottom:22px}
         .howto-sec li{font-size:.98rem;margin-bottom:14px}
       }
+
+      /* ============ FINAL 50 — dark theme from the user's 5 reference screenshots (2026-12-01) ============
+         User order 06:48 + 5 screenshots 06:51 + "এই রকমরে হবে": "এইটার Background ও theme color
+         যা আছে page টা ঠিক সেই রকমের করে দাও" — the whole page takes the reference's dark
+         navy-purple theme. Palette measured with PIL from the reference files
+         (1000166414_4_6nnm.jpg … 1000166418_8_9j67.jpg):
+         page bg #0d081f · card #171032 · card border rgba(255,255,255,.10) / #2a2249 · inner card
+         #282142 · headings #f4f0ff · subtext #ada6c8 · muted #8a84a0 · nav links #ada4ce ·
+         purple-to-pink gradient #8a3be4 → #b942c0 → #e146a1 (bar #8d3cdf → #e146a1) · Single chip
+         #231a47 · Triple chip #392e12 · WhatsApp #1c9f53 · Telegram #0a84c7 · Call us #8d3ce1 →
+         #dc46a7 · download cards #f3effe with #1d1038 text · gold #f8bb22 · win green #4ade80.
+         THEME ONLY — no content, text, numbers, dates, links, order or JS touched. The reference's
+         "Your Brand" / W logo is NOT copied (page stays wini99); its pink-to-orange "Check your
+         ticket" carousel card is NOT added; its archive rows are NOT added (live archive stays
+         exactly 4 rows: 1004880–1004877). Slide 7 and How to play were already dark and stay.
+         The FINAL 46 lavender rules are overridden here (this block is last, so it wins).
+         var(--gold) stays trapped to light blue (FINAL 13) — gold here uses hardcoded hex only. */
+      :root{
+        color-scheme:dark;
+        --card:#171032;
+        --tx:#f4f0ff;
+        --tx-2:#ada6c8;
+        --tx-3:#8a84a0;
+        --gold-line:rgba(255,255,255,.10);
+        --line:#2a2249;
+        --shadow:0 16px 38px rgba(0,0,0,.45);
+        --shadow-sm:0 8px 22px rgba(0,0,0,.35);
+      }
+      :focus-visible{outline-color:#a855f7}
+      body{background:#0d081f}
+      .page1{
+        color:#f4f0ff;
+        background:
+          radial-gradient(900px 480px at 78% 8%, rgba(141,60,223,.14), rgba(141,60,223,0) 62%),
+          radial-gradient(700px 500px at 8% 90%, rgba(230,70,161,.10), rgba(230,70,161,0) 60%),
+          linear-gradient(180deg,#0d081f 0%,#0d081f 100%);
+      }
+      .page1::before,.page1::after{
+        background:linear-gradient(180deg, rgba(141,60,223,.12), rgba(141,60,223,0) 78%);
+      }
+      .page2{background:#0d081f;color:var(--tx)}
+      /* header — skyline photo stays; lavender base + veil become dark */
+      header.site{background:#0d081f;border-bottom:1px solid rgba(255,255,255,.10)}
+      header.site::after{
+        background:
+          linear-gradient(90deg, rgba(13,8,31,.68) 0%, rgba(13,8,31,.34) 42%, rgba(13,8,31,.16) 72%, rgba(13,8,31,.28) 100%),
+          linear-gradient(180deg, rgba(13,8,31,.12), rgba(13,8,31,.34));
+      }
+      .brand .sub{color:#ada6c8;background:rgba(13,8,31,.60);text-shadow:none}
+      /* pill nav — dark card, muted lavender links (as in the reference) */
+      header.site nav.main{
+        background:#171032;
+        box-shadow:0 2px 10px rgba(0,0,0,.40), inset 0 0 0 1px rgba(255,255,255,.10);
+      }
+      header.site nav.main a{color:#ada4ce;text-shadow:none}
+      header.site nav.main a:hover{background:rgba(255,255,255,.10);color:#fff;box-shadow:none}
+      /* next-draw bar — reference purple-to-pink gradient */
+      .ndb-bar{background:linear-gradient(90deg,#8d3cdf 0%,#b942c0 50%,#e146a1 100%);box-shadow:0 8px 24px rgba(141,60,223,.35)}
+      /* primary buttons — reference purple-to-pink gradient (reference Check ticket button) */
+      .btn-red{background:linear-gradient(135deg,#8a3be4,#b942c0 55%,#e146a1);color:#fff;box-shadow:0 8px 20px rgba(141,60,223,.35)}
+      .btn-red:hover{background:linear-gradient(135deg,#a855f7,#c743b4 55%,#f061a8)}
+      .btn-gold{background:linear-gradient(135deg,#8a3be4,#b942c0 55%,#e146a1);color:#fff;box-shadow:0 8px 20px rgba(141,60,223,.35)}
+      .btn-gold:hover{background:linear-gradient(135deg,#a855f7,#c743b4 55%,#f061a8)}
+      /* jackpot band — dark card; secondary button dark instead of white */
+      .jackpot-band{background:var(--card);border:1px solid var(--gold-line);box-shadow:var(--shadow-sm)}
+      .jackpot-band .btn-dark{background:#0d081f;color:#f4f0ff;border-color:rgba(255,255,255,.18)}
+      .jackpot-band .btn-dark:hover{background:#1d1238}
+      .adv .ic{background:rgba(141,60,223,.18)}
+      /* "Play Now — As Easy As 1,2,3" band — dark card, white title, gradient circles */
+      .easy-strip{
+        background:#171032;
+        border:1px solid rgba(255,255,255,.10);
+        color:#f4f0ff;
+        box-shadow:0 10px 24px rgba(0,0,0,.35);
+      }
+      .easy-strip .es-title{color:#fff}
+      .easy-strip .es-step{color:#f4f0ff}
+      .easy-strip .es-step i{
+        background:linear-gradient(135deg,#8a3be4,#e146a1);
+        color:#fff;
+        box-shadow:0 2px 6px rgba(141,60,223,.40);
+      }
+      /* winners strip — dark cards; amount brightened for dark bg */
+      .win-sec h2{color:#f4f0ff}
+      .win-sub{color:#8a84a0}
+      .win-strip::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18)}
+      .win-card{background:var(--card);border:1px solid var(--gold-line);box-shadow:var(--shadow-sm)}
+      .win-name{color:var(--tx)}
+      .win-amt{color:#4ade80}
+      .win-meta{color:var(--tx-3)}
+      /* wini99 app band — dark card; wordmark gold (not the trapped light-blue var(--gold)) */
+      .app-sec{
+        color:#f4f0ff;
+        background:
+          radial-gradient(460px 220px at 88% -10%, rgba(141,60,223,.16), rgba(141,60,223,0) 62%),
+          radial-gradient(300px 200px at 4% 110%, rgba(230,70,161,.14), rgba(230,70,161,0) 60%),
+          linear-gradient(120deg,#1a0b2e 0%,#171032 55%,#0d081f 100%);
+        border:1.5px solid rgba(255,255,255,.10);
+        box-shadow:0 14px 30px rgba(0,0,0,.40);
+      }
+      .app-head h2{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.5), 0 4px 10px rgba(0,0,0,.55)}
+      .app-head h2 em{
+        background:linear-gradient(180deg,#fff3b0 0%,#f8bb22 38%,#fbbf24 68%,#b45309 105%);
+        -webkit-background-clip:text;background-clip:text;
+        -webkit-text-fill-color:transparent;color:transparent;
+        filter:drop-shadow(0 2px 3px rgba(0,0,0,.55)) drop-shadow(0 0 12px rgba(248,187,34,.45));
+      }
+      .app-tag{color:#ada6c8}
+      .app-icon{border-color:#f8bb22}
+      .feat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+      .feat b{color:#fff}
+      .feat span{color:#ada6c8}
+      .feat strong{color:#f8bb22}
+      .app-note{color:#ada6c8}
+      .phone-cap{color:#f8bb22}
+      /* ticket checker + archive — dark cards, dark inputs, reference chips */
+      .gc-card{background:#171032;border:1px solid rgba(255,255,255,.10);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+      .gc-card h2{color:#f4f0ff}
+      .gc-card .gc-sub{color:#ada6c8}
+      .gc-form select,.gc-form input{border:1px solid #2a2249;background:#0d081f;color:#f4f0ff}
+      .gc-form input::placeholder{color:#7d7894}
+      .gc-search{border:1px solid #2a2249;background:#0d081f;color:#f4f0ff}
+      .gc-search::placeholder{color:#7d7894}
+      .gc-row{background:#1e1338;border:1px solid #2a2249}
+      .gc-row .gc-batch b{color:#f4f0ff}
+      .gc-row .gc-batch span{color:#ada6c8}
+      .gc-chip.single{background:#231a47;color:#fff}
+      .gc-chip.triple{background:#392e12;color:#fff}
+      .gc-empty{color:#ada6c8}
+      .gc-result.win{background:rgba(34,197,94,.14);color:#4ade80;border:1px solid rgba(74,222,128,.35)}
+      .gc-result.lose{background:rgba(248,187,34,.12);color:#fcd34d;border:1px solid rgba(248,187,34,.35)}
+      .gc-result.err{background:rgba(255,92,115,.12);color:#ff8fa3;border:1px solid rgba(255,92,115,.35)}
+      /* agent section — dark section, dark card, reference button colors */
+      .agent-sec{background:#0d081f}
+      .agent-sec .agent-card{background:#171032;border:1px solid rgba(255,255,255,.10);box-shadow:0 10px 30px rgba(0,0,0,.40)}
+      .agent-sec h2{color:#fff}
+      .agent-sec p{color:#ada6c8}
+      .agent-sec .agent-btn.wa{background:#1c9f53}
+      .agent-sec .agent-btn.tg{background:#0a84c7}
+      .agent-sec .agent-btn.call{background:linear-gradient(135deg,#8d3ce1,#dc46a7)}
+      /* download section — white cards with dark text, as in the reference
+         (the svg icons carry fill="#fff" in the markup, so the fill must be
+         recolored too or the icons vanish on the white cards) */
+      .download-sec{background:#0d081f}
+      .download-sec h2{color:#fff}
+      .download-sec .dl-btn{background:#f3effe;color:#1d1038 !important}
+      .download-sec .dl-btn svg{fill:#1d1038}
+      .download-sec .dl-btn:hover{filter:brightness(.96)}
+      /* modals — dark cards, dark inputs (ticket / agent / app / SA / draw preview) */
+      .modal-card{background:#171032;color:#f4f0ff;border:1px solid rgba(255,255,255,.10)}
+      .modal-close{background:rgba(255,255,255,.10);color:#fff}
+      .tc-card h2{color:#f4f0ff}
+      .tc-sub{color:#ada6c8}
+      .tc-card label{color:#8a84a0}
+      .tc-card select,.tc-card input{background:#0d081f;border:2px solid #2a2249;color:#f4f0ff}
+      .tc-card .check-result.win{background:rgba(34,197,94,.14);color:#4ade80}
+      .tc-card .check-result.lose{background:rgba(255,255,255,.06);color:#f4f0ff}
+      .check-result.win{background:rgba(34,197,94,.14);color:#4ade80}
+      .check-result.error{background:rgba(255,92,115,.12);color:#ff8fa3}
+      .dm-card{background:#171032;color:#f4f0ff}
+      .dm-card h2{color:#fff}
+      .draw-close{background:rgba(255,255,255,.10);color:#fff}
+      .draw-close:hover{background:rgba(255,255,255,.18)}
+      .draw-video-wrap,.draw-video{background:#0d081f}
+      .agent-modal-card h2,.app-modal-card h2{color:#fff}
+      .agent-modal-card p{color:#ada6c8}
+      .agent-modal-card .agent-btn.wa{background:#1c9f53}
+      .agent-modal-card .agent-btn.tg{background:#0a84c7}
+      .agent-modal-card .agent-btn.call{background:linear-gradient(135deg,#8d3ce1,#dc46a7)}
+      .app-modal-card .dl-btn{background:#f3effe;color:#1d1038 !important}
+      .app-modal-card .dl-btn svg{fill:#1d1038}
+      .app-modal-card .dl-btn:hover{filter:brightness(.96)}
+      /* Super Admin panel — dark card, dark inputs */
+      .sa-card h2{color:#f4f0ff}
+      .sa-note,.sa-preview-note{color:#ada6c8}
+      .sa-current{color:#f4f0ff}
+      .sa-form-label{color:#f4f0ff}
+      .sa-field label{color:#8a84a0}
+      .sa-field input{background:#0d081f;border:2px solid #2a2249;color:#f4f0ff}
+      .sa-section{border-top:1px solid #2a2249}
+      .sa-section h3{color:#f4f0ff}
+      .sa-win-row{background:#0d081f;border:1px solid #2a2249}
+      .sa-win-row input,.sa-win-row select{background:#171032;border:1.5px solid #2a2249;color:#f4f0ff}
+      .sa-win-del{background:rgba(255,255,255,.10);color:#fff}
+      /* footer + Super Admin link — muted lavender-grey on dark */
+      body > footer.site{color:#ada6c8}
+      body > footer.site .f-brand{color:#f4f0ff}
+      body > footer.site a{color:#ada4ce}
+      body > footer.site a:hover{color:#fff}
+      body > footer.site .fine{color:#8a84a0}
+      .page2 footer.site a:hover{color:#fff}
+      .sa-link{color:#ada6c8}
+      .sa-link:hover{color:#fff}
     </style>
   </head>
   <body>
