@@ -3092,6 +3092,28 @@
          else on the page stay exactly as they are. */
       header.site nav.main a{color:#fff;font-weight:700;text-shadow:none}
       header.site nav.main a:hover{color:#fff;font-weight:700}
+      /* ============ FINAL 65 — archive row: batch + date/time on ONE line (2026-12-02) ============
+         User order: "Batch no এবং তারিখ, সময় একই লাইনে হবে". The batch <b> was
+         display:block, forcing the date onto a second line. Now .gc-batch is one
+         flex line (batch · date); fonts shrink slightly on narrow screens so the
+         full line fits beside the Single/Triple chips at 390px. Archive scroll
+         (FINAL 44) and the data-* search are untouched. */
+      .gc-row .gc-batch{display:flex;align-items:baseline;gap:6px;min-width:0;white-space:nowrap}
+      .gc-row .gc-batch b{display:inline;white-space:nowrap}
+      .gc-row .gc-batch span{white-space:nowrap}
+      .gc-row .gc-batch span::before{content:"·";margin-right:4px}
+      @media (max-width:640px){
+        .gc-row{padding:10px 8px;gap:6px}
+        .gc-row .gc-batch{gap:4px}
+        .gc-row .gc-batch b{font-size:.85rem}
+        .gc-row .gc-batch span{font-size:.74rem}
+        .gc-chip{min-width:30px;padding:8px 6px;font-size:.85rem}
+      }
+      @media (max-width:380px){
+        .gc-row .gc-batch b{font-size:.8rem}
+        .gc-row .gc-batch span{font-size:.66rem}
+        .gc-chip{min-width:28px;padding:7px 5px}
+      }
     </style>
   </head>
   <body>
