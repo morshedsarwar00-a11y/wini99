@@ -3514,7 +3514,7 @@
           </div>
           <p class="sa-msg" id="saMsg" role="status" aria-live="polite"></p>
           <div class="modal-actions">
-            <button class="btn btn-dark" id="saReset" type="button">Reset to Tuesday, 1 December 2026 · 5:30 PM</button>
+            <button class="btn btn-dark" id="saReset" type="button">Reset to Wednesday, 2 December 2026 · 5:30 PM</button>
           </div>
         </div>
 
@@ -4205,7 +4205,7 @@
         document.addEventListener("keydown", function(ev){ if (ev.key === "Escape" && !modal.hidden) closePreview(); });
 
         /* ---------- countdown state machine ---------- */
-        var target = new Date(Date.UTC(2026, 11, 1, 11, 30, 0)); /* default: Tuesday, 1 December 2026, 2:30 PM AST — the Super Admin panel's Next Draw Time is the single source of truth */
+        var target = new Date(Date.UTC(2026, 11, 2, 11, 30, 0)); /* FINAL 58 default: Wednesday, 2 December 2026, 2:30 PM AST (5:30 PM Dhaka) — within 24 hours; the Super Admin panel's Next Draw Time is the single source of truth */
         var strip = document.getElementById("ticketStrip");
         var labelEl = document.getElementById("cdLabel");
         var noteEl = document.getElementById("cdNote");
@@ -4560,7 +4560,7 @@
           saCdMsg.textContent = "Saved — the live countdown on Page 1 now starts " + leadText() + " before the draw. Outside that window only the Next Draw date & time shows.";
         });
         document.getElementById("saReset").addEventListener("click", function(){
-          target = new Date(Date.UTC(2026, 11, 1, 11, 30, 0)); /* Tuesday, 1 December 2026, 2:30 PM AST */
+          target = new Date(Date.UTC(2026, 11, 2, 11, 30, 0)); /* FINAL 58 — Wednesday, 2 December 2026, 2:30 PM AST */
           customDraw = false;
           revealedFor = 0;
           tick();
