@@ -3148,6 +3148,14 @@
           100%{opacity:1;transform:scale(1)}
         }
       }
+      /* ============ FINAL 70 — section ticket checker: batch number optional (2026-12-02) ============
+         User order: if the ticket number is unique, batch must not be mandatory.
+         With no batch the checker searches every published archive row for that
+         game — one match shows the same win result as a batch check, several
+         matches list the batches and ask for the batch, no match shows the usual
+         no-win message. The `info` box is a neutral blue (the page is dark, so
+         only the dark style is needed). The Check Ticket modal is untouched. */
+      .gc-result.info{background:rgba(59,130,246,.14);color:#93c5fd;border:1px solid rgba(147,197,253,.35)}
     </style>
   </head>
   <body>
@@ -3388,13 +3396,13 @@
         <section class="gc-sec" id="game-checker" aria-label="Ticket checker and archive">
           <div class="gc-card" id="ticket-checker">
             <h2>Ticket checker</h2>
-            <p class="gc-sub">Pick a game, enter your batch and number — checked instantly against the published results below.</p>
+            <p class="gc-sub">Pick a game, enter your number — checked instantly against the published results below. Batch number is optional when your number is unique.</p>
             <div class="gc-form">
               <select id="gcGame" aria-label="Game">
                 <option value="single" selected>10-Number game</option>
                 <option value="triple">Triple Number (3D) game</option>
               </select>
-              <input id="gcBatch" type="text" inputmode="numeric" autocomplete="off" placeholder="Batch number" aria-label="Batch number" />
+              <input id="gcBatch" type="text" inputmode="numeric" autocomplete="off" placeholder="Batch number (optional)" aria-label="Batch number (optional)" />
               <input id="gcNumber" type="text" inputmode="numeric" autocomplete="off" placeholder="Your number" aria-label="Your number" />
               <button class="btn btn-red gc-btn" type="button" id="gcBtn">Check ticket</button>
             </div>
@@ -5109,25 +5117,41 @@
           var game = gameEl.value,
               batch = batchEl.value.trim(),
               num = numEl.value.trim();
-          if(!batch || !num){ show('err', 'Please enter both the batch number and your number.'); return; }
-          if(!/^\d+$/.test(batch)){ show('err', 'Batch number must contain digits only.'); return; }
-          var d = data[batch];
-          if(!d){ show('err', 'Batch ' + batch + ' was not found — check the batch number.'); return; }
+          if(!num){ show('err', 'Please enter your number.'); return; }
           if(game === 'single'){
             if(!/^\d+$/.test(num)){ show('err', 'Your number must contain digits only.'); return; }
             var n = parseInt(num, 10);
             if(n < 1 || n > 10){ show('err', 'For the 10-Number game your number must be between 1 and 10.'); return; }
-            if(String(n) === d.single){
-              show('win', 'You won! Your number ' + n + ' matches the winning Single digit for Batch ' + batch + ' (' + d.dt + ').');
-            } else {
-              show('lose', 'No win — the winning Single digit for Batch ' + batch + ' (' + d.dt + ') was ' + d.single + '.');
-            }
+            num = String(n);
           } else {
             if(!/^\d{3}$/.test(num)){ show('err', 'For the Triple Number (3D) game your number must be exactly 3 digits (e.g. 046).'); return; }
-            if(num === d.triple){
-              show('win', 'You won! Your number ' + num + ' matches the winning Triple number for Batch ' + batch + ' (' + d.dt + ').');
+          }
+          var key = game === 'single' ? 'single' : 'triple',
+              label = game === 'single' ? 'Single digit' : 'Triple number';
+          if(batch){
+            if(!/^\d+$/.test(batch)){ show('err', 'Batch number must contain digits only.'); return; }
+            var d = data[batch];
+            if(!d){ show('err', 'Batch ' + batch + ' was not found — check the batch number.'); return; }
+            checkOne(batch, d);
+          } else {
+            var matches = [];
+            rows.forEach(function(r){
+              var b = r.getAttribute('data-batch');
+              if(data[b][key] === num) matches.push(b);
+            });
+            if(matches.length === 0){
+              show('lose', 'No win — your number ' + num + ' did not match the winning ' + label + ' in any published batch.');
+            } else if(matches.length === 1){
+              checkOne(matches[0], data[matches[0]]);
             } else {
-              show('lose', 'No win — the winning Triple number for Batch ' + batch + ' (' + d.dt + ') was ' + d.triple + '.');
+              show('info', 'Your number ' + num + ' matches the winning ' + label + ' in ' + matches.length + ' batches: ' + matches.map(function(b){ return 'Batch ' + b + ' (' + data[b].dt + ')'; }).join(', ') + '. Please enter the batch number to see your result.');
+            }
+          }
+          function checkOne(b, d){
+            if(num === d[key]){
+              show('win', 'You won! Your number ' + num + ' matches the winning ' + label + ' for Batch ' + b + ' (' + d.dt + ').');
+            } else {
+              show('lose', 'No win — the winning ' + label + ' for Batch ' + b + ' (' + d.dt + ') was ' + d[key] + '.');
             }
           }
         });
