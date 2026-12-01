@@ -3232,7 +3232,7 @@
                 </span>
                 <span class="hc-today-game">
                   <span class="hc-today-gname">Triple Number (3D) game</span>
-                  <span class="hc-today-gsub">Winning number &middot; 720x / 900x</span>
+                  <span class="hc-today-gsub">Winning number &middot; <span id="hcTodayTripleExact">720</span>x / <span id="hcTodayTripleBox">900</span>x</span>
                   <span class="hc-today-balls" id="hcTodayTriple"><span class="hc-today-ball hc-today-ball-gold">2</span><span class="hc-today-ball hc-today-ball-gold">5</span><span class="hc-today-ball hc-today-ball-gold">7</span></span>
                 </span>
               </span>
@@ -3594,6 +3594,24 @@
             <button class="btn btn-gold" id="saTodaySet" type="button">Save Today's Numbers</button>
           </div>
           <p class="sa-msg" id="saTodayMsg" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="sa-section">
+          <h3><span class="sa-num">7</span>Multipliers</h3>
+          <p class="sa-note">Shown on carousel slide 7 — the Triple Number (3D) card's "Winning number · 720x / 900x" line follows this panel (this browser session only). The Single card's 9x is not changed here.</p>
+          <p class="sa-current">Current: Triple exact <b id="saMultExactCurrent">720</b>x · Triple box <b id="saMultBoxCurrent">900</b>x</p>
+          <div class="sa-form">
+            <div class="sa-field">
+              <label for="saMultExact">Triple exact multiplier</label>
+              <input id="saMultExact" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="720" />
+            </div>
+            <div class="sa-field">
+              <label for="saMultBox">Triple box multiplier</label>
+              <input id="saMultBox" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="900" />
+            </div>
+            <button class="btn btn-gold" id="saMultSet" type="button">Save Multipliers</button>
+          </div>
+          <p class="sa-msg" id="saMultMsg" role="status" aria-live="polite"></p>
         </div>
 
         <div class="modal-actions">
@@ -4299,6 +4317,9 @@
           refreshTodayInputs();
           var saTodayMsg = document.getElementById("saTodayMsg");
           if (saTodayMsg) saTodayMsg.textContent = "";
+          refreshMultInputs();
+          var saMultMsg = document.getElementById("saMultMsg");
+          if (saMultMsg) saMultMsg.textContent = "";
           saMsg.textContent = "";
           saCdMsg.textContent = "";
           saPanel.hidden = false;
@@ -4457,6 +4478,38 @@
           TODAY = { batch: batch, date: date, single: single, triple: triple };
           applyToday();
           msg.textContent = "Saved — slide 7 now shows Batch " + batch + " · " + date + " · Single " + single + " · Triple " + triple + ".";
+        });
+        /* ---------- Super Admin: Multipliers (slide 7 Triple card) ----------
+           Triple exact / box multipliers follow this panel (session only).
+           Defaults 720 / 900 are the live settings baseline. Invalid input
+           changes nothing — the panel message explains what is wrong. */
+        var MULT = { exact: "720", box: "900" };
+        function refreshMultInputs(){
+          var e = document.getElementById("saMultExact");
+          if (e && document.activeElement !== e) e.value = MULT.exact;
+          var b = document.getElementById("saMultBox");
+          if (b && document.activeElement !== b) b.value = MULT.box;
+        }
+        function applyMult(){
+          var e = document.getElementById("hcTodayTripleExact");
+          if (e) e.textContent = MULT.exact;
+          var b = document.getElementById("hcTodayTripleBox");
+          if (b) b.textContent = MULT.box;
+          var ce = document.getElementById("saMultExactCurrent");
+          if (ce) ce.textContent = MULT.exact;
+          var cb = document.getElementById("saMultBoxCurrent");
+          if (cb) cb.textContent = MULT.box;
+          refreshMultInputs();
+        }
+        document.getElementById("saMultSet").addEventListener("click", function(){
+          var msg = document.getElementById("saMultMsg");
+          var exact = (document.getElementById("saMultExact").value || "").trim();
+          var box = (document.getElementById("saMultBox").value || "").trim();
+          if (!/^[1-9]\d*$/.test(exact)){ msg.textContent = "Triple exact multiplier must be a whole number above 0."; return; }
+          if (!/^[1-9]\d*$/.test(box)){ msg.textContent = "Triple box multiplier must be a whole number above 0."; return; }
+          MULT = { exact: exact, box: box };
+          applyMult();
+          msg.textContent = "Saved — slide 7 Triple card now shows " + exact + "x / " + box + "x.";
         });
         /* ---------- Super Admin: Winners editor (section 5) ----------
            One row per winner (max 20): name, ticket, prize ($), tier,
