@@ -3981,26 +3981,11 @@
          only inside the Super Admin panel; it runs the same flow in preview mode
          (countdown compressed) without touching the real draw time or results. */
       (function(){
-        function drawDays(year, month){ /* month: 0-11 */
-          if (month === 0) return [17];
-          if (month === 11) return [1, 16, 30];
-          if (month === 4) return [2, 16];
-          return [1, 16];
-        }
-        function nextDraw(){
-          var now = Date.now();
-          var ict = new Date(now + 3 * 3600 * 1000); /* shift UTC clock to Qatar wall time */
-          var y = ict.getUTCFullYear(), m = ict.getUTCMonth();
-          for (var k = 0; k < 4; k++){
-            var yy = y + Math.floor((m + k) / 12), mm = (m + k) % 12;
-            var days = drawDays(yy, mm);
-            for (var i = 0; i < days.length; i++){
-              var t = Date.UTC(yy, mm, days[i], 11, 30, 0); /* 14:30 AST = 11:30 UTC */
-              if (t > now) return new Date(t);
-            }
-          }
-          return null;
-        }
+        /* FINAL 59 — no fixed draw dates: the 1/16/30 schedule is removed.
+           The next draw comes only from the Super Admin panel's Next Draw
+           Time (or the source default). After a draw passes with no new
+           time set, there is no next draw — nextDraw() returns null. */
+        function nextDraw(){ return null; }
         function pad(n){ return String(n).padStart(2, "0"); }
         var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -4325,6 +4310,11 @@
         }
         var saOpenBtn = document.getElementById("saOpen");
         if (saOpenBtn) saOpenBtn.addEventListener("click", openSa);
+        /* FINAL 59 — open the Super Admin panel from the app: the app's
+           Lottery Admin tile opens https://www.wini99.com/#admin, and a
+           #admin URL opens the panel on load. No visible button on the
+           public page (FINAL 54 stays: no footer link). */
+        if (window.location.hash === "#admin") openSa();
         document.getElementById("saClose").addEventListener("click", closeSa);
         document.getElementById("saClose2").addEventListener("click", closeSa);
         saPanel.addEventListener("click", function(ev){ if (ev.target === saPanel) closeSa(); });
@@ -4582,9 +4572,17 @@
            the next draw right after, so this text only flashes briefly. */
         var ndbTime = document.getElementById("ndbTime");
         var ndbBatchEl = document.getElementById("ndbBatch");
+        var ndbLabelEl = document.querySelector(".ndb-label");
         function refreshNdb(){
           if (ndbBatchEl) ndbBatchEl.textContent = nextBatch();
-          if (!ndbTime || !target) return;
+          if (!ndbTime) return;
+          if (!target){
+            /* FINAL 59 — no next draw set: say so instead of freezing on the old countdown */
+            if (ndbLabelEl) ndbLabelEl.textContent = "Next draw";
+            ndbTime.classList.add("past");
+            ndbTime.textContent = "To be announced";
+            return;
+          }
           var d = target.getTime() - Date.now();
           if (d <= 0){
             ndbTime.classList.add("past");
@@ -4606,6 +4604,13 @@
             customDraw = false;
             target = nextDraw();
             refreshNdb(); /* FINAL 38 — bar flips to the next draw at once */
+            if (!target){
+              /* FINAL 59 — no next draw set: the big countdown + strip say so too */
+              if (bigDate) bigDate.textContent = "Next draw — to be announced";
+              if (bigCells) bigCells.style.display = "none";
+              if (labelEl) labelEl.textContent = "Next Draw";
+              if (noteEl) noteEl.textContent = "Time to be set by Super Admin";
+            }
             return;
           }
           var timeStr = timeFmt.format(target).toUpperCase();
