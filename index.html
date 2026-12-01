@@ -3125,6 +3125,29 @@
       @media (max-width:640px){
         .download-sec .dl-btn{flex:none;width:100%}
       }
+      /* ============ FINAL 69 — slide-7 balls bloom one by one on load (2026-12-02) ============
+         User order: the winning balls should bloom like the live draw. Pure CSS
+         (no JS): each ball pops with the same scale + glow as the Draw Preview
+         modal's ballPop (.55s, cubic-bezier(.2,1.6,.4,1)), staggered ~0.7s
+         apart — Single 7 first, then Triple 2, 5, 7. `both` fill holds the 0%
+         keyframe (invisible, small) through the delay, so no ball flashes
+         visible first. Runs once per load; the carousel is locked to slide 7,
+         so it never re-runs on scroll or slide change. The 100% keyframe sets
+         no box-shadow, so the final state is the ball's original styling.
+         Under prefers-reduced-motion the whole block is off and the balls
+         show immediately. The Draw Preview modal is untouched. */
+      @media (prefers-reduced-motion: no-preference){
+        .hc-today-ball{animation:hcBloomPop .55s cubic-bezier(.2,1.6,.4,1) both}
+        #hcTodaySingle{animation-delay:.25s}
+        #hcTodayTriple .hc-today-ball:nth-child(1){animation-delay:.95s}
+        #hcTodayTriple .hc-today-ball:nth-child(2){animation-delay:1.65s}
+        #hcTodayTriple .hc-today-ball:nth-child(3){animation-delay:2.35s}
+        @keyframes hcBloomPop{
+          0%{opacity:0;transform:scale(.35)}
+          55%{opacity:1;transform:scale(1.22);box-shadow:0 0 0 3px rgba(255,211,77,.85),0 0 42px rgba(246,180,30,.95),0 14px 30px rgba(0,0,0,.55)}
+          100%{opacity:1;transform:scale(1)}
+        }
+      }
     </style>
   </head>
   <body>
