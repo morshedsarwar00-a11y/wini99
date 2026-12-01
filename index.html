@@ -2859,6 +2859,15 @@
       .sa-link{color:#6b6480}
       .sa-link:hover{color:#7c3aed}
       .sa-win-row{background:#f6f1fe}
+
+      /* ============ FINAL 48 — close the empty lavender gap below slide 7 (2026-12-01) ============
+         CAUSE (measured at 390x844 before this fix): .page1{height:auto;min-height:100dvh}
+         (line 162) forces page 1 to a full viewport tall, but the slide-7 carousel is only
+         572px tall — the ~272px slack below the carousel is empty lavender (carousel bottom
+         719, jackpot band top 995, gap 276px). Fix: let .page1 wrap its content so .page2
+         (jackpot band and everything below) rises up directly behind the slide-7 box.
+         No content, balls, photo, theme or JS touched. */
+      .page1{height:auto;min-height:0}
     </style>
   </head>
   <body>
