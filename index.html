@@ -2764,6 +2764,129 @@
       @media(max-width:420px){
         .howto-sec .howto-prizes{grid-template-columns:1fr}
       }
+      /* ============ FINAL 46 — light lavender theme (2026-12-01) ============
+         User order 01:28 (screenshot of the Archive in lavender):
+         "page er theme color emon hobe" — the whole page takes the
+         reference's light lavender theme: light lavender page background,
+         white cards, dark purple-navy headings, muted purple-grey subtext,
+         purple-to-pink gradient primary buttons (the reference's Check
+         ticket button), lavender Single-digit chips and pale-gold Triple
+         chips in the archive. THEME ONLY — no content, layout, structure,
+         text, data or JS touched. Slide 7's dark-purple panel stays
+         exactly as it is; the page around it turns lavender. The 4 real
+         archive rows stay (1004880–1004877); the reference's 5th row
+         (1004876) is NOT added. "9.5x / 950x" text untouched.
+         var(--gold) stays trapped to light blue (FINAL 13) — gold here
+         uses hardcoded hex only. Agent / download / How to Play sections,
+         the nav pill and the next-draw bar were already lavender, so they
+         need no rules here. */
+      :root{
+        --card:#ffffff;
+        --tx:#1d1038;
+        --tx-2:#5a5470;
+        --tx-3:#8a84a0;
+        --gold-line:rgba(124,58,237,.22);
+        --line:#e5def5;
+        --shadow:0 14px 30px rgba(76,29,149,.14);
+        --shadow-sm:0 8px 20px rgba(76,29,149,.10);
+      }
+      :focus-visible{outline-color:#7c3aed}
+      body{background:linear-gradient(180deg,#f3eefc 0%,#ece4fa 100%)}
+      .page1{
+        color:#1d1038;
+        background:
+          radial-gradient(900px 480px at 78% 8%, rgba(124,58,237,.10), rgba(124,58,237,0) 62%),
+          radial-gradient(700px 500px at 8% 90%, rgba(168,85,247,.12), rgba(168,85,247,0) 60%),
+          radial-gradient(1200px 800px at 50% 120%, rgba(236,72,153,.10), rgba(236,72,153,0) 55%),
+          linear-gradient(180deg,#f3eefc 0%,#ece4fa 100%);
+      }
+      .page1::before,.page1::after{
+        background:linear-gradient(180deg, rgba(255,255,255,.38), rgba(255,255,255,0) 78%);
+      }
+      .page2{background:linear-gradient(180deg,#f3eefc 0%,#ece4fa 100%);color:var(--tx)}
+      /* header — skyline photo stays; tan base + cream veil become lavender */
+      header.site{background:#ddd2f5;border-bottom:1px solid rgba(124,58,237,.25)}
+      header.site::after{
+        background:
+          linear-gradient(90deg, rgba(243,238,252,.34) 0%, rgba(243,238,252,.10) 42%, rgba(243,238,252,0) 72%, rgba(243,238,252,.14) 100%),
+          linear-gradient(180deg, rgba(243,238,252,.16), rgba(243,238,252,.05));
+      }
+      .brand .sub{color:#4a3a6e;background:rgba(243,238,252,.85);text-shadow:none}
+      /* primary buttons — purple-to-pink gradient, like the reference's
+         Check ticket button (covers the jackpot Join Now, the checker
+         Check ticket, the app Free Download, the ticket-modal Check and
+         the SA panel buttons, which all share .btn-red / .btn-gold) */
+      .btn-red{background:linear-gradient(135deg,#7c3aed,#a855f7 55%,#ec4899);color:#fff;box-shadow:0 8px 20px rgba(124,58,237,.35)}
+      .btn-red:hover{background:linear-gradient(135deg,#8b5cf6,#c084fc 55%,#f472b6)}
+      .btn-gold{background:linear-gradient(135deg,#7c3aed,#a855f7 55%,#ec4899);color:#fff;box-shadow:0 8px 20px rgba(124,58,237,.35)}
+      .btn-gold:hover{background:linear-gradient(135deg,#8b5cf6,#c084fc 55%,#f472b6)}
+      .jackpot-band .btn-dark{
+        background:linear-gradient(180deg,#ffffff,#f6f1fe);
+        color:#1d1038;
+        border-color:rgba(124,58,237,.35);
+      }
+      .jackpot-band .btn-dark:hover{background:#ece4fb}
+      /* "Play Now — As Easy As 1,2,3" band — lavender gradient, purple
+         title, purple numbered circles with white numerals */
+      .easy-strip{
+        background:linear-gradient(90deg,#e9e1fb,#f6f1fe 45%,#e2d8fa);
+        border:1px solid rgba(124,58,237,.35);
+        color:#1d1038;
+        box-shadow:0 10px 24px rgba(76,29,149,.12);
+      }
+      .easy-strip .es-title{color:#7c3aed}
+      .easy-strip .es-step{color:#1d1038}
+      .easy-strip .es-step i{
+        background:linear-gradient(135deg,#7c3aed,#a855f7);
+        color:#fff;
+        box-shadow:0 2px 6px rgba(124,58,237,.30);
+      }
+      /* wini99 app band — lavender-white panel, dark purple-navy text */
+      .app-sec{
+        color:#1d1038;
+        background:
+          radial-gradient(460px 220px at 88% -10%, rgba(124,58,237,.10), rgba(124,58,237,0) 62%),
+          radial-gradient(300px 200px at 4% 110%, rgba(236,72,153,.14), rgba(236,72,153,0) 60%),
+          linear-gradient(120deg,#ffffff 0%,#f4eefc 55%,#efe6fb 100%);
+        border:1.5px solid rgba(124,58,237,.35);
+        box-shadow:0 14px 30px rgba(76,29,149,.14);
+      }
+      .app-head h2{color:#1d1038;text-shadow:0 2px 0 rgba(124,58,237,.18), 0 4px 10px rgba(76,29,149,.14)}
+      .app-tag{color:#5a5470}
+      .feat{background:rgba(255,255,255,.75);border:1px solid rgba(124,58,237,.28)}
+      .feat b{color:#1d1038}
+      .feat span{color:#6b6480}
+      .app-note{color:#6b6480}
+      /* ticket checker + archive — white cards, lavender inputs/rows,
+         lavender Single chip, pale-gold Triple chip (as in the reference) */
+      .gc-card{border:1px solid #e5def5;box-shadow:0 8px 22px rgba(76,29,149,.10)}
+      .gc-card h2{color:#1d1038}
+      .gc-card .gc-sub{color:#6b6480}
+      .gc-form select,.gc-form input{border:1px solid #ddd2f0;background:#f6f1fe;color:#1d1038}
+      .gc-form input::placeholder{color:#9a93ad}
+      .gc-search{border:1px solid #ddd2f0;background:#f6f1fe;color:#1d1038}
+      .gc-search::placeholder{color:#9a93ad}
+      .gc-row{background:#faf8ff;border:1px solid #e5def5}
+      .gc-row .gc-batch b{color:#1d1038}
+      .gc-row .gc-batch span{color:#6b6480}
+      .gc-chip.single{background:#ece5fb}
+      .gc-chip.triple{background:#fdf0c4}
+      .gc-empty{color:#6b6480}
+      /* ticket modal — win result was light blue (trapped var(--gold));
+         now green like the checker's win result */
+      .tc-card .check-result.win{background:#e9f9ef;color:#0d7a34}
+      /* draw-preview modal card + video letterbox (SA-only preview) */
+      .dm-card{background:linear-gradient(180deg,#ffffff,#f4eefc);color:#1d1038}
+      .draw-video-wrap,.draw-video{background:#f6f1fe}
+      /* footer + Super Admin link — muted purple-grey on lavender */
+      body > footer.site{color:#6b6480}
+      body > footer.site .f-brand{color:#1d1038}
+      body > footer.site a{color:#4a4366}
+      body > footer.site a:hover{color:#7c3aed}
+      body > footer.site .fine{color:#8a84a0}
+      .sa-link{color:#6b6480}
+      .sa-link:hover{color:#7c3aed}
+      .sa-win-row{background:#f6f1fe}
     </style>
   </head>
   <body>
