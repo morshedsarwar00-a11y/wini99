@@ -3121,6 +3121,29 @@
         .gc-row .gc-batch span{font-size:.66rem}
         .gc-chip{min-width:28px;padding:7px 5px}
       }
+      /* ============ FINAL 85 — archive-only view (2026-12-02) ============
+         User order (dedicated view chosen over the modal): clicking Archive
+         (nav / footer / hero "Results") hides EVERYTHING except the archive
+         card, with a "← Back" bar to return. The card stays in place inside
+         #game-checker — no move, no modal, no duplication — so the ticket
+         checker keeps reading the rows' data-* attributes exactly as before.
+         Rows keep their FINAL 44 internal scroll; the view fits the viewport
+         on mobile with all 54 rows reachable. */
+      .archive-backbar{display:none}
+      body.archive-only .archive-backbar{display:flex;position:sticky;top:0;z-index:150;background:#0d081f;border-bottom:1px solid #2a2249;padding:10px 16px}
+      body.archive-only .archive-backbar button{background:#171032;color:#f4f0ff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 18px;font:inherit;font-weight:700;cursor:pointer}
+      body.archive-only .archive-backbar button:hover{background:#241a4d}
+      body.archive-only header.site,
+      body.archive-only .page1,
+      body.archive-only .jackpot-band,
+      body.archive-only #winners,
+      body.archive-only .easy-strip,
+      body.archive-only #ticket-checker,
+      body.archive-only #app,
+      body.archive-only .agent-sec,
+      body.archive-only .download-sec,
+      body.archive-only .howto-sec,
+      body.archive-only footer.site{display:none !important}
       /* ============ FINAL 67 — download section: Android (APK) card removed (2026-12-02) ============
          User order: "Download apk থাকবেনা". Only the download-section Android card was
          removed; the iPhone / iPad card stays, centred at max 520px wide. Scoped to
@@ -3191,6 +3214,9 @@
     </style>
   </head>
   <body>
+    <div class="archive-backbar" id="archiveBackbar">
+      <button type="button" id="archiveBackBtn">← Back</button>
+    </div>
 
     <div class="top-anchor" aria-hidden="true"></div>
     <header class="site" id="top">
@@ -3200,7 +3226,7 @@
           </a>
           <nav class="main" aria-label="Main">
             <a href="#ticket-checker">Check</a>
-            <a href="#archive">Archive</a>
+            <a href="#archive" data-open-archive>Archive</a>
             <a href="#app" data-open-app>App</a>
             <a href="#agent" data-open-agent>Agent</a>
           </nav>
@@ -3405,7 +3431,7 @@
             </div>
             <div class="jackpot-actions">
               <a class="btn btn-red" href="#ticket-checker" data-open-ticket>Join Now — Check Ticket</a>
-              <a class="btn btn-dark" href="#archive">Results</a>
+              <a class="btn btn-dark" href="#archive" data-open-archive>Results</a>
             </div>
           </div>
         </section>
@@ -3764,7 +3790,7 @@
       <div class="f-row">
         <span class="f-brand">WINI99</span>
         <a href="#ticket-checker" data-open-ticket>Check ticket</a>
-        <a href="#archive">Archive</a>
+        <a href="#archive" data-open-archive>Archive</a>
         <span class="fine">This page does not sell tickets · Play responsibly, 18+</span>
       </div>
     </footer>
@@ -4354,6 +4380,28 @@
         agentModal.addEventListener("click", function(ev){ if (ev.target === agentModal) closeModalEl(agentModal); });
         appModal.addEventListener("click", function(ev){ if (ev.target === appModal) closeModalEl(appModal); });
         document.addEventListener("keydown", function(ev){ if (ev.key === "Escape" && openModal) closeModalEl(openModal); });
+      })();
+
+      /* ---- archive-only view (FINAL 85): nav/footer "Archive" and hero
+         "Results" hide everything except the archive card (the card stays
+         in place inside #game-checker — no move, no modal, no duplication).
+         "← Back" exits and scrolls to the top. A #archive URL enters the
+         view on load only (same pattern as #admin). */
+      (function(){
+        var backBtn = document.getElementById("archiveBackBtn");
+        function enterArchive(){
+          document.body.classList.add("archive-only");
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }
+        function exitArchive(){
+          document.body.classList.remove("archive-only");
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }
+        document.querySelectorAll("[data-open-archive]").forEach(function(a){
+          a.addEventListener("click", function(ev){ ev.preventDefault(); enterArchive(); });
+        });
+        backBtn.addEventListener("click", exitArchive);
+        if (window.location.hash === "#archive") setTimeout(enterArchive, 0);
       })();
 
       /* ---- next-draw countdown + big animated ticket preview ----
