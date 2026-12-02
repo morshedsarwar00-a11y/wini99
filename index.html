@@ -3396,11 +3396,11 @@
               </div>
               <div class="adv">
                 <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="#c20025" stroke-width="1.9"/><path d="m15.5 15.5 5 5" stroke="#c20025" stroke-width="1.9" stroke-linecap="round"/><path d="m7.8 10.6 1.9 1.9 3.4-3.6" stroke="#c20025" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                <div><b>Easy Ticket Check</b><span>Enter 6 digits and check every prize tier instantly.</span></div>
+                <div><b>Easy Ticket Check</b><span>Enter 7 digits and check every prize tier instantly.</span></div>
               </div>
               <div class="adv">
                 <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11-7.2c.6-.4.6-1.4 0-1.8l-11-7.2c-.7-.4-1.6.1-1.6.9z" stroke="#c20025" stroke-width="1.9" stroke-linejoin="round"/></svg></span>
-                <div><b>Easy Play</b><span>One simple 6-digit ticket at $80 — no forms, no fuss.</span></div>
+                <div><b>Easy Play</b><span>One simple 7-digit ticket at $80 — no forms, no fuss.</span></div>
               </div>
             </div>
             <div class="jackpot-actions">
@@ -3419,7 +3419,7 @@
         <div class="easy-strip">
           <span class="es-title">Play Now — As Easy As 1,2,3</span>
           <div class="es-steps">
-            <span class="es-step"><i>1</i> Pick your 6-digit ticket</span>
+            <span class="es-step"><i>1</i> Pick your 7-digit ticket</span>
             <span class="es-step"><i>2</i> Draw on the announced date</span>
             <span class="es-step"><i>3</i> Check your ticket here</span>
           </div>
@@ -3807,12 +3807,12 @@
 
         <div class="sa-section">
           <h3><span class="sa-num">2</span>Latest Result</h3>
-          <p class="sa-current">Current latest result (01 November 2026): <b id="saResultCurrent">423224</b></p>
+          <p class="sa-current">Current latest result: <b id="saResultCurrent">Not set yet</b></p>
           <div class="sa-form">
             <span class="sa-form-label">Winning number</span>
             <div class="sa-field">
-              <label for="saResult">6-digit number</label>
-              <input id="saResult" type="text" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="423224" />
+              <label for="saResult">7-digit number</label>
+              <input id="saResult" type="text" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="0000000" />
             </div>
             <button class="btn btn-gold" id="saResultSet" type="button">Set Latest Result</button>
           </div>
@@ -3943,19 +3943,17 @@
       <div class="modal-card tc-card">
         <button class="modal-close" id="ticketModalClose" type="button" aria-label="Close ticket checker">&times;</button>
         <h2 id="ticketModalTitle">Check Your Ticket</h2>
-        <p class="tc-sub">Enter your 6-digit number — checked against every prize tier of the draw.</p>
+        <p class="tc-sub">Enter your 7-digit number — checked against every prize tier of the draw.</p>
         <form id="ticketModalForm" novalidate>
           <div>
             <label for="ticketModalDraw">Draw date</label>
             <select id="ticketModalDraw">
-              <option value="2026-11-01" selected>01 November 2026</option>
-              <option value="2026-10-16">16 October 2026</option>
-              <option value="2026-10-01">01 October 2026</option>
+              <!-- FINAL 83 — options are rebuilt from DRAWS by JS; empty until the SA publishes a result -->
             </select>
           </div>
           <div>
             <label for="ticketModalInput">Ticket number</label>
-            <input id="ticketModalInput" type="text" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="000000" aria-describedby="ticketModalResult" />
+            <input id="ticketModalInput" type="text" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="0000000" aria-describedby="ticketModalResult" />
           </div>
           <button class="btn btn-gold" type="submit">Check</button>
         </form>
@@ -3997,30 +3995,46 @@
 
     <script>
       "use strict";
-      /* Draw data for the wini99 page — update when official draw data is available (snapshot: 10 Nov 2026). */
-      var DRAWS = {
-        "2026-11-01": {
-          label: "01 November 2026",
-          first: "423224", near: ["423223", "423225"],
-          second: ["861914", "328742", "449187", "213938", "941359"],
-          third: ["849195", "059662", "498244", "999578", "383178", "137181", "463360", "168280", "123969", "006082"],
-          fourth: ["782348","774145","687039","588511","881698","359580","783289","132798","695261","296180","218023","805924","831052","471277","522159","773229","470915","276320","539239","077316","748334","383042","402384","044469","304363","890870","443018","843152","364633","737018","432852","425304","670025","236456","410820","109368","144530","233166","174060","110533","170107","873749","362953","145235","932439","498685","361261","511269","763309","247499"],
-          fifth: ["528227","882887","673561","742676","665506","864540","549449","061482","950134","360920","014098","877759","425374","531853","455469","391379","316071","663534","390989","199855","904539","244276","878232","473361","382772","298047","545199","271495","072986","714878","353694","371820","587323","097332","826233","262648","465097","090788","811246","198754","180119","820351","001950","932613","064805","532989","588914","407741","277500","725254","399471","018012","172393","176740","774445","999092","461662","120088","281521","102888","450759","738195","824853","507498","821307","003310","222506","993731","486175","654571","387709","353266","859294","935574","929052","951286","417867","180572","323368","464966","563139","906101","964394","620006","828698","421551","174514","856331","693997","137712","555747","524765","698097","219306","324319","386944","379973","337958","046236","780179"],
-          front3: ["300", "950"], last3: ["393", "804"], last2: "85"
-        },
-        "2026-10-16": {
-          label: "16 October 2026",
-          first: "011781", near: ["011780", "011782"],
-          second: ["040201", "487283", "715282", "924796", "987375"],
-          third: ["018120", "193638", "330201", "406667", "707243", "715465", "725216", "777615", "933071", "977152"],
-          front3: ["392", "402"], last3: ["171", "255"], last2: "48"
-        },
-        "2026-10-01": {
-          label: "01 October 2026",
-          first: "402701", near: ["402700", "402702"],
-          front3: ["791", "912"], last3: ["058", "396"], last2: "70"
+      /* FINAL 83 — draw data for the wini99 page: DRAWS starts empty (no demo numbers). The Super Admin publishes the winning number via panel section 2. */
+      var DRAWS = {};
+      /* FINAL 83 — no demo numbers: DRAWS starts empty. The three demo
+         draws (2026-11-01 / 2026-10-16 / 2026-10-01, first 423224 /
+         011781 / 402701 and all their prize tiers) were deleted.
+         Ticket numbers are always 7 digits. The Super Admin publishes
+         the winning number via panel section 2 (Latest Result);
+         applyResult() creates the entry keyed by the save date. Until
+         then the ticket checker shows "No result published for this
+         draw yet." */
+      /* FINAL 83 — the newest DRAWS entry (keys are YYYY-MM-DD, so a
+         plain sort is chronological). null when no result is published. */
+      function latestDrawEntry(){
+        var keys = Object.keys(DRAWS).sort();
+        if (!keys.length) return null;
+        var k = keys[keys.length - 1];
+        return { key: k, entry: DRAWS[k] };
+      }
+      /* FINAL 83 — rebuild the ticket modal's draw select from DRAWS
+         (no hardcoded demo draws). Called at load, at modal open, and
+         after a panel save in this session. */
+      function rebuildDrawSelect(){
+        var sel = document.getElementById("ticketModalDraw");
+        if (!sel) return;
+        var keys = Object.keys(DRAWS).sort();
+        var prev = sel.value;
+        sel.innerHTML = "";
+        if (!keys.length){
+          var o = document.createElement("option");
+          o.value = ""; o.textContent = "No results yet"; o.disabled = true;
+          sel.appendChild(o);
+          return;
         }
-      };
+        keys.forEach(function(k){
+          var op = document.createElement("option");
+          op.value = k; op.textContent = DRAWS[k].label;
+          sel.appendChild(op);
+        });
+        sel.value = (prev && DRAWS[prev]) ? prev : keys[keys.length - 1];
+      }
       function qr(n){ return "$" + n.toLocaleString("en-US"); }
       function tk(n){ return "\u09F3" + Number(n).toLocaleString("en-US"); } /* FINAL 82 — taka amounts for app winners */
 
@@ -4033,36 +4047,20 @@
          shows in the strip only when the SA saves winners in the panel
          this session (saWinnersOverride — cleared on reload). The panel
          can add/edit/delete up to 20 entries; changes apply live in
-         this browser session only. The 6-digit DRAWS/checker are NOT
+         this browser session only. The 7-digit DRAWS/checker are NOT
          touched by any of this. */
-      var WINNERS = [
-        {name:"", ticket:"423224", prize:6000000, tier:"1st Prize", game:"Lottery", date:"2026-11-01"},
-        {name:"", ticket:"861914", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-11-01"},
-        {name:"", ticket:"328742", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-11-01"},
-        {name:"", ticket:"449187", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-11-01"},
-        {name:"", ticket:"213938", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-11-01"},
-        {name:"", ticket:"941359", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-11-01"},
-        {name:"", ticket:"423223", prize:100000, tier:"Next to 1st", game:"Lottery", date:"2026-11-01"},
-        {name:"", ticket:"423225", prize:100000, tier:"Next to 1st", game:"Lottery", date:"2026-11-01"},
-        {name:"", ticket:"849195", prize:80000, tier:"3rd Prize", game:"Lottery", date:"2026-11-01"},
-        {name:"", ticket:"011781", prize:6000000, tier:"1st Prize", game:"Lottery", date:"2026-10-16"},
-        {name:"", ticket:"040201", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-10-16"},
-        {name:"", ticket:"487283", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-10-16"},
-        {name:"", ticket:"715282", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-10-16"},
-        {name:"", ticket:"924796", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-10-16"},
-        {name:"", ticket:"987375", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-10-16"},
-        {name:"", ticket:"011780", prize:100000, tier:"Next to 1st", game:"Lottery", date:"2026-10-16"},
-        {name:"", ticket:"011782", prize:100000, tier:"Next to 1st", game:"Lottery", date:"2026-10-16"},
-        {name:"", ticket:"402701", prize:6000000, tier:"1st Prize", game:"Lottery", date:"2026-10-01"},
-        {name:"", ticket:"402700", prize:100000, tier:"Next to 1st", game:"Lottery", date:"2026-10-01"},
-        {name:"", ticket:"402702", prize:100000, tier:"Next to 1st", game:"Lottery", date:"2026-10-01"}
-      ];
+      var WINNERS = [];
+      /* FINAL 83 — no demo numbers: the 20 demo winner entries (first
+         423224 / 011781 / 402701 and the rest) were deleted. The list
+         starts empty and only seeds the panel editor (section 5); the
+         public strip shows live AUTO_WINNERS and never falls back to
+         this list. */
       var WIN_TIERS = ["1st Prize", "Next to 1st", "2nd Prize", "3rd Prize", "4th Prize", "5th Prize", "Other"];
       var WIN_GAMES = ["Lottery", "Single", "Triple"];
       /* FINAL 82 — live app winners (public showcase feed). null = not
          loaded yet (strip shows a loading line); [] = loaded, no wins
          yet (strip shows "No winners yet"). Never falls back to the
-         hardcoded 6-digit WINNERS list. */
+         WINNERS list (FINAL 83: it starts empty — no demo winners). */
       var AUTO_WINNERS = null;
       var saWinnersOverride = false;
       function maskName(n){
@@ -4233,22 +4231,27 @@
       /* ---- shared ticket check: one source of truth for the lower checker and the ticket modal ---- */
       function runTicketCheck(t, drawKey, out){
         out.className = "check-result show";
-        if (!/^\d{6}$/.test(t)){
+        if (!/^\d{7}$/.test(t)){
           out.classList.add("error");
-          out.innerHTML = "<b>Please enter a full 6-digit ticket number.</b>";
+          out.innerHTML = "<b>Please enter a full 7-digit ticket number.</b>";
           return;
         }
         var d = DRAWS[drawKey];
+        if (!d || !d.first){
+          out.classList.add("error");
+          out.innerHTML = "<b>No result published for this draw yet.</b>";
+          return;
+        }
         var wins = [];
         if (t === d.first) wins.push(["1st prize", 6000000]);
-        if (d.near.indexOf(t) !== -1) wins.push(["Next to 1st prize", 100000]);
+        if (d.near && d.near.indexOf(t) !== -1) wins.push(["Next to 1st prize", 100000]);
         if (d.second && d.second.indexOf(t) !== -1) wins.push(["2nd prize", 200000]);
         if (d.third && d.third.indexOf(t) !== -1) wins.push(["3rd prize", 80000]);
         if (d.fourth && d.fourth.indexOf(t) !== -1) wins.push(["4th prize", 40000]);
         if (d.fifth && d.fifth.indexOf(t) !== -1) wins.push(["5th prize", 20000]);
-        if (d.front3.indexOf(t.slice(0, 3)) !== -1) wins.push(["First 3 digits", 4000]);
-        if (d.last3.indexOf(t.slice(3)) !== -1) wins.push(["Last 3 digits", 4000]);
-        if (t.slice(4) === d.last2) wins.push(["Last 2 digits", 2000]);
+        if (d.front3 && d.front3.indexOf(t.slice(0, 3)) !== -1) wins.push(["First 3 digits", 4000]);
+        if (d.last3 && d.last3.indexOf(t.slice(4)) !== -1) wins.push(["Last 3 digits", 4000]);
+        if (d.last2 && t.slice(5) === d.last2) wins.push(["Last 2 digits", 2000]);
         if (wins.length){
           var total = wins.reduce(function(s, w){ return s + w[1]; }, 0);
           var items = wins.map(function(w){ return "<li>" + w[0] + " — <b>" + qr(w[1]) + "</b></li>"; }).join("");
@@ -4272,7 +4275,9 @@
         var out = document.getElementById("ticketModalResult");
         var lastFocus = null;
         var savedScrollY = 0;
+        rebuildDrawSelect(); /* FINAL 83 — options from DRAWS (empty until the SA publishes a result) */
         function openTicketModal(){
+          rebuildDrawSelect();
           lastFocus = document.activeElement;
           savedScrollY = window.scrollY;
           document.documentElement.style.overflow = "hidden";
@@ -4295,7 +4300,7 @@
             openTicketModal();
           });
         });
-        input.addEventListener("input", function(){ input.value = input.value.replace(/\D/g, "").slice(0, 6); });
+        input.addEventListener("input", function(){ input.value = input.value.replace(/\D/g, "").slice(0, 7); });
         form.addEventListener("submit", function(ev){
           ev.preventDefault();
           runTicketCheck(input.value.trim(), select.value, out);
@@ -4382,7 +4387,7 @@
         var dmSub = document.getElementById("dmSub");
         var timers = [], cyclers = [], lastFocus = null, isPreview = true;
         /* FINAL 56 — the draw animation shows the Single winning digit (1–10),
-           read from slide 7 (#hcTodaySingle), NOT the 6-digit latest result. */
+           read from slide 7 (#hcTodaySingle), NOT the 7-digit latest result. */
         function singleWinningDigit(){ var el = document.getElementById("hcTodaySingle"); var v = el ? (el.textContent || "").trim() : ""; return /^(10|[1-9])$/.test(v) ? v : "7"; }
         var PREVIEW_NUMBER = singleWinningDigit();
         function refreshPreviewNumber(){ PREVIEW_NUMBER = singleWinningDigit(); }
@@ -4677,9 +4682,10 @@
           refreshSaCurrent();
           refreshSaCd();
           var saResult = document.getElementById("saResult");
-          if (saResult && document.activeElement !== saResult) saResult.value = DRAWS["2026-11-01"].first;
+          var latestRes = latestDrawEntry(); /* FINAL 83 — no hardcoded draw; null when nothing is published yet */
+          if (saResult && document.activeElement !== saResult) saResult.value = latestRes ? latestRes.entry.first : "";
           var saResCur = document.getElementById("saResultCurrent");
-          if (saResCur) saResCur.textContent = DRAWS["2026-11-01"].first;
+          if (saResCur) saResCur.textContent = latestRes ? "(" + latestRes.entry.label + "): " + latestRes.entry.first : "Not set yet";
           var saResMsg = document.getElementById("saResultMsg");
           if (saResMsg) saResMsg.textContent = "";
           refreshTodayInputs();
@@ -4741,23 +4747,33 @@
           refreshSaCurrent();
           saMsg.textContent = "Saved — Next Draw is now " + fullTimeStr(target) + ". The live countdown starts " + leadText() + " before it, and the draw video plays at zero.";
         });
-        /* ---------- Super Admin: Latest Result (01 November 2026) ----------
-           The panel's value is the single source of truth for the latest
-           result number: the ticket checker (via DRAWS), the draw
-           preview and the winners list (1st prize + next-to-1st tickets
-           for 01 November 2026)
-           all follow it. Only the 1st-prize number changes; the other
-           prize tiers stay. */
+        /* ---------- Super Admin: Latest Result ----------
+           FINAL 83 — ticket numbers are always 7 digits and there are no
+           demo numbers: DRAWS starts empty. The panel's value is the
+           single source of truth for the latest result number: the ticket
+           checker (via DRAWS) follows it. The entry is keyed by the save
+           date (local date, label "D Month YYYY" in local time). Only the
+           1st-prize number is set here; the other prize tiers stay empty
+           until real tier data exists. */
         function applyResult(num){
-          var d = DRAWS["2026-11-01"];
+          var now = new Date();
+          var key = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+          var d = DRAWS[key];
+          if (!d){
+            d = { label: shortFmt.format(now) };
+            DRAWS[key] = d;
+          }
           d.first = num;
           var n = parseInt(num, 10);
-          d.near = [String((n + 999999) % 1000000).padStart(6, "0"), String((n + 1) % 1000000).padStart(6, "0")];
+          d.near = [String((n + 9999999) % 10000000).padStart(7, "0"), String((n + 1) % 10000000).padStart(7, "0")];
+          d.front3 = [num.slice(0, 3)];
+          d.last3 = [num.slice(4)];
+          d.last2 = num.slice(5);
           /* the winners list follows the same number: the 1st-prize and
-             next-to-1st entries for 01 November 2026 track the panel value */
+             next-to-1st entries for this draw track the panel value */
           var nearIdx = 0;
           WINNERS.forEach(function(w){
-            if (w.date !== "2026-11-01") return;
+            if (w.date !== key) return;
             if (w.tier === "1st Prize") w.ticket = num;
             else if (w.tier === "Next to 1st" && nearIdx < 2){ w.ticket = d.near[nearIdx]; nearIdx++; }
           });
@@ -4783,13 +4799,14 @@
           if (pdNear) pdNear.textContent = d.near[0] + "·" + d.near[1];
           refreshPreviewNumber();
           var saRes = document.getElementById("saResultCurrent");
-          if (saRes) saRes.textContent = num;
+          if (saRes) saRes.textContent = "(" + d.label + "): " + num;
+          rebuildDrawSelect();
         }
         document.getElementById("saResultSet").addEventListener("click", function(){
           var input = document.getElementById("saResult");
           var msg = document.getElementById("saResultMsg");
           var v = (input.value || "").trim();
-          if (!/^\d{6}$/.test(v)){ msg.textContent = "Enter a full 6-digit number (000000–999999)."; return; }
+          if (!/^\d{7}$/.test(v)){ msg.textContent = "Enter a full 7-digit number (0000000–9999999)."; return; }
           applyResult(v);
           msg.textContent = "Saved — the latest result is now " + v + " in the ticket checker. The winners strip now shows live app winners. The draw animation shows the slide-7 Single digit.";
         });
@@ -4874,8 +4891,8 @@
            PREVIEW_NUMBER all follow). Once the SA saves in the panel this
            session, auto-apply stops (saPanelOverride). On ANY failure the
            file defaults (Single 7, Triple 257) stay untouched — the page
-           never breaks because the API is down. The 6-digit latest result
-           is NOT touched: the app has no 6-digit draws.
+           never breaks because the API is down. The 7-digit latest result
+           is NOT touched: the app has no 7-digit draws.
            FINAL 81 (H4) — the settled draw's code (e.g. #04929) and settled
            date/time (visitor's local time, FINAL 40 rule) are applied too,
            as display-only autoBatch/autoDate: the history response carries
@@ -4939,7 +4956,8 @@
            from restarting. Once the SA saves winners in the panel this
            session (saWinnersOverride), the fetch stops and the panel list
            shows instead. On ANY failure the previously shown list stays —
-           the page never falls back to the hardcoded 6-digit winners. */
+           the page never falls back to the WINNERS list (FINAL 83: it
+           starts empty — no demo winners). */
         var AUTO_WINNERS_URL = "https://lucky-low-api-production.up.railway.app/api/draws/showcase";
         function mapShowcaseWins(data){
           if (!data || !Array.isArray(data.biggestWins)) return null;
@@ -5104,7 +5122,9 @@
         }
         saWinAdd.addEventListener("click", function(){
           if (WINNERS.length >= 20){ saWinMsg.textContent = "20 winners is the maximum."; return; }
-          WINNERS.push({name:"", ticket:"", prize:1000, tier:"Other", game:"Lottery", date:"2026-11-01"});
+          var tdy = new Date();
+          var tdyKey = tdy.getFullYear() + "-" + String(tdy.getMonth() + 1).padStart(2, "0") + "-" + String(tdy.getDate()).padStart(2, "0");
+          WINNERS.push({name:"", ticket:"", prize:1000, tier:"Other", game:"Lottery", date:tdyKey}); /* FINAL 83 — new rows default to today, not the old demo date */
           buildWinRows();
           saWinMsg.textContent = "New row added — fill it in and press Save Winners.";
         });
@@ -5119,7 +5139,7 @@
             var tier = r.querySelector(".w-tier").value;
             var game = r.querySelector(".w-game").value;
             var date = r.querySelector(".w-date").value;
-            if (!/^\d{1,6}$/.test(ticket)){ saWinMsg.textContent = "Row " + (i + 1) + ": enter a ticket number of 1–6 digits."; return; }
+            if (!/^\d{1,7}$/.test(ticket)){ saWinMsg.textContent = "Row " + (i + 1) + ": enter a ticket number of 1–7 digits."; return; }
             if (isNaN(prize) || prize < 1 || prize > 999999999){ saWinMsg.textContent = "Row " + (i + 1) + ": enter a prize amount between $1 and $999,999,999."; return; }
             if (!/^\d{4}-\d{2}-\d{2}$/.test(date)){ saWinMsg.textContent = "Row " + (i + 1) + ": pick a draw date."; return; }
             next.push({name:name, ticket:ticket, prize:prize, tier:tier, game:game, date:date});
@@ -5152,9 +5172,11 @@
         });
         refreshSaCurrent();
         refreshSaCd();
-        /* FINAL 40 — Reset button shows the default draw in LOCAL time. */
+        /* FINAL 40 — Reset button shows the default draw in LOCAL time.
+           FINAL 83 — the label used Dec 1 while the handler and the
+           hardcoded label both use Dec 2; fixed to Dec 2. */
         var saResetBtn = document.getElementById("saReset");
-        if (saResetBtn) saResetBtn.textContent = "Reset to " + fullTimeStr(new Date(Date.UTC(2026, 11, 1, 11, 30, 0)));
+        if (saResetBtn) saResetBtn.textContent = "Reset to " + fullTimeStr(new Date(Date.UTC(2026, 11, 2, 11, 30, 0)));
         /* FINAL 38 — next-draw bar refresh: the SAME `target` as tick(),
            so a Super Admin Next Draw change moves this bar too.
            Hours are NOT capped at 24 (pad() never truncates), so the bar
