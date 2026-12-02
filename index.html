@@ -607,11 +607,14 @@
 
       /* ---------- recent winners strip (2026-11-28) ----------
          Horizontal strip of winner cards below the past draws — the
-         last 20 winners: ticket number + prize money, newest first.
-         Style follows the UAE winners reference: WIN star badge on
-         top, masked name, big green amount, tier + game + date.
-         Cards are rendered by renderWinners() from the WINNERS list
-         (Super Admin panel is the source). The strip GLIDES on its
+         biggest winners from the live app draws (FINAL 82): masked
+         name, big green payout in taka, game + pick, stake and draw
+         code. Style follows the UAE winners reference: WIN star badge
+         on top, masked name, big green amount. Cards are rendered by
+         renderWinners() from the live showcase feed (AUTO_WINNERS);
+         the Super Admin panel list (WINNERS) shows only when the SA
+         saves winners in the panel this session (saWinnersOverride).
+         The strip GLIDES on its
          own (marquee, 2026-11-28): two identical copies of the cards
          scroll sideways at 60px/s and loop seamlessly, pausing on
          hover/touch; manual scroll/swipe keep working. No scroll
@@ -628,6 +631,7 @@
       .win-amt{font-size:1.28rem;font-weight:800;color:#15803d;font-family:var(--mono);font-variant-numeric:tabular-nums;line-height:1.2}
       .win-ticket{font-family:var(--mono);font-weight:700;font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--pink)}
       .win-meta{font-size:.7rem;color:var(--tx-3);margin-top:3px}
+      .win-empty{color:var(--tx-3);font-size:.9rem;padding:18px 6px}
 
       /* past draws — compact cards */
       .draws-stack{display:grid;gap:clamp(5px,1vh,8px)}
@@ -1712,9 +1716,11 @@
          Replaces the old latest-draw slide (big number + balls). A
          wini99-styled results picture: gold skyline silhouette on
          cream, a red WINI99 LOTTERY RESULTS banner, and the latest
-         draw's winners (ticket + prize) as chips. Content is rendered
-         by renderWinners() from the WINNERS list, so it follows the
-         Super Admin panel. The banner cover (slide 1) now drives the
+         winners (game + pick, payout in taka) as chips. Content is
+         rendered by renderWinners() from the same source as the
+         strip — live app winners by default (FINAL 82), the Super
+         Admin panel list only when the SA saves winners this session.
+         The banner cover (slide 1) now drives the
          shared box, so this slide is always shorter — it centres
          within the taller box at 1919/1246/390.
          ENLARGED 2026-11-29 ("er porer task e eita boro kore dao"):
@@ -3406,7 +3412,7 @@
 
         <section class="win-sec" id="winners" aria-label="Recent winners">
           <h2>Recent Winners</h2>
-          <p class="win-sub">The latest winners — ticket number and prize money, newest first.</p>
+          <p class="win-sub">The biggest winners from the live app draws — updated automatically as results come in.</p>
           <div class="win-strip" id="winStrip"></div>
         </section>
 
@@ -3839,8 +3845,9 @@
 
         <div class="sa-section">
           <h3><span class="sa-num">5</span>Winners</h3>
-          <p class="sa-note">Up to 20 winners — shown in the Recent Winners strip below and, for the latest draw only, on the results slide. Names are shown masked (first name only).</p>
+          <p class="sa-note">The strip shows live app winners automatically. Save a list here to show your own winners instead, for this session only — reload returns to the live list. Up to 20 winners; names are shown masked (first name only).</p>
           <p class="sa-current">Winners listed: <b id="saWinCount">20 of 20</b></p>
+          <p class="sa-current">Now showing: <b id="saWinSource">Live app winners</b></p>
           <div class="sa-win-list" id="saWinList"></div>
           <div class="sa-form">
             <button class="btn btn-dark" id="saWinAdd" type="button">Add winner</button>
@@ -4015,15 +4022,19 @@
         }
       };
       function qr(n){ return "$" + n.toLocaleString("en-US"); }
+      function tk(n){ return "\u09F3" + Number(n).toLocaleString("en-US"); } /* FINAL 82 — taka amounts for app winners */
 
       /* ---------- winners list: the last 20 winners (2026-11-28) ----------
-         Single source of truth for the Recent Winners strip (lower page)
-         and the results slide (slide 2, latest draw only). Seeded ONLY
-         from ticket numbers the page already has (DRAWS) — no winner
-         names exist in the data, so names start blank and show as
-         "Winner" until the Super Admin enters one in the panel (section
-         5). The panel can add/edit/delete up to 20 entries; changes
-         apply live in this browser session only. */
+         FINAL 82 — the Recent Winners strip shows REAL app winners from
+         the public draws-showcase endpoint (AUTO_WINNERS, biggest wins
+         first): name, game + pick, stake, payout in taka, draw code and
+         settled date. The list below (WINNERS) is now only the Super
+         Admin panel's list: it seeds the panel editor (section 5) and
+         shows in the strip only when the SA saves winners in the panel
+         this session (saWinnersOverride — cleared on reload). The panel
+         can add/edit/delete up to 20 entries; changes apply live in
+         this browser session only. The 6-digit DRAWS/checker are NOT
+         touched by any of this. */
       var WINNERS = [
         {name:"", ticket:"423224", prize:6000000, tier:"1st Prize", game:"Lottery", date:"2026-11-01"},
         {name:"", ticket:"861914", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-11-01"},
@@ -4048,6 +4059,12 @@
       ];
       var WIN_TIERS = ["1st Prize", "Next to 1st", "2nd Prize", "3rd Prize", "4th Prize", "5th Prize", "Other"];
       var WIN_GAMES = ["Lottery", "Single", "Triple"];
+      /* FINAL 82 — live app winners (public showcase feed). null = not
+         loaded yet (strip shows a loading line); [] = loaded, no wins
+         yet (strip shows "No winners yet"). Never falls back to the
+         hardcoded 6-digit WINNERS list. */
+      var AUTO_WINNERS = null;
+      var saWinnersOverride = false;
       function maskName(n){
         var s = (n || "").trim();
         if (!s) return "Winner";
@@ -4071,7 +4088,16 @@
       function escHtml(s){
         return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       }
+      /* FINAL 82 — the strip shows live app winners by default
+         (AUTO_WINNERS from the public showcase feed); the panel list
+         (WINNERS) shows only when the SA saves winners in the panel
+         this session (saWinnersOverride). */
       function renderWinners(){
+        if (saWinnersOverride){ renderPanelWinners(); }
+        else { renderAutoWinners(); }
+        refreshWinSource();
+      }
+      function renderPanelWinners(){
         var list = sortedWinners();
         var strip = document.getElementById("winStrip");
         if (strip){
@@ -4101,6 +4127,61 @@
               "<span class=\"rw-prize\">" + qr(w.prize) + "</span></span>";
           }).join("");
         }
+      }
+      function autoWinCard(w){
+        var meta = [];
+        if (w.amount !== null && w.amount !== undefined) meta.push("Stake " + tk(w.amount));
+        if (w.drawCode) meta.push(w.drawCode);
+        if (w.dateText) meta.push(w.dateText);
+        var gamePick = w.game ? (w.pick ? w.game + " [" + w.pick + "]" : w.game) : (w.pick || "");
+        return "<article class=\"win-card\"><span class=\"win-badge\">\u2605 WIN</span>" +
+          "<span class=\"win-name\">" + escHtml(maskName(w.name)) + "</span>" +
+          "<span class=\"win-amt\">" + escHtml(tk(w.payout)) + "</span>" +
+          "<span class=\"win-ticket\">" + escHtml(gamePick) + "</span>" +
+          "<span class=\"win-meta\">" + escHtml(meta.join(" \u00b7 ")) + "</span></article>";
+      }
+      function renderAutoWinners(){
+        var list = AUTO_WINNERS; /* null = not loaded yet */
+        var strip = document.getElementById("winStrip");
+        if (strip){
+          if (list === null){
+            strip.innerHTML = "<div class=\"win-empty\">Loading winners…</div>";
+            strip.setAttribute("data-win-count", "0");
+          } else if (!list.length){
+            strip.innerHTML = "<div class=\"win-empty\">No winners yet</div>";
+            strip.setAttribute("data-win-count", "0");
+          } else {
+            var html = list.map(function(w){ return autoWinCard(w); }).join("");
+            strip.innerHTML = html + html;
+            var cards = strip.children;
+            for (var k = list.length; k < cards.length; k++) cards[k].setAttribute("aria-hidden", "true");
+            strip.setAttribute("data-win-count", list.length);
+          }
+        }
+        /* results slide (slide 2, hidden while the carousel is locked to
+           slide 7): same source as the strip — top 6 app winners */
+        var wins = document.getElementById("hcResWins");
+        if (wins){
+          var top = (list || []).slice(0, 6);
+          wins.innerHTML = top.map(function(w){
+            return "<span class=\"hc-res-win\"><span class=\"rw-tier\">" + escHtml(w.game || "Winner") + "</span>" +
+              "<span class=\"rw-ticket\">" + escHtml(w.game ? (w.pick ? w.game + " [" + w.pick + "]" : w.game) : (w.pick || "")) + "</span>" +
+              "<span class=\"rw-prize\">" + escHtml(tk(w.payout)) + "</span></span>";
+          }).join("");
+        }
+        var dateEl = document.getElementById("hcResDate");
+        if (dateEl){
+          var dated = (list || []).filter(function(w){ return w.settledMs; });
+          if (dated.length){
+            var newest = dated.slice().sort(function(a, b){ return b.settledMs - a.settledMs; })[0];
+            if (newest && newest.dateText) dateEl.textContent = "— " + newest.dateText.toUpperCase();
+          }
+        }
+      }
+      function refreshWinSource(){
+        var el = document.getElementById("saWinSource");
+        if (!el) return;
+        el.textContent = saWinnersOverride ? "Your saved winners (this session)" : "Live app winners";
       }
       renderWinners();
 
@@ -4710,7 +4791,7 @@
           var v = (input.value || "").trim();
           if (!/^\d{6}$/.test(v)){ msg.textContent = "Enter a full 6-digit number (000000–999999)."; return; }
           applyResult(v);
-          msg.textContent = "Saved — the latest result is now " + v + " everywhere on this page (ticket checker, winners). The draw animation shows the slide-7 Single digit.";
+          msg.textContent = "Saved — the latest result is now " + v + " in the ticket checker. The winners strip now shows live app winners. The draw animation shows the slide-7 Single digit.";
         });
         /* ---------- Super Admin: Today's Winning Numbers (carousel slide 7) ----------
            Single source of truth for slide 7: Batch, draw date & time,
@@ -4845,8 +4926,73 @@
             refreshTodayInputs();
           }).catch(function(){ /* FINAL 78 — any fetch failure: keep file defaults, change nothing */ });
         }
+        /* ---------- FINAL 82 — live app winners in the Recent Winners strip ----------
+           User order (2026-12-02): the strip shows REAL app winners, updating
+           as soon as a draw result lands — via the public draws-showcase
+           endpoint (no auth, no backend change). biggestWins is the top 10
+           won bets by payout (name, mode, pick, stake, payout, draw code);
+           it deliberately carries NO ticket numbers, so none are shown or
+           invented. Payouts are taka. The settled date comes from matching
+           the win's drawCode against recentDraws' settled_at (visitor's
+           local time, FINAL 40 rule); no match = no date shown. Same 60 s
+           cadence as applyAutoResults; a no-change guard keeps the marquee
+           from restarting. Once the SA saves winners in the panel this
+           session (saWinnersOverride), the fetch stops and the panel list
+           shows instead. On ANY failure the previously shown list stays —
+           the page never falls back to the hardcoded 6-digit winners. */
+        var AUTO_WINNERS_URL = "https://lucky-low-api-production.up.railway.app/api/draws/showcase";
+        function mapShowcaseWins(data){
+          if (!data || !Array.isArray(data.biggestWins)) return null;
+          var draws = Array.isArray(data.recentDraws) ? data.recentDraws : [];
+          var byCode = {};
+          draws.forEach(function(d){ if (d && d.code) byCode[String(d.code)] = d; });
+          var out = [];
+          data.biggestWins.forEach(function(w){
+            if (!w) return;
+            var payout = Number(w.payout);
+            if (isNaN(payout) || payout <= 0) return;
+            var name = (w.full_name && String(w.full_name).trim()) || (w.username && String(w.username).trim()) || "";
+            var mode = String(w.mode || "").toLowerCase();
+            var game = mode === "single" ? "Single" : (mode === "triple" ? "Triple" : "");
+            var pick = (w.pick === null || w.pick === undefined) ? "" : String(w.pick);
+            var amount = Number(w.amount);
+            var code = w.drawCode ? String(w.drawCode) : "";
+            var dateText = "", settledMs = null;
+            var d = code && byCode[code];
+            var raw = d && (d.settled_at || d.starts_at);
+            if (raw){
+              var dt = new Date(raw);
+              if (!isNaN(dt.getTime())){
+                settledMs = dt.getTime();
+                try { if (typeof shortMonFmt !== "undefined") dateText = shortMonFmt.format(dt); } catch(e){ dateText = ""; }
+              }
+            }
+            out.push({name:name, game:game, pick:pick, amount:isNaN(amount)?null:amount, payout:payout, drawCode:code, dateText:dateText, settledMs:settledMs});
+          });
+          return out.slice(0, 10);
+        }
+        function applyAutoWinners(){
+          if (saWinnersOverride) return;
+          var ctrl = null;
+          try { ctrl = new AbortController(); } catch(e){}
+          var timer = null;
+          if (ctrl) timer = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 8000);
+          var p = fetch(AUTO_WINNERS_URL, ctrl ? { signal: ctrl.signal } : {});
+          if (timer) p.then(function(){ clearTimeout(timer); }, function(){ clearTimeout(timer); });
+          p.then(function(res){ if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); }).then(function(data){
+            if (saWinnersOverride) return;
+            var mapped = mapShowcaseWins(data);
+            if (!mapped) return; /* malformed response: keep what is shown */
+            var sig = mapped.map(function(w){ return w.drawCode + "|" + w.game + "|" + w.pick + "|" + w.amount + "|" + w.payout; }).join(";");
+            if (AUTO_WINNERS && AUTO_WINNERS._sig === sig) return; /* unchanged: don't restart the marquee */
+            mapped._sig = sig;
+            AUTO_WINNERS = mapped;
+            renderWinners();
+          }).catch(function(){ /* FINAL 82 — any fetch failure: keep the previously shown list */ });
+        }
         applyAutoResults();
-        setInterval(applyAutoResults, 60000);
+        applyAutoWinners();
+        setInterval(function(){ applyAutoResults(); applyAutoWinners(); }, 60000);
         /* ---------- FINAL 75 — slide-7 bloom + digit pop auto-replay (2026-12-02) ----------
            User order: the sequence replays automatically every 5 seconds. The
            FINAL 69 / FINAL 74 animations only run while .hc-anim-on is on the
@@ -4942,6 +5088,7 @@
           del.addEventListener("click", function(){
             if (WINNERS.length <= 1){ saWinMsg.textContent = "At least one winner must stay listed."; return; }
             WINNERS.splice(idx, 1);
+            saWinnersOverride = true; /* FINAL 82 — panel edit wins over the auto list this session */
             buildWinRows();
             renderWinners();
             saWinMsg.textContent = "Winner removed — the strip and results slide updated.";
@@ -4979,6 +5126,7 @@
           }
           if (!next.length){ saWinMsg.textContent = "Add at least one winner first."; return; }
           WINNERS = next.slice(0, 20);
+          saWinnersOverride = true; /* FINAL 82 — panel save wins over the auto list this session */
           buildWinRows();
           renderWinners();
           saWinMsg.textContent = "Saved — " + WINNERS.length + " winner" + (WINNERS.length > 1 ? "s" : "") + " now shown in the strip and on the results slide.";
