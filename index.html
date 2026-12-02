@@ -4711,6 +4711,9 @@
            Single winning digit and Triple winning number. Invalid input
            changes nothing — the panel message explains what is wrong. */
         var TODAY = { batch: "1004880", date: "29 Nov 2026, 8:00 PM", single: "7", triple: "257" };
+        /* FINAL 78 — automatic winning numbers: once the SA saves values in
+           the panel this session, auto-apply stops for the session (panel wins). */
+        var saPanelOverride = false;
         /* FINAL 38 — the next-draw bar shows the NEXT batch: panel batch + 1
            (default 1004880 + 1 = 1004881). Non-numeric batch falls back to
            the batch text itself (cannot happen via the panel — it validates
@@ -4757,9 +4760,59 @@
           if (!/^(10|[1-9])$/.test(single)){ msg.textContent = "Single must be 1–10."; return; }
           if (!/^\d{3}$/.test(triple)){ msg.textContent = "Triple must be 3 digits (000–999)."; return; }
           TODAY = { batch: batch, date: date, single: single, triple: triple };
+          saPanelOverride = true; /* FINAL 78 — panel save wins over auto-apply this session */
           applyToday();
           msg.textContent = "Saved — slide 7 now shows Batch " + batch + " · " + date + " · Single " + single + " · Triple " + triple + ".";
         });
+        /* ---------- FINAL 78 — automatic winning numbers from the app (2026-12-02) ----------
+           User order: no more hand-typed winning numbers — Single + Triple come
+           automatically from the latest settled app draw, via the public
+           draws-history endpoint (no auth, no backend change). On load and
+           every 60 s, fetch the history, take the newest settled draw that
+           has both winning numbers, validate, and apply through TODAY +
+           applyToday() (slide 7, SA panel inputs, and the draw animation's
+           PREVIEW_NUMBER all follow). Once the SA saves in the panel this
+           session, auto-apply stops (saPanelOverride). On ANY failure the
+           file defaults (Single 7, Triple 257) stay untouched — the page
+           never breaks because the API is down. The 6-digit latest result
+           is NOT touched: the app has no 6-digit draws. */
+        var AUTO_RESULTS_URL = "https://lucky-low-api-production.up.railway.app/api/draws/history?limit=5";
+        function applyAutoResults(){
+          if (saPanelOverride) return;
+          var ctrl = null;
+          try { ctrl = new AbortController(); } catch(e){}
+          var timer = null;
+          if (ctrl) timer = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 8000);
+          var p = fetch(AUTO_RESULTS_URL, ctrl ? { signal: ctrl.signal } : {});
+          if (timer) p.then(function(){ clearTimeout(timer); }, function(){ clearTimeout(timer); });
+          p.then(function(res){ if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); }).then(function(data){
+            if (saPanelOverride) return;
+            var draws = (data && data.draws) || [];
+            var pick = null, i;
+            for (i = 0; i < draws.length; i++){
+              var d = draws[i];
+              if (!d) continue;
+              var st = d.status;
+              if (st !== "settled" && st !== "closed") continue;
+              if (d.winning_single === null || d.winning_single === undefined) continue;
+              if (d.winning_triple === null || d.winning_triple === undefined) continue;
+              var s = String(d.winning_single).trim();
+              var t = String(d.winning_triple).trim();
+              if (!/^(10|[1-9])$/.test(s)) continue;
+              if (!/^\d{3}$/.test(t)) continue;
+              pick = { single: s, triple: t };
+              break;
+            }
+            if (!pick) return;
+            if (TODAY.single === pick.single && TODAY.triple === pick.triple) return;
+            TODAY.single = pick.single;
+            TODAY.triple = pick.triple;
+            applyToday();
+            refreshTodayInputs();
+          }).catch(function(){ /* FINAL 78 — any fetch failure: keep file defaults, change nothing */ });
+        }
+        applyAutoResults();
+        setInterval(applyAutoResults, 60000);
         /* ---------- FINAL 75 — slide-7 bloom + digit pop auto-replay (2026-12-02) ----------
            User order: the sequence replays automatically every 5 seconds. The
            FINAL 69 / FINAL 74 animations only run while .hc-anim-on is on the
