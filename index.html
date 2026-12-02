@@ -3296,7 +3296,7 @@
                 </span>
                 <span class="hc-today-game">
                   <span class="hc-today-gname">Triple Number (3D) game</span>
-                  <span class="hc-today-gsub">Winning number &middot; <span id="hcTodayTripleExact">720</span>x / <span id="hcTodayTripleBox">900</span>x</span>
+                  <span class="hc-today-gsub">Winning number &middot; <span id="hcTodayTripleExact">9</span>x / <span id="hcTodayTripleBox">900</span>x</span>
                   <span class="hc-today-balls" id="hcTodayTriple"><span class="hc-today-ball hc-today-ball-gold">2</span><span class="hc-today-ball hc-today-ball-gold">5</span><span class="hc-today-ball hc-today-ball-gold">7</span></span>
                 </span>
               </span>
@@ -3853,12 +3853,12 @@
 
         <div class="sa-section">
           <h3><span class="sa-num">7</span>Multipliers</h3>
-          <p class="sa-note">Shown on carousel slide 7 — the Triple Number (3D) card's "Winning number · 720x / 900x" line follows this panel (this browser session only). The Single card's 9x is not changed here.</p>
-          <p class="sa-current">Current: Triple exact <b id="saMultExactCurrent">720</b>x · Triple box <b id="saMultBoxCurrent">900</b>x</p>
+          <p class="sa-note">Shown on carousel slide 7 — the Triple Number (3D) card's "Winning number · 9x / 900x" line follows this panel (this browser session only). The Single card's 9x is not changed here.</p>
+          <p class="sa-current">Current: Triple exact <b id="saMultExactCurrent">9</b>x · Triple box <b id="saMultBoxCurrent">900</b>x</p>
           <div class="sa-form">
             <div class="sa-field">
               <label for="saMultExact">Triple exact multiplier</label>
-              <input id="saMultExact" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="720" />
+              <input id="saMultExact" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="9" />
             </div>
             <div class="sa-field">
               <label for="saMultBox">Triple box multiplier</label>
@@ -4736,9 +4736,9 @@
         });
         /* ---------- Super Admin: Multipliers (slide 7 Triple card) ----------
            Triple exact / box multipliers follow this panel (session only).
-           Defaults 720 / 900 are the live settings baseline. Invalid input
+           Defaults 9 / 900 (App Branding, 2026-12-02). Invalid input
            changes nothing — the panel message explains what is wrong. */
-        var MULT = { exact: "720", box: "900" };
+        var MULT = { exact: "9", box: "900" };
         function refreshMultInputs(){
           var e = document.getElementById("saMultExact");
           if (e && document.activeElement !== e) e.value = MULT.exact;
