@@ -3150,6 +3150,9 @@
       body.archive-only .download-sec, body.check-only .download-sec,
       body.archive-only .howto-sec, body.check-only .howto-sec,
       body.archive-only footer.site, body.check-only footer.site{display:none !important}
+      /* FINAL 87 — hide the Next-draw countdown strip too: it peeked at the
+         very top in the focused views, partly behind the Back bar. */
+      body.archive-only .ndb-wrap, body.check-only .ndb-wrap{display:none !important}
       body.archive-only #ticket-checker{display:none !important}
       body.check-only #archive{display:none !important}
       /* ============ FINAL 67 — download section: Android (APK) card removed (2026-12-02) ============
