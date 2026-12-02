@@ -608,7 +608,7 @@
       /* ---------- recent winners strip (2026-11-28) ----------
          Horizontal strip of winner cards below the past draws — the
          biggest winners from the live app draws (FINAL 82): masked
-         name, big green payout in taka, game + pick, stake and draw
+         name, big green payout in $, game + pick, stake and draw
          code. Style follows the UAE winners reference: WIN star badge
          on top, masked name, big green amount. Cards are rendered by
          renderWinners() from the live showcase feed (AUTO_WINNERS);
@@ -1716,7 +1716,7 @@
          Replaces the old latest-draw slide (big number + balls). A
          wini99-styled results picture: gold skyline silhouette on
          cream, a red WINI99 LOTTERY RESULTS banner, and the latest
-         winners (game + pick, payout in taka) as chips. Content is
+         winners (game + pick, payout in $) as chips. Content is
          rendered by renderWinners() from the same source as the
          strip — live app winners by default (FINAL 82), the Super
          Admin panel list only when the SA saves winners this session.
@@ -4036,12 +4036,12 @@
         sel.value = (prev && DRAWS[prev]) ? prev : keys[keys.length - 1];
       }
       function qr(n){ return "$" + n.toLocaleString("en-US"); }
-      function tk(n){ return "\u09F3" + Number(n).toLocaleString("en-US"); } /* FINAL 82 — taka amounts for app winners */
+      function tk(n){ return "$" + Number(n).toLocaleString("en-US"); } /* FINAL 84 — no taka symbol anywhere; winner amounts show $ (user rule) */
 
       /* ---------- winners list: the last 20 winners (2026-11-28) ----------
          FINAL 82 — the Recent Winners strip shows REAL app winners from
          the public draws-showcase endpoint (AUTO_WINNERS, biggest wins
-         first): name, game + pick, stake, payout in taka, draw code and
+         first): name, game + pick, stake, payout in $, draw code and
          settled date. The list below (WINNERS) is now only the Super
          Admin panel's list: it seeds the panel editor (section 5) and
          shows in the strip only when the SA saves winners in the panel
@@ -4949,7 +4949,7 @@
            endpoint (no auth, no backend change). biggestWins is the top 10
            won bets by payout (name, mode, pick, stake, payout, draw code);
            it deliberately carries NO ticket numbers, so none are shown or
-           invented. Payouts are taka. The settled date comes from matching
+           invented. Payouts are in $. The settled date comes from matching
            the win's drawCode against recentDraws' settled_at (visitor's
            local time, FINAL 40 rule); no match = no date shown. Same 60 s
            cadence as applyAutoResults; a no-change guard keeps the marquee
