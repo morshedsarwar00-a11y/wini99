@@ -4489,6 +4489,10 @@
         document.addEventListener("keydown", function(ev){ if (ev.key === "Escape" && !modal.hidden) closePreview(); });
 
         /* ---------- countdown state machine ---------- */
+        /* FINAL 80 — when this page was loaded: the live-draw modal may only
+           pop up for a draw that happens DURING this visit. A draw that already
+           passed before the page opened must not pop the modal on every load. */
+        var pageLoadedAt = Date.now();
         var target = new Date(Date.UTC(2026, 11, 2, 11, 30, 0)); /* FINAL 58 default: Wednesday, 2 December 2026, 2:30 PM AST (5:30 PM Dhaka) — within 24 hours; the Super Admin panel's Next Draw Time is the single source of truth */
         var strip = document.getElementById("ticketStrip");
         var labelEl = document.getElementById("cdLabel");
@@ -5009,7 +5013,10 @@
           if (diff <= 0){
             if (revealedFor !== target.getTime()){
               revealedFor = target.getTime();
-              if (modal.hidden) openPreview(false);
+              /* FINAL 80 — only pop the modal if this draw happens during this
+                 visit (target after page load). A past draw must not pop the
+                 modal on every fresh page load. */
+              if (modal.hidden && target.getTime() > pageLoadedAt) openPreview(false);
             }
             customDraw = false;
             target = nextDraw();
