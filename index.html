@@ -3131,17 +3131,19 @@
          modal's ballPop (.55s, cubic-bezier(.2,1.6,.4,1)), staggered ~0.7s
          apart — Single 7 first, then Triple 2, 5, 7. `both` fill holds the 0%
          keyframe (invisible, small) through the delay, so no ball flashes
-         visible first. Runs once per load; the carousel is locked to slide 7,
-         so it never re-runs on scroll or slide change. The 100% keyframe sets
+         visible first. Runs on load and replays every 5s (FINAL 75 — the
+         animations are gated behind .hc-anim-on on .hc-today-games); the
+         carousel is locked to slide 7, so it never re-runs on scroll or slide
+         change. The 100% keyframe sets
          no box-shadow, so the final state is the ball's original styling.
          Under prefers-reduced-motion the whole block is off and the balls
          show immediately. The Draw Preview modal is untouched. */
       @media (prefers-reduced-motion: no-preference){
-        .hc-today-ball{animation:hcBloomPop .55s cubic-bezier(.2,1.6,.4,1) both}
-        #hcTodaySingle{animation-delay:.25s}
-        #hcTodayTriple .hc-today-ball:nth-child(1){animation-delay:.95s}
-        #hcTodayTriple .hc-today-ball:nth-child(2){animation-delay:1.65s}
-        #hcTodayTriple .hc-today-ball:nth-child(3){animation-delay:2.35s}
+        .hc-anim-on .hc-today-ball{animation:hcBloomPop .55s cubic-bezier(.2,1.6,.4,1) both}
+        .hc-anim-on #hcTodaySingle{animation-delay:.25s}
+        .hc-anim-on #hcTodayTriple .hc-today-ball:nth-child(1){animation-delay:.95s}
+        .hc-anim-on #hcTodayTriple .hc-today-ball:nth-child(2){animation-delay:1.65s}
+        .hc-anim-on #hcTodayTriple .hc-today-ball:nth-child(3){animation-delay:2.35s}
         @keyframes hcBloomPop{
           0%{opacity:0;transform:scale(.35)}
           55%{opacity:1;transform:scale(1.22);box-shadow:0 0 0 3px rgba(255,211,77,.85),0 0 42px rgba(246,180,30,.95),0 14px 30px rgba(0,0,0,.55)}
@@ -3153,17 +3155,19 @@
          don't visibly pop. Each digit now lives in its own inner .hc-digit span
          and pops just after its ball lands (ball bloom is .55s: Single ball delay
          .25s → lands .80s; Triple balls .95s/1.65s/2.35s → land 1.50s/2.20s/2.90s):
-         Single digit .70s, Triple digits 1.40s / 2.10s / 2.80s. Runs once per load;
-         final state identical to before (digit fully visible, scale 1). The FINAL 69
+         Single digit .70s, Triple digits 1.40s / 2.10s / 2.80s. Runs on load
+         and replays every 5s with the ball bloom (FINAL 75 — gated behind
+         .hc-anim-on); final state identical to before (digit fully visible,
+         scale 1). The FINAL 69
          ball bloom is untouched. Under prefers-reduced-motion the whole block is off
          and the digits show immediately. applyToday() writes into .hc-digit when it
          exists, so panel saves never wipe the inner span. */
       @media (prefers-reduced-motion: no-preference){
-        .hc-digit{display:inline-block;animation:hcDigitPop .45s cubic-bezier(.2,1.6,.4,1) both}
-        #hcTodaySingle .hc-digit{animation-delay:.70s}
-        #hcTodayTriple .hc-today-ball:nth-child(1) .hc-digit{animation-delay:1.40s}
-        #hcTodayTriple .hc-today-ball:nth-child(2) .hc-digit{animation-delay:2.10s}
-        #hcTodayTriple .hc-today-ball:nth-child(3) .hc-digit{animation-delay:2.80s}
+        .hc-anim-on .hc-digit{display:inline-block;animation:hcDigitPop .45s cubic-bezier(.2,1.6,.4,1) both}
+        .hc-anim-on #hcTodaySingle .hc-digit{animation-delay:.70s}
+        .hc-anim-on #hcTodayTriple .hc-today-ball:nth-child(1) .hc-digit{animation-delay:1.40s}
+        .hc-anim-on #hcTodayTriple .hc-today-ball:nth-child(2) .hc-digit{animation-delay:2.10s}
+        .hc-anim-on #hcTodayTriple .hc-today-ball:nth-child(3) .hc-digit{animation-delay:2.80s}
         @keyframes hcDigitPop{
           0%{opacity:0;transform:scale(.3)}
           60%{opacity:1;transform:scale(1.25)}
@@ -4756,6 +4760,25 @@
           applyToday();
           msg.textContent = "Saved — slide 7 now shows Batch " + batch + " · " + date + " · Single " + single + " · Triple " + triple + ".";
         });
+        /* ---------- FINAL 75 — slide-7 bloom + digit pop auto-replay (2026-12-02) ----------
+           User order: the sequence replays automatically every 5 seconds. The
+           FINAL 69 / FINAL 74 animations only run while .hc-anim-on is on the
+           .hc-today-games container. On load the class is added (first run, as
+           before); every 5s the class is removed and re-added in the same task
+           with a forced reflow in between, so both animations restart in sync
+           and the browser never paints the intermediate state. Under
+           reduced-motion the animations do not exist, so the toggle is harmless
+           and the balls stay visible. */
+        (function(){
+          var games = document.querySelector(".hc-today-games");
+          if (!games) return;
+          games.classList.add("hc-anim-on");
+          setInterval(function(){
+            games.classList.remove("hc-anim-on");
+            void games.offsetWidth;
+            games.classList.add("hc-anim-on");
+          }, 5000);
+        })();
         /* ---------- Super Admin: Multipliers (slide 7 Triple card) ----------
            Triple exact / box multipliers follow this panel (session only).
            Defaults 9 / 900 (App Branding, 2026-12-02). Invalid input
