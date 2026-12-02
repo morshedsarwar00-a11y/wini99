@@ -3148,6 +3148,28 @@
           100%{opacity:1;transform:scale(1)}
         }
       }
+      /* ============ FINAL 74 — slide-7 digits pop separately, after their ball lands (2026-12-02) ============
+         User order: the digits bloom together with the balls today, so the numbers
+         don't visibly pop. Each digit now lives in its own inner .hc-digit span
+         and pops just after its ball lands (ball bloom is .55s: Single ball delay
+         .25s → lands .80s; Triple balls .95s/1.65s/2.35s → land 1.50s/2.20s/2.90s):
+         Single digit .70s, Triple digits 1.40s / 2.10s / 2.80s. Runs once per load;
+         final state identical to before (digit fully visible, scale 1). The FINAL 69
+         ball bloom is untouched. Under prefers-reduced-motion the whole block is off
+         and the digits show immediately. applyToday() writes into .hc-digit when it
+         exists, so panel saves never wipe the inner span. */
+      @media (prefers-reduced-motion: no-preference){
+        .hc-digit{display:inline-block;animation:hcDigitPop .45s cubic-bezier(.2,1.6,.4,1) both}
+        #hcTodaySingle .hc-digit{animation-delay:.70s}
+        #hcTodayTriple .hc-today-ball:nth-child(1) .hc-digit{animation-delay:1.40s}
+        #hcTodayTriple .hc-today-ball:nth-child(2) .hc-digit{animation-delay:2.10s}
+        #hcTodayTriple .hc-today-ball:nth-child(3) .hc-digit{animation-delay:2.80s}
+        @keyframes hcDigitPop{
+          0%{opacity:0;transform:scale(.3)}
+          60%{opacity:1;transform:scale(1.25)}
+          100%{opacity:1;transform:scale(1)}
+        }
+      }
       /* ============ FINAL 70 — section ticket checker: batch number optional (2026-12-02) ============
          User order: if the ticket number is unique, batch must not be mandatory.
          With no batch the checker searches every published archive row for that
@@ -3292,12 +3314,12 @@
                 <span class="hc-today-game">
                   <span class="hc-today-gname">10-Number game</span>
                   <span class="hc-today-gsub">Winning digit &middot; 9x</span>
-                  <span class="hc-today-balls"><span class="hc-today-ball hc-today-ball-purple" id="hcTodaySingle">7</span></span>
+                  <span class="hc-today-balls"><span class="hc-today-ball hc-today-ball-purple" id="hcTodaySingle"><span class="hc-digit">7</span></span></span>
                 </span>
                 <span class="hc-today-game">
                   <span class="hc-today-gname">Triple Number (3D) game</span>
                   <span class="hc-today-gsub">Winning number &middot; <span id="hcTodayTripleExact">9</span>x / <span id="hcTodayTripleBox">900</span>x</span>
-                  <span class="hc-today-balls" id="hcTodayTriple"><span class="hc-today-ball hc-today-ball-gold">2</span><span class="hc-today-ball hc-today-ball-gold">5</span><span class="hc-today-ball hc-today-ball-gold">7</span></span>
+                  <span class="hc-today-balls" id="hcTodayTriple"><span class="hc-today-ball hc-today-ball-gold"><span class="hc-digit">2</span></span><span class="hc-today-ball hc-today-ball-gold"><span class="hc-digit">5</span></span><span class="hc-today-ball hc-today-ball-gold"><span class="hc-digit">7</span></span></span>
                 </span>
               </span>
             </span>
@@ -4706,9 +4728,9 @@
           var d = document.getElementById("hcTodayDate");
           if (d) d.textContent = TODAY.date;
           var s = document.getElementById("hcTodaySingle");
-          if (s) s.textContent = TODAY.single;
+          if (s){ var sd = s.querySelector(".hc-digit"); if (sd) sd.textContent = TODAY.single; else s.textContent = TODAY.single; }
           var tb = document.querySelectorAll("#hcTodayTriple .hc-today-ball");
-          TODAY.triple.split("").forEach(function(digit, i){ if (tb[i]) tb[i].textContent = digit; });
+          TODAY.triple.split("").forEach(function(digit, i){ if (tb[i]){ var td = tb[i].querySelector(".hc-digit"); if (td) td.textContent = digit; else tb[i].textContent = digit; } });
           var cb = document.getElementById("saTodayCurrent");
           if (cb) cb.textContent = TODAY.batch;
           var cd = document.getElementById("saTodayDateCurrent");
