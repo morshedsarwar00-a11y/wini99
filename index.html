@@ -608,7 +608,7 @@
       /* ---------- recent winners strip (2026-11-28) ----------
          Horizontal strip of winner cards below the past draws — the
          biggest winners from the live app draws (FINAL 82): masked
-         name, big green payout in taka, game + pick, stake and draw
+         name, big green payout in dollars, game + pick, stake and draw
          code. Style follows the UAE winners reference: WIN star badge
          on top, masked name, big green amount. Cards are rendered by
          renderWinners() from the live showcase feed (AUTO_WINNERS).
@@ -1677,7 +1677,7 @@
          Replaces the old latest-draw slide (big number + balls). A
          wini99-styled results picture: gold skyline silhouette on
          cream, a red WINI99 LOTTERY RESULTS banner, and the latest
-         winners (game + pick, payout in taka) as chips. Content is
+         winners (game + pick, payout in dollars) as chips. Content is
          rendered by renderWinners() from the same source as the
          strip — live app winners (FINAL 82).
          The banner cover (slide 1) now drives the
@@ -3827,7 +3827,7 @@
         }
       };
       function qr(n){ return "$" + n.toLocaleString("en-US"); }
-      function tk(n){ return "\u09F3" + Number(n).toLocaleString("en-US"); } /* FINAL 82 — taka amounts for app winners */
+      function usd(n){ return "$" + Number(n).toLocaleString("en-US"); } /* FINAL 91 — dollar amounts for app winners (was taka) */
 
       /* FINAL 82 — live app winners (public showcase feed). null = not
          loaded yet (strip shows a loading line); [] = loaded, no wins
@@ -3852,13 +3852,13 @@
       }
       function autoWinCard(w){
         var meta = [];
-        if (w.amount !== null && w.amount !== undefined) meta.push("Stake " + tk(w.amount));
+        if (w.amount !== null && w.amount !== undefined) meta.push("Stake " + usd(w.amount));
         if (w.drawCode) meta.push(w.drawCode);
         if (w.dateText) meta.push(w.dateText);
         var gamePick = w.game ? (w.pick ? w.game + " [" + w.pick + "]" : w.game) : (w.pick || "");
         return "<article class=\"win-card\"><span class=\"win-badge\">\u2605 WIN</span>" +
           "<span class=\"win-name\">" + escHtml(maskName(w.name)) + "</span>" +
-          "<span class=\"win-amt\">" + escHtml(tk(w.payout)) + "</span>" +
+          "<span class=\"win-amt\">" + escHtml(usd(w.payout)) + "</span>" +
           "<span class=\"win-ticket\">" + escHtml(gamePick) + "</span>" +
           "<span class=\"win-meta\">" + escHtml(meta.join(" \u00b7 ")) + "</span></article>";
       }
@@ -3888,7 +3888,7 @@
           wins.innerHTML = top.map(function(w){
             return "<span class=\"hc-res-win\"><span class=\"rw-tier\">" + escHtml(w.game || "Winner") + "</span>" +
               "<span class=\"rw-ticket\">" + escHtml(w.game ? (w.pick ? w.game + " [" + w.pick + "]" : w.game) : (w.pick || "")) + "</span>" +
-              "<span class=\"rw-prize\">" + escHtml(tk(w.payout)) + "</span></span>";
+              "<span class=\"rw-prize\">" + escHtml(usd(w.payout)) + "</span></span>";
           }).join("");
         }
         var dateEl = document.getElementById("hcResDate");
@@ -4539,7 +4539,7 @@
            endpoint (no auth, no backend change). biggestWins is the top 10
            won bets by payout (name, mode, pick, stake, payout, draw code);
            it deliberately carries NO ticket numbers, so none are shown or
-           invented. Payouts are taka. The settled date comes from matching
+           invented. Payouts are dollars. The settled date comes from matching
            the win's drawCode against recentDraws' settled_at (visitor's
            local time, FINAL 40 rule); no match = no date shown. Same 60 s
            cadence as applyAutoResults; a no-change guard keeps the marquee
