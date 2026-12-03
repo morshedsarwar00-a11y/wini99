@@ -4900,10 +4900,35 @@
                batch = batch.serial + 1 (the upcoming draw's batch)
            Same 60 s cadence as applyAutoResults; a no-change guard keeps the
            countdown from restarting. A Super Admin custom time set in the
-           panel (customDraw) wins for that session. On ANY failure the
-           SA-set/file-default target stays — the page never goes blank. */
+           panel (customDraw) wins for that session. On a fetch FAILURE the
+           SA-set/file-default target stays — the truth is unknown. FINAL 89
+           (2026-12-03, user: draw only at the shown schedule time): a
+           successful answer with NO next draw time means no draw is
+           scheduled — the bar clears to "To be announced". */
         var AUTO_NEXT_URL = "https://lucky-low-api-production.up.railway.app/api/draws/current";
-        var autoNextSerial = null, autoNextSig = null;
+        var autoNextSerial = null, autoNextSig = null, autoNoDraw = false;
+        /* FINAL 89 — the app answered successfully but scheduled NO next
+           draw: clear the bar to "To be announced" (batch "—"). A fetch
+           failure never reaches here, so the old target stays then. */
+        function applyAutoNoNextDraw(){
+          autoNoDraw = true;
+          autoNextSig = null;
+          autoNextSerial = null;
+          target = null;
+          refreshNdb();
+          if (bigDate) bigDate.textContent = "Next draw — to be announced";
+          if (bigCells) bigCells.style.display = "none";
+          if (labelEl) labelEl.textContent = "Next Draw";
+          if (noteEl) noteEl.textContent = "Time to be set by Super Admin";
+          /* slide-7 header time displays — their static file defaults say
+             "1 Dec 2026 · 5:30 PM"; clear them too so the page never shows
+             a stale draw time next to "To be announced". tick() restores
+             them the moment a real next draw exists again. */
+          var hcClockEl = document.getElementById("hcClock"); if (hcClockEl) hcClockEl.textContent = "—";
+          var hcModelEl = document.getElementById("hcModelLabel"); if (hcModelEl) hcModelEl.textContent = "Next Draw · to be announced";
+          var hcNextDateEl = document.getElementById("hcNextDate"); if (hcNextDateEl) hcNextDateEl.textContent = "To be announced";
+          var hcNextSubEl = document.getElementById("hcNextSub"); if (hcNextSubEl) hcNextSubEl.textContent = "Time to be set by Super Admin";
+        }
         function applyAutoNextDraw(){
           if (customDraw) return;
           var ctrl = null;
@@ -4914,7 +4939,7 @@
           if (timer) p.then(function(){ clearTimeout(timer); }, function(){ clearTimeout(timer); });
           p.then(function(res){ if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); }).then(function(data){
             if (customDraw) return;
-            if (!data) return;
+            if (!data){ applyAutoNoNextDraw(); return; }
             var when = null, serial = null;
             var bSerial = (data.batch && typeof data.batch.serial === "number" && isFinite(data.batch.serial)) ? data.batch.serial : null;
             if ((data.phase === "open" || data.status === "open") && data.ends_at){
@@ -4927,11 +4952,12 @@
               when = new Date(data.ends_at);
               serial = bSerial !== null ? String(bSerial) : null;
             }
-            if (!when || isNaN(when.getTime())) return;
+            if (!when || isNaN(when.getTime())){ applyAutoNoNextDraw(); return; } /* FINAL 89 — successful answer, no next draw scheduled */
             if (when.getTime() <= Date.now()) return; /* already passed: the next fetch brings the new draw */
             var sig = when.getTime() + "|" + (serial || "");
             if (sig === autoNextSig) return;
             autoNextSig = sig;
+            autoNoDraw = false;
             target = when;
             if (serial) autoNextSerial = serial;
             refreshNdb();
@@ -5223,7 +5249,7 @@
         var ndbBatchEl = document.getElementById("ndbBatch");
         var ndbLabelEl = document.querySelector(".ndb-label");
         function refreshNdb(){
-          if (ndbBatchEl) ndbBatchEl.textContent = autoNextSerial || nextBatch(); /* FINAL 88 — live app batch serial when known, else the SA-set batch + 1 */
+          if (ndbBatchEl) ndbBatchEl.textContent = autoNoDraw ? "—" : (autoNextSerial || nextBatch()); /* FINAL 89 — no next draw scheduled: no batch to show; else FINAL 88 live serial, else the SA-set batch + 1 */
           if (!ndbTime) return;
           if (!target){
             /* FINAL 59 — no next draw set: say so instead of freezing on the old countdown */
