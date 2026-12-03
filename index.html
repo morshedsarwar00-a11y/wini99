@@ -378,7 +378,7 @@
         #dmResult .big-ball .big-digit{font-size:1.35rem}
       }
       .dm-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:clamp(12px,2.4vh,20px)}
-      @media print{ .draw-overlay,.sa-overlay{display:none !important} }
+      @media print{ .draw-overlay{display:none !important} }
 
       /* ---------- bottom row: results + checker ---------- */
       .bottom-row{flex:none;padding-bottom:clamp(8px,1.8vh,16px)}
@@ -611,9 +611,7 @@
          name, big green payout in taka, game + pick, stake and draw
          code. Style follows the UAE winners reference: WIN star badge
          on top, masked name, big green amount. Cards are rendered by
-         renderWinners() from the live showcase feed (AUTO_WINNERS);
-         the Super Admin panel list (WINNERS) shows only when the SA
-         saves winners in the panel this session (saWinnersOverride).
+         renderWinners() from the live showcase feed (AUTO_WINNERS).
          The strip GLIDES on its
          own (marquee, 2026-11-28): two identical copies of the cards
          scroll sideways at 60px/s and loop seamlessly, pausing on
@@ -747,41 +745,6 @@
       .page2 footer.site a:hover{color:var(--gold-2)}
       .page2 footer.site .fine{color:var(--tx-3)}
 
-      /* Super Admin — discreet footer link + draw-time panel */
-      .sa-link{background:none;border:0;padding:2px 4px;min-height:28px;font:inherit;font-weight:600;color:var(--tx-3);cursor:pointer}
-      .sa-link:hover{color:var(--pink);text-decoration:underline;text-underline-offset:3px}
-      .sa-card h2{margin:0 34px 6px 0;font-size:clamp(1.05rem,2.6vw,1.35rem);color:var(--ink)}
-      .sa-note{margin:0 0 10px;color:var(--ink-soft);font-size:.9rem}
-      .sa-current{margin:0 0 12px;font-size:.95rem;color:var(--ink)}
-      .sa-current b{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--red-deep)}
-      .sa-form{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
-      .sa-form-label{font-weight:800;color:var(--ink);padding-bottom:12px}
-      .sa-field label{display:block;font-family:var(--mono);font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
-      .sa-field input{width:104px;font-family:var(--mono);font-size:1.05rem;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:11px;padding:0 8px;min-height:46px}
-      .sa-form .btn{min-height:46px}
-      .sa-msg{margin:11px 0 0;font-size:.88rem;font-weight:700;color:var(--red-deep);min-height:1.2em}
-      .sa-section{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
-      .sa-section:first-of-type{border-top:0;padding-top:0;margin-top:0}
-      .sa-section h3{margin:0 0 6px;font-size:1rem;color:var(--ink)}
-      .sa-section h3 .sa-num{
-        display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;vertical-align:-5px;margin-right:7px;
-        background:var(--red);color:#fff;font-family:var(--mono);font-size:.78rem;font-weight:700;
-      }
-      .sa-preview-note{margin:8px 0 0;color:var(--ink-soft);font-size:.86rem}
-      /* ---------- Super Admin: winners editor (section 5, 2026-11-28) ----------
-         One row per winner (max 20): name, ticket, prize, tier, game,
-         date. Rows wrap inside the panel card, so they stay usable on
-         a phone. */
-      .sa-win-list{display:grid;gap:8px;margin:10px 0}
-      .sa-win-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#fff8ec;border:1px solid var(--line);border-radius:10px;padding:8px}
-      .sa-win-row input,.sa-win-row select{font-family:var(--mono);font-size:.84rem;font-weight:600;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;min-height:38px}
-      .sa-win-row input.w-name{flex:1 1 110px;font-family:var(--head)}
-      .sa-win-row input.w-ticket{width:88px;text-align:center}
-      .sa-win-row input.w-prize{width:112px;text-align:right}
-      .sa-win-row select.w-tier{width:118px}
-      .sa-win-row select.w-game{width:96px}
-      .sa-win-row input.w-date{width:138px}
-      .sa-win-del{flex:none;width:34px;height:34px;min-height:34px;border:0;border-radius:50%;background:#fdeef1;color:var(--red-deep);font-size:1.1rem;font-weight:800;cursor:pointer;line-height:1}
 
       /* ================= RESPONSIVE ================= */
       html,body{overflow-x:clip}
@@ -1260,7 +1223,6 @@
       #copyMsg{color:var(--red-deep)}
       .jackpot-art .jp-word{color:var(--red);text-shadow:0 2px 0 rgba(212,175,55,.35)}
       .page2 footer.site a:hover{color:#c78a06}
-      .sa-link:hover{color:var(--red)}
 
       /* Defect 4 — air around the winner-ball pills in the app band */
       .app-tag b{margin-left:9px}
@@ -1478,7 +1440,6 @@
       .page2 footer.site a{color:#3d4a5e}
       .page2 footer.site a:hover{color:#b97e04}
       .page2 footer.site .fine{color:#66707f}
-      .sa-link{color:#5f6a7a}
 
       /* table header bars join the theme too — warm gold instead of black */
       table.prizes th{background:#f3e3bb;color:#6b4e12}
@@ -1524,7 +1485,7 @@
          big premium countdown panel: Next Draw date + total Hours /
          Minutes / Seconds in large numerals, ticking every second. It is
          driven by the SAME draw target as the red strip (see tick()), so
-         a Super Admin Next Draw change moves this block too. On desktop
+         a live draw time change moves this block too. On desktop
          the bottom row becomes a column — cards first (natural height),
          countdown panel centred in the leftover space — so Page 1 still
          fits exactly one viewport; on phones the panel stacks under the
@@ -1718,8 +1679,7 @@
          cream, a red WINI99 LOTTERY RESULTS banner, and the latest
          winners (game + pick, payout in taka) as chips. Content is
          rendered by renderWinners() from the same source as the
-         strip — live app winners by default (FINAL 82), the Super
-         Admin panel list only when the SA saves winners this session.
+         strip — live app winners (FINAL 82).
          The banner cover (slide 1) now drives the
          shared box, so this slide is always shorter — it centres
          within the taller box at 1919/1246/390.
@@ -2250,7 +2210,6 @@
       .hc-today-ball-purple{background:radial-gradient(circle at 32% 28%,#e879f9,#a21caf 55%,#701a75);color:#fff;border:2px solid rgba(255,255,255,.4);box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 -4px 8px rgba(0,0,0,.25)}
       .hc-today-ball-gold{background:radial-gradient(circle at 32% 28%,#fef08a,#fbbf24 55%,#b45309);color:#1c1005;border:2px solid rgba(255,255,255,.45);box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 -4px 8px rgba(0,0,0,.25)}
       .hc-today-recent{flex:none;display:block;text-align:center;font-weight:800;font-size:clamp(.9rem,2vw,1.15rem);color:#fff;text-decoration:none;padding:0 16px clamp(26px,4vh,34px)}
-      .sa-field-wide input{width:260px;text-align:left;padding:0 10px;font-size:.95rem}
       @media (max-width:760px){
         .hc-today-photo{height:52px}
         .hc-today-games{flex-direction:column;gap:8px;max-width:420px}
@@ -2378,7 +2337,7 @@
          FINAL 27, but clicking one keeps slide 7 (no blank page). NOTHING
          else on the page changes: header + nav, red strip, results,
          prize table, past draws, winners, app section, footer + its
-         Super Admin link, and the SA panel code all stay as FINAL 27.
+         public page code all stays as FINAL 27.
          NOTE (measured 22:15): slides 1–6 are deliberately NOT
          display:none — FINAL 27 leaves them position:absolute +
          visibility:hidden, which keeps them measurable, and needH() needs
@@ -2857,15 +2816,12 @@
       /* draw-preview modal card + video letterbox (SA-only preview) */
       .dm-card{background:linear-gradient(180deg,#ffffff,#f4eefc);color:#1d1038}
       .draw-video-wrap,.draw-video{background:#f6f1fe}
-      /* footer + Super Admin link — muted purple-grey on lavender */
+      /* footer — muted purple-grey on lavender */
       body > footer.site{color:#6b6480}
       body > footer.site .f-brand{color:#1d1038}
       body > footer.site a{color:#4a4366}
       body > footer.site a:hover{color:#7c3aed}
       body > footer.site .fine{color:#8a84a0}
-      .sa-link{color:#6b6480}
-      .sa-link:hover{color:#7c3aed}
-      .sa-win-row{background:#f6f1fe}
 
       /* ============ FINAL 48 — close the empty lavender gap below slide 7 (2026-12-01) ============
          CAUSE (measured at 390x844 before this fix): .page1{height:auto;min-height:100dvh}
@@ -3065,27 +3021,13 @@
       .app-modal-card .dl-btn{background:#f3effe;color:#1d1038 !important}
       .app-modal-card .dl-btn svg{fill:#1d1038}
       .app-modal-card .dl-btn:hover{filter:brightness(.96)}
-      /* Super Admin panel — dark card, dark inputs */
-      .sa-card h2{color:#f4f0ff}
-      .sa-note,.sa-preview-note{color:#ada6c8}
-      .sa-current{color:#f4f0ff}
-      .sa-form-label{color:#f4f0ff}
-      .sa-field label{color:#8a84a0}
-      .sa-field input{background:#0d081f;border:2px solid #2a2249;color:#f4f0ff}
-      .sa-section{border-top:1px solid #2a2249}
-      .sa-section h3{color:#f4f0ff}
-      .sa-win-row{background:#0d081f;border:1px solid #2a2249}
-      .sa-win-row input,.sa-win-row select{background:#171032;border:1.5px solid #2a2249;color:#f4f0ff}
-      .sa-win-del{background:rgba(255,255,255,.10);color:#fff}
-      /* footer + Super Admin link — muted lavender-grey on dark */
+      /* footer — muted lavender-grey on dark */
       body > footer.site{color:#ada6c8}
       body > footer.site .f-brand{color:#f4f0ff}
       body > footer.site a{color:#ada4ce}
       body > footer.site a:hover{color:#fff}
       body > footer.site .fine{color:#8a84a0}
       .page2 footer.site a:hover{color:#fff}
-      .sa-link{color:#ada6c8}
-      .sa-link:hover{color:#fff}
       /* ============ FINAL 51 — winner-card bottom line white (2026-12-01) ============
          User order 07:37 + screenshot of the Recent Winners strip: ONLY the bottom line
          of each winner card (tier · game · date, e.g. "Next to 1st · Lottery · 1 November
@@ -3770,143 +3712,6 @@
     </footer>
 
     <!-- ================= SUPER ADMIN (draw time control) ================= -->
-    <div class="modal-overlay sa-overlay" id="saModal" hidden role="dialog" aria-modal="true" aria-labelledby="saTitle">
-      <div class="modal-card sa-card">
-        <button class="modal-close" id="saClose" type="button" aria-label="Close Super Admin panel">&times;</button>
-        <h2 id="saTitle">Super Admin — Draw Controls</h2>
-        <p class="sa-note">Admin — changes apply only in this browser session. Only a Super Admin sees these controls; visitors only ever see the Next Draw date/time and, inside the countdown window, the live countdown.</p>
-
-        <div class="sa-section">
-          <h3><span class="sa-num">1</span>Next Draw Time</h3>
-          <p class="sa-current">Current Next Draw: <b id="saCurrent">—</b></p>
-          <div class="sa-form">
-            <span class="sa-form-label">Draw in</span>
-            <div class="sa-field">
-              <label for="saHours">Hours</label>
-              <input id="saHours" type="number" min="0" max="999" step="1" value="0" inputmode="numeric" />
-            </div>
-            <div class="sa-field">
-              <label for="saMinutes">Minutes</label>
-              <input id="saMinutes" type="number" min="0" max="999" step="1" value="5" inputmode="numeric" />
-            </div>
-            <button class="btn btn-gold" id="saSet" type="button">Set Draw Time</button>
-          </div>
-          <div class="sa-form">
-            <span class="sa-form-label">Or set a date &amp; time (your local time)</span>
-            <div class="sa-field">
-              <label for="saDateTime">Draw date &amp; time</label>
-              <input id="saDateTime" type="datetime-local" />
-            </div>
-            <button class="btn btn-gold" id="saDateSet" type="button">Set Date &amp; Time</button>
-          </div>
-          <p class="sa-msg" id="saMsg" role="status" aria-live="polite"></p>
-          <div class="modal-actions">
-            <button class="btn btn-dark" id="saReset" type="button">Reset to Wednesday, 2 December 2026 · 5:30 PM</button>
-          </div>
-        </div>
-
-        <div class="sa-section">
-          <h3><span class="sa-num">2</span>Latest Result</h3>
-          <p class="sa-current">Current latest result (01 November 2026): <b id="saResultCurrent">423224</b></p>
-          <div class="sa-form">
-            <span class="sa-form-label">Winning number</span>
-            <div class="sa-field">
-              <label for="saResult">6-digit number</label>
-              <input id="saResult" type="text" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="423224" />
-            </div>
-            <button class="btn btn-gold" id="saResultSet" type="button">Set Latest Result</button>
-          </div>
-          <p class="sa-msg" id="saResultMsg" role="status" aria-live="polite"></p>
-        </div>
-
-        <div class="sa-section">
-          <h3><span class="sa-num">3</span>Countdown Time</h3>
-          <p class="sa-current">Current setting: countdown starts <b id="saCdCurrent">2 minutes</b> before the draw.</p>
-          <div class="sa-form">
-            <span class="sa-form-label">Countdown starts</span>
-            <div class="sa-field">
-              <label for="saCdMinutes">Minutes before draw</label>
-              <input id="saCdMinutes" type="number" min="1" max="1440" step="1" value="2" inputmode="numeric" />
-            </div>
-            <button class="btn btn-gold" id="saCdSet" type="button">Save Countdown Time</button>
-          </div>
-          <p class="sa-msg" id="saCdMsg" role="status" aria-live="polite"></p>
-          <p class="sa-preview-note">Outside this window, Page 1 shows only the Next Draw date &amp; time. Inside it, the live HH:MM:SS countdown appears in the red strip — where the preview button used to be.</p>
-        </div>
-
-        <div class="sa-section">
-          <h3><span class="sa-num">4</span>Draw Preview</h3>
-          <button class="btn btn-gold preview-btn" id="previewDrawBtn" type="button">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11-7.2c.6-.4.6-1.4 0-1.8l-11-7.2c-.7-.4-1.6.1-1.6.9z" fill="currentColor"/></svg>
-            Preview Draw Animation
-          </button>
-          <p class="sa-preview-note">Super Admin only — this button no longer appears on the public page. It plays the draw video, then reveals the balls one by one.</p>
-        </div>
-
-        <div class="sa-section">
-          <h3><span class="sa-num">5</span>Winners</h3>
-          <p class="sa-note">The strip shows live app winners automatically. Save a list here to show your own winners instead, for this session only — reload returns to the live list. Up to 20 winners; names are shown masked (first name only).</p>
-          <p class="sa-current">Winners listed: <b id="saWinCount">20 of 20</b></p>
-          <p class="sa-current">Now showing: <b id="saWinSource">Live app winners</b></p>
-          <div class="sa-win-list" id="saWinList"></div>
-          <div class="sa-form">
-            <button class="btn btn-dark" id="saWinAdd" type="button">Add winner</button>
-            <button class="btn btn-gold" id="saWinSet" type="button">Save Winners</button>
-          </div>
-          <p class="sa-msg" id="saWinMsg" role="status" aria-live="polite"></p>
-        </div>
-
-        <div class="sa-section">
-          <h3><span class="sa-num">6</span>Today's Winning Numbers (Single / Triple)</h3>
-          <p class="sa-note">Shown on carousel slide 7 — the "Today's winning numbers" slide. Batch, draw date &amp; time, Single digit and Triple number all follow this panel (this browser session only).</p>
-          <p class="sa-current">Current: Batch <b id="saTodayCurrent">1004880</b> · <b id="saTodayDateCurrent">29 Nov 2026, 8:00 PM</b> · Single <b id="saTodaySingleCurrent">7</b> · Triple <b id="saTodayTripleCurrent">257</b></p>
-          <div class="sa-form">
-            <div class="sa-field">
-              <label for="saTodayBatch">Batch number</label>
-              <input id="saTodayBatch" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="1004880" />
-            </div>
-            <div class="sa-field sa-field-wide">
-              <label for="saTodayDate">Draw date &amp; time</label>
-              <input id="saTodayDate" type="text" autocomplete="off" maxlength="40" placeholder="29 Nov 2026, 8:00 PM" />
-            </div>
-          </div>
-          <div class="sa-form">
-            <div class="sa-field">
-              <label for="saTodaySingle">Single (1–10)</label>
-              <input id="saTodaySingle" type="text" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="7" />
-            </div>
-            <div class="sa-field">
-              <label for="saTodayTriple">Triple number (000–999)</label>
-              <input id="saTodayTriple" type="text" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="257" />
-            </div>
-            <button class="btn btn-gold" id="saTodaySet" type="button">Save Today's Numbers</button>
-          </div>
-          <p class="sa-msg" id="saTodayMsg" role="status" aria-live="polite"></p>
-        </div>
-
-        <div class="sa-section">
-          <h3><span class="sa-num">7</span>Multipliers</h3>
-          <p class="sa-note">Shown on carousel slide 7 — the Triple Number (3D) card's "Winning number · 9x / 900x" line follows this panel (this browser session only). The Single card's 9x is not changed here.</p>
-          <p class="sa-current">Current: Triple exact <b id="saMultExactCurrent">9</b>x · Triple box <b id="saMultBoxCurrent">900</b>x</p>
-          <div class="sa-form">
-            <div class="sa-field">
-              <label for="saMultExact">Triple exact multiplier</label>
-              <input id="saMultExact" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="9" />
-            </div>
-            <div class="sa-field">
-              <label for="saMultBox">Triple box multiplier</label>
-              <input id="saMultBox" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="900" />
-            </div>
-            <button class="btn btn-gold" id="saMultSet" type="button">Save Multipliers</button>
-          </div>
-          <p class="sa-msg" id="saMultMsg" role="status" aria-live="polite"></p>
-        </div>
-
-        <div class="modal-actions">
-          <button class="btn btn-red" id="saClose2" type="button">Close</button>
-        </div>
-      </div>
-    </div>
 
     <!-- ================= BIG DRAW PREVIEW (countdown + draw video + winning number) ================= -->
     <div class="draw-overlay" id="drawModal" hidden role="dialog" aria-modal="true" aria-labelledby="drawModalTitle">
@@ -4024,47 +3829,11 @@
       function qr(n){ return "$" + n.toLocaleString("en-US"); }
       function tk(n){ return "\u09F3" + Number(n).toLocaleString("en-US"); } /* FINAL 82 — taka amounts for app winners */
 
-      /* ---------- winners list: the last 20 winners (2026-11-28) ----------
-         FINAL 82 — the Recent Winners strip shows REAL app winners from
-         the public draws-showcase endpoint (AUTO_WINNERS, biggest wins
-         first): name, game + pick, stake, payout in taka, draw code and
-         settled date. The list below (WINNERS) is now only the Super
-         Admin panel's list: it seeds the panel editor (section 5) and
-         shows in the strip only when the SA saves winners in the panel
-         this session (saWinnersOverride — cleared on reload). The panel
-         can add/edit/delete up to 20 entries; changes apply live in
-         this browser session only. The 6-digit DRAWS/checker are NOT
-         touched by any of this. */
-      var WINNERS = [
-        {name:"", ticket:"423224", prize:6000000, tier:"1st Prize", game:"Lottery", date:"2026-11-01"},
-        {name:"", ticket:"861914", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-11-01"},
-        {name:"", ticket:"328742", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-11-01"},
-        {name:"", ticket:"449187", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-11-01"},
-        {name:"", ticket:"213938", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-11-01"},
-        {name:"", ticket:"941359", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-11-01"},
-        {name:"", ticket:"423223", prize:100000, tier:"Next to 1st", game:"Lottery", date:"2026-11-01"},
-        {name:"", ticket:"423225", prize:100000, tier:"Next to 1st", game:"Lottery", date:"2026-11-01"},
-        {name:"", ticket:"849195", prize:80000, tier:"3rd Prize", game:"Lottery", date:"2026-11-01"},
-        {name:"", ticket:"011781", prize:6000000, tier:"1st Prize", game:"Lottery", date:"2026-10-16"},
-        {name:"", ticket:"040201", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-10-16"},
-        {name:"", ticket:"487283", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-10-16"},
-        {name:"", ticket:"715282", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-10-16"},
-        {name:"", ticket:"924796", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-10-16"},
-        {name:"", ticket:"987375", prize:200000, tier:"2nd Prize", game:"Lottery", date:"2026-10-16"},
-        {name:"", ticket:"011780", prize:100000, tier:"Next to 1st", game:"Lottery", date:"2026-10-16"},
-        {name:"", ticket:"011782", prize:100000, tier:"Next to 1st", game:"Lottery", date:"2026-10-16"},
-        {name:"", ticket:"402701", prize:6000000, tier:"1st Prize", game:"Lottery", date:"2026-10-01"},
-        {name:"", ticket:"402700", prize:100000, tier:"Next to 1st", game:"Lottery", date:"2026-10-01"},
-        {name:"", ticket:"402702", prize:100000, tier:"Next to 1st", game:"Lottery", date:"2026-10-01"}
-      ];
-      var WIN_TIERS = ["1st Prize", "Next to 1st", "2nd Prize", "3rd Prize", "4th Prize", "5th Prize", "Other"];
-      var WIN_GAMES = ["Lottery", "Single", "Triple"];
       /* FINAL 82 — live app winners (public showcase feed). null = not
          loaded yet (strip shows a loading line); [] = loaded, no wins
          yet (strip shows "No winners yet"). Never falls back to the
          hardcoded 6-digit WINNERS list. */
       var AUTO_WINNERS = null;
-      var saWinnersOverride = false;
       function maskName(n){
         var s = (n || "").trim();
         if (!s) return "Winner";
@@ -4073,60 +3842,13 @@
           return i === 0 ? p : p.charAt(0) + "**";
         }).join(" ");
       }
-      function fmtWinDate(iso){
-        var m = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-        var p = (iso || "").split("-");
-        if (p.length !== 3) return iso || "";
-        return parseInt(p[2], 10) + " " + m[parseInt(p[1], 10) - 1] + " " + p[0];
-      }
-      function sortedWinners(){
-        return WINNERS.slice().sort(function(a, b){
-          if (a.date !== b.date) return a.date < b.date ? 1 : -1;
-          return b.prize - a.prize;
-        });
-      }
       function escHtml(s){
         return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       }
-      /* FINAL 82 — the strip shows live app winners by default
-         (AUTO_WINNERS from the public showcase feed); the panel list
-         (WINNERS) shows only when the SA saves winners in the panel
-         this session (saWinnersOverride). */
+      /* FINAL 82 — the strip shows live app winners
+         (AUTO_WINNERS from the public showcase feed). */
       function renderWinners(){
-        if (saWinnersOverride){ renderPanelWinners(); }
-        else { renderAutoWinners(); }
-        refreshWinSource();
-      }
-      function renderPanelWinners(){
-        var list = sortedWinners();
-        var strip = document.getElementById("winStrip");
-        if (strip){
-          var html = list.map(function(w){
-            return "<article class=\"win-card\"><span class=\"win-badge\">\u2605 WIN</span>" +
-              "<span class=\"win-name\">" + escHtml(maskName(w.name)) + "</span>" +
-              "<span class=\"win-amt\">" + qr(w.prize) + "</span>" +
-              "<span class=\"win-ticket\">Ticket " + escHtml(w.ticket) + "</span>" +
-              "<span class=\"win-meta\">" + escHtml(w.tier) + " \u00b7 " + escHtml(w.game) + " \u00b7 " + escHtml(fmtWinDate(w.date)) + "</span></article>";
-          }).join("");
-          /* second identical copy = the marquee's seamless loop: when
-             the scroll reaches the end of the first copy it wraps to
-             the same spot in the second copy, so the glide never jumps */
-          strip.innerHTML = html + html;
-          var cards = strip.children;
-          for (var k = list.length; k < cards.length; k++) cards[k].setAttribute("aria-hidden", "true");
-          strip.setAttribute("data-win-count", list.length);
-        }
-        var latest = list.length ? list[0].date : "";
-        var dateEl = document.getElementById("hcResDate");
-        if (dateEl) dateEl.textContent = latest ? "— " + fmtWinDate(latest).toUpperCase() : "";
-        var wins = document.getElementById("hcResWins");
-        if (wins){
-          wins.innerHTML = list.filter(function(w){ return w.date === latest; }).slice(0, 6).map(function(w){
-            return "<span class=\"hc-res-win\"><span class=\"rw-tier\">" + escHtml(w.tier) + "</span>" +
-              "<span class=\"rw-ticket\">" + escHtml(w.ticket) + "</span>" +
-              "<span class=\"rw-prize\">" + qr(w.prize) + "</span></span>";
-          }).join("");
-        }
+        renderAutoWinners();
       }
       function autoWinCard(w){
         var meta = [];
@@ -4177,11 +3899,6 @@
             if (newest && newest.dateText) dateEl.textContent = "— " + newest.dateText.toUpperCase();
           }
         }
-      }
-      function refreshWinSource(){
-        var el = document.getElementById("saWinSource");
-        if (!el) return;
-        el.textContent = saWinnersOverride ? "Your saved winners (this session)" : "Live app winners";
       }
       renderWinners();
 
@@ -4352,18 +4069,17 @@
       })();
 
       /* ---- next-draw countdown + big animated ticket preview ----
-         Draw date/time: set by the Super Admin (Asia/Qatar).
-         Before the countdown window (Super Admin "Countdown Time" setting,
-         default 2 minutes) there is NO running countdown — only the draw
-         date/time is shown. The live HH:MM:SS countdown starts automatically
-         exactly that many minutes before the draw, and at zero the winning ticket
-         video plays, then the number is revealed big. The Preview button lives
-         only inside the Super Admin panel; it runs the same flow in preview mode
+         Draw date/time: from the app's live draw (FINAL 88).
+         Before the countdown window (2 minutes) there is NO running countdown
+         — only the draw date/time is shown. The live HH:MM:SS countdown starts
+         automatically exactly that many minutes before the draw, and at zero the
+         winning ticket video plays, then the number is revealed big. The Replay
+         button in the draw modal runs the same flow in preview mode
          (countdown compressed) without touching the real draw time or results. */
       (function(){
         /* FINAL 59 — no fixed draw dates: the 1/16/30 schedule is removed.
-           The next draw comes only from the Super Admin panel's Next Draw
-           Time (or the source default). After a draw passes with no new
+           The next draw comes from the app's live draw via applyAutoNextDraw()
+           below (or the source default until the first fetch lands). After a draw passes with no new
            time set, there is no next draw — nextDraw() returns null.
            FINAL 88 (2026-12-03, user: draw time comes from the app's Draw
            Control): the live draw time now comes from the app itself via
@@ -4562,7 +4278,6 @@
           modal.hidden = true;
           if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
         }
-        document.getElementById("previewDrawBtn").addEventListener("click", function(){ openPreview(true); });
         document.getElementById("dmReplay").addEventListener("click", function(){ openPreview(true); });
         dmSkip.addEventListener("click", function(){
           /* First skip (from countdown or video): run the one-by-one reveal.
@@ -4580,7 +4295,7 @@
            pop up for a draw that happens DURING this visit. A draw that already
            passed before the page opened must not pop the modal on every load. */
         var pageLoadedAt = Date.now();
-        var target = new Date(Date.UTC(2026, 11, 2, 11, 30, 0)); /* FINAL 58 default: Wednesday, 2 December 2026, 2:30 PM AST (5:30 PM Dhaka) — within 24 hours; the Super Admin panel's Next Draw Time is the single source of truth */
+        var target = new Date(Date.UTC(2026, 11, 2, 11, 30, 0)); /* FINAL 58 default: Wednesday, 2 December 2026, 2:30 PM AST (5:30 PM Dhaka) — only a fallback until the first applyAutoNextDraw() fetch lands (FINAL 88); the app's live draw is the source of truth */
         var strip = document.getElementById("ticketStrip");
         var labelEl = document.getElementById("cdLabel");
         var noteEl = document.getElementById("cdNote");
@@ -4603,8 +4318,7 @@
         var timeFmt = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", hour12: true });
         var revealedFor = 0;
         /* Countdown window: how long before the draw the live HH:MM:SS countdown
-           appears. Default 2 minutes (test setting) — the Super Admin panel's
-           "Countdown Time" setting changes it for this browser session. */
+           appears. Fixed at 2 minutes. */
         var countdownLeadMin = 2;
         function leadMs(){ return countdownLeadMin * 60 * 1000; }
         function leadText(){ return countdownLeadMin === 1 ? "1 minute" : countdownLeadMin + " minutes"; }
@@ -4651,160 +4365,12 @@
           cal.setAttribute("aria-label", CAL_MONTHS[p.m] + " " + p.y + " calendar — next draw " + p.day + " " + CAL_MONTHS[p.m] + " " + p.y);
         }
 
-        /* ---------- Super Admin: draw controls (this browser session only) ----------
-           The panel is the ONLY place these can be changed: (1) Next Draw Time
-           retargets the countdown state machine; (2) Countdown Time sets how many
-           minutes before the draw the live HH:MM:SS countdown appears on Page 1;
-           the draw video at zero is unchanged. The Preview button also lives
-           only in this panel. */
-        var customDraw = false;
-        var saPanel = document.getElementById("saModal");
-        var saCurrent = document.getElementById("saCurrent");
-        var saHours = document.getElementById("saHours");
-        var saMinutes = document.getElementById("saMinutes");
-        var saMsg = document.getElementById("saMsg");
-        var saCdCurrent = document.getElementById("saCdCurrent");
-        var saCdMinutes = document.getElementById("saCdMinutes");
-        var saCdMsg = document.getElementById("saCdMsg");
-        function refreshSaCd(){
-          if (saCdCurrent) saCdCurrent.textContent = leadText();
-          if (saCdMinutes && document.activeElement !== saCdMinutes) saCdMinutes.value = countdownLeadMin;
-        }
-        var saLastFocus = null;
-        function fullTimeStr(d){ return dateFmt.format(d) + " · " + timeFmt.format(d).toUpperCase(); }
-        function refreshSaCurrent(){
-          if (!target || !saCurrent) return;
-          saCurrent.textContent = fullTimeStr(target) + (customDraw ? " (custom time set by Super Admin)" : "");
-        }
-        function openSa(){
-          saLastFocus = document.activeElement;
-          refreshSaCurrent();
-          refreshSaCd();
-          var saResult = document.getElementById("saResult");
-          if (saResult && document.activeElement !== saResult) saResult.value = DRAWS["2026-11-01"].first;
-          var saResCur = document.getElementById("saResultCurrent");
-          if (saResCur) saResCur.textContent = DRAWS["2026-11-01"].first;
-          var saResMsg = document.getElementById("saResultMsg");
-          if (saResMsg) saResMsg.textContent = "";
-          refreshTodayInputs();
-          var saTodayMsg = document.getElementById("saTodayMsg");
-          if (saTodayMsg) saTodayMsg.textContent = "";
-          refreshMultInputs();
-          var saMultMsg = document.getElementById("saMultMsg");
-          if (saMultMsg) saMultMsg.textContent = "";
-          saMsg.textContent = "";
-          saCdMsg.textContent = "";
-          saPanel.hidden = false;
-          document.getElementById("saClose").focus({ preventScroll: true });
-        }
-        function closeSa(){
-          saPanel.hidden = true;
-          if (saLastFocus && saLastFocus.focus) saLastFocus.focus({ preventScroll: true });
-        }
-        var saOpenBtn = document.getElementById("saOpen");
-        if (saOpenBtn) saOpenBtn.addEventListener("click", openSa);
-        /* FINAL 59 — open the Super Admin panel from the app: the app's
-           Lottery Admin tile opens https://www.wini99.com/#admin, and a
-           #admin URL opens the panel on load. No visible button on the
-           public page (FINAL 54 stays: no footer link).
-           FINAL 59b — deferred with setTimeout(0): calling openSa() here
-           threw, because refreshTodayInputs() reads TODAY, which is only
-           assigned later in this script; the throw killed the rest of the
-           script (no tick interval, frozen countdown, panel never opened). */
-        if (window.location.hash === "#admin") setTimeout(openSa, 0);
-        document.getElementById("saClose").addEventListener("click", closeSa);
-        document.getElementById("saClose2").addEventListener("click", closeSa);
-        saPanel.addEventListener("click", function(ev){ if (ev.target === saPanel) closeSa(); });
-        document.addEventListener("keydown", function(ev){ if (ev.key === "Escape" && !saPanel.hidden) closeSa(); });
-        document.getElementById("saSet").addEventListener("click", function(){
-          var h = parseInt(saHours.value, 10); if (isNaN(h) || h < 0) h = 0;
-          var m = parseInt(saMinutes.value, 10); if (isNaN(m) || m < 0) m = 0;
-          var total = h * 3600000 + m * 60000;
-          if (total <= 0){ saMsg.textContent = "Enter at least 1 minute — hours, minutes, or both."; return; }
-          target = new Date(Date.now() + total);
-          customDraw = true;
-          revealedFor = 0;
-          tick();
-          renderCalendar();
-          refreshSaCurrent();
-          saMsg.textContent = "Saved — Next Draw is now " + fullTimeStr(target) + ". The live countdown starts " + leadText() + " before it, and the draw video plays at zero.";
-        });
-        document.getElementById("saDateSet").addEventListener("click", function(){
-          var input = document.getElementById("saDateTime");
-          var v = (input.value || "").trim();
-          if (!v){ saMsg.textContent = "Pick a date and time first."; return; }
-          var parts = v.split("T");
-          var dp = parts[0].split("-"), tp = (parts[1] || "00:00").split(":");
-          var t = new Date(+dp[0], +dp[1] - 1, +dp[2], +tp[0], +(tp[1] || 0), 0); /* datetime-local is the admin's local time (FINAL 40) */
-          if (isNaN(t.getTime()) || t.getTime() <= Date.now()){ saMsg.textContent = "Pick a future date and time."; return; }
-          target = t;
-          customDraw = true;
-          revealedFor = 0;
-          tick();
-          renderCalendar();
-          refreshSaCurrent();
-          saMsg.textContent = "Saved — Next Draw is now " + fullTimeStr(target) + ". The live countdown starts " + leadText() + " before it, and the draw video plays at zero.";
-        });
-        /* ---------- Super Admin: Latest Result (01 November 2026) ----------
-           The panel's value is the single source of truth for the latest
-           result number: the ticket checker (via DRAWS), the draw
-           preview and the winners list (1st prize + next-to-1st tickets
-           for 01 November 2026)
-           all follow it. Only the 1st-prize number changes; the other
-           prize tiers stay. */
-        function applyResult(num){
-          var d = DRAWS["2026-11-01"];
-          d.first = num;
-          var n = parseInt(num, 10);
-          d.near = [String((n + 999999) % 1000000).padStart(6, "0"), String((n + 1) % 1000000).padStart(6, "0")];
-          /* the winners list follows the same number: the 1st-prize and
-             next-to-1st entries for 01 November 2026 track the panel value */
-          var nearIdx = 0;
-          WINNERS.forEach(function(w){
-            if (w.date !== "2026-11-01") return;
-            if (w.tier === "1st Prize") w.ticket = num;
-            else if (w.tier === "Next to 1st" && nearIdx < 2){ w.ticket = d.near[nearIdx]; nearIdx++; }
-          });
-          renderWinners();
-          if (typeof buildWinRows === "function") buildWinRows();
-          var rpWin = document.getElementById("rpWinNum");
-          if (rpWin) rpWin.textContent = num;
-          var rpBalls = document.getElementById("rpBalls");
-          if (rpBalls){
-            var rs = rpBalls.querySelectorAll(".rball");
-            num.split("").forEach(function(digit, i){ if (rs[i]) rs[i].textContent = digit; });
-            rpBalls.setAttribute("aria-label", "First prize number " + num.split("").join(" "));
-          }
-          var rpNear = document.getElementById("rpNear");
-          if (rpNear){
-            var chips = rpNear.querySelectorAll(".num-chip");
-            if (chips[0]) chips[0].textContent = d.near[0];
-            if (chips[1]) chips[1].textContent = d.near[1];
-          }
-          var pdVal = document.getElementById("pdWinNum");
-          if (pdVal) pdVal.textContent = num;
-          var pdNear = document.getElementById("pdNear");
-          if (pdNear) pdNear.textContent = d.near[0] + "·" + d.near[1];
-          refreshPreviewNumber();
-          var saRes = document.getElementById("saResultCurrent");
-          if (saRes) saRes.textContent = num;
-        }
-        document.getElementById("saResultSet").addEventListener("click", function(){
-          var input = document.getElementById("saResult");
-          var msg = document.getElementById("saResultMsg");
-          var v = (input.value || "").trim();
-          if (!/^\d{6}$/.test(v)){ msg.textContent = "Enter a full 6-digit number (000000–999999)."; return; }
-          applyResult(v);
-          msg.textContent = "Saved — the latest result is now " + v + " in the ticket checker. The winners strip now shows live app winners. The draw animation shows the slide-7 Single digit.";
-        });
-        /* ---------- Super Admin: Today's Winning Numbers (carousel slide 7) ----------
-           Single source of truth for slide 7: Batch, draw date & time,
-           Single winning digit and Triple winning number. Invalid input
-           changes nothing — the panel message explains what is wrong. */
+        /* ---------- Today's Winning Numbers (carousel slide 7) ----------
+           File defaults for slide 7: Batch, draw date & time,
+           Single winning digit and Triple winning number. The live
+           draw (FINAL 78) overwrites Single/Triple and the batch/date
+           display on load and every 60 s. */
         var TODAY = { batch: "1004880", date: "29 Nov 2026, 8:00 PM", single: "7", triple: "257" };
-        /* FINAL 78 — automatic winning numbers: once the SA saves values in
-           the panel this session, auto-apply stops for the session (panel wins). */
-        var saPanelOverride = false;
         /* FINAL 81 (H4) — the auto-fetched draw's own batch/date: the history
            response carries no batch serial, so slide 7 shows the draw code
            (e.g. #04929) and the settled date/time (local time, FINAL 40 rule)
@@ -4818,16 +4384,6 @@
            the batch text itself (cannot happen via the panel — it validates
            digits-only — but never show NaN). */
         function nextBatch(){ var n = parseInt(TODAY.batch, 10); return isNaN(n) ? TODAY.batch : String(n + 1); }
-        function refreshTodayInputs(){
-          var b = document.getElementById("saTodayBatch");
-          if (b && document.activeElement !== b) b.value = TODAY.batch;
-          var d = document.getElementById("saTodayDate");
-          if (d && document.activeElement !== d) d.value = TODAY.date;
-          var s = document.getElementById("saTodaySingle");
-          if (s && document.activeElement !== s) s.value = TODAY.single;
-          var t = document.getElementById("saTodayTriple");
-          if (t && document.activeElement !== t) t.value = TODAY.triple;
-        }
         function applyToday(){
           /* FINAL 81 (H4) — slide 7 shows the auto-fetched draw's code/date
              when one is live; otherwise the SA/file batch/date. */
@@ -4841,42 +4397,17 @@
           if (s){ var sd = s.querySelector(".hc-digit"); if (sd) sd.textContent = TODAY.single; else s.textContent = TODAY.single; }
           var tb = document.querySelectorAll("#hcTodayTriple .hc-today-ball");
           TODAY.triple.split("").forEach(function(digit, i){ if (tb[i]){ var td = tb[i].querySelector(".hc-digit"); if (td) td.textContent = digit; else tb[i].textContent = digit; } });
-          var cb = document.getElementById("saTodayCurrent");
-          if (cb) cb.textContent = dispBatch;
-          var cd = document.getElementById("saTodayDateCurrent");
-          if (cd) cd.textContent = dispDate;
-          var cs = document.getElementById("saTodaySingleCurrent");
-          if (cs) cs.textContent = TODAY.single;
-          var ct = document.getElementById("saTodayTripleCurrent");
-          if (ct) ct.textContent = TODAY.triple;
-          refreshNdb(); /* FINAL 38 — panel batch change moves the bar's batch too */
+          refreshNdb(); /* FINAL 38 — a batch change moves the bar's batch too */
           refreshPreviewNumber(); /* FINAL 56 — a Single-digit change moves the draw animation too */
         }
-        document.getElementById("saTodaySet").addEventListener("click", function(){
-          var msg = document.getElementById("saTodayMsg");
-          var batch = (document.getElementById("saTodayBatch").value || "").trim();
-          var date = (document.getElementById("saTodayDate").value || "").trim();
-          var single = (document.getElementById("saTodaySingle").value || "").trim();
-          var triple = (document.getElementById("saTodayTriple").value || "").trim();
-          if (!/^\d+$/.test(batch)){ msg.textContent = "Batch must be digits only."; return; }
-          if (!date){ msg.textContent = "Enter a draw date & time."; return; }
-          if (!/^(10|[1-9])$/.test(single)){ msg.textContent = "Single must be 1–10."; return; }
-          if (!/^\d{3}$/.test(triple)){ msg.textContent = "Triple must be 3 digits (000–999)."; return; }
-          TODAY = { batch: batch, date: date, single: single, triple: triple };
-          saPanelOverride = true; /* FINAL 78 — panel save wins over auto-apply this session */
-          autoBatch = null; autoDate = null; /* FINAL 81 (H4) — panel Save also clears the auto batch/date display */
-          applyToday();
-          msg.textContent = "Saved — slide 7 now shows Batch " + batch + " · " + date + " · Single " + single + " · Triple " + triple + ".";
-        });
         /* ---------- FINAL 78 — automatic winning numbers from the app (2026-12-02) ----------
            User order: no more hand-typed winning numbers — Single + Triple come
            automatically from the latest settled app draw, via the public
            draws-history endpoint (no auth, no backend change). On load and
            every 60 s, fetch the history, take the newest settled draw that
            has both winning numbers, validate, and apply through TODAY +
-           applyToday() (slide 7, SA panel inputs, and the draw animation's
-           PREVIEW_NUMBER all follow). Once the SA saves in the panel this
-           session, auto-apply stops (saPanelOverride). On ANY failure the
+           applyToday() (slide 7 and the draw animation's
+           PREVIEW_NUMBER all follow). On ANY failure the
            file defaults (Single 7, Triple 257) stay untouched — the page
            never breaks because the API is down. The 6-digit latest result
            is NOT touched: the app has no 6-digit draws.
@@ -4899,9 +4430,8 @@
              - gap (between draws): next draw time = nextStartsAt,
                batch = batch.serial + 1 (the upcoming draw's batch)
            Same 60 s cadence as applyAutoResults; a no-change guard keeps the
-           countdown from restarting. A Super Admin custom time set in the
-           panel (customDraw) wins for that session. On a fetch FAILURE the
-           SA-set/file-default target stays — the truth is unknown. FINAL 89
+           countdown from restarting. On a fetch FAILURE the
+           file-default target stays — the truth is unknown. FINAL 89
            (2026-12-03, user: draw only at the shown schedule time): a
            successful answer with NO next draw time means no draw is
            scheduled — the bar clears to "To be announced". */
@@ -4930,7 +4460,6 @@
           var hcNextSubEl = document.getElementById("hcNextSub"); if (hcNextSubEl) hcNextSubEl.textContent = "Time to be set by Super Admin";
         }
         function applyAutoNextDraw(){
-          if (customDraw) return;
           var ctrl = null;
           try { ctrl = new AbortController(); } catch(e){}
           var timer = null;
@@ -4938,7 +4467,6 @@
           var p = fetch(AUTO_NEXT_URL, ctrl ? { signal: ctrl.signal } : {});
           if (timer) p.then(function(){ clearTimeout(timer); }, function(){ clearTimeout(timer); });
           p.then(function(res){ if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); }).then(function(data){
-            if (customDraw) return;
             if (!data){ applyAutoNoNextDraw(); return; }
             var when = null, serial = null;
             var bSerial = (data.batch && typeof data.batch.serial === "number" && isFinite(data.batch.serial)) ? data.batch.serial : null;
@@ -4962,10 +4490,9 @@
             if (serial) autoNextSerial = serial;
             refreshNdb();
             tick();
-          }).catch(function(){ /* FINAL 88 — any fetch failure: keep the SA-set/file-default target */ });
+          }).catch(function(){ /* FINAL 88 — any fetch failure: keep the file-default target */ });
         }
         function applyAutoResults(){
-          if (saPanelOverride) return;
           var ctrl = null;
           try { ctrl = new AbortController(); } catch(e){}
           var timer = null;
@@ -4973,7 +4500,6 @@
           var p = fetch(AUTO_RESULTS_URL, ctrl ? { signal: ctrl.signal } : {});
           if (timer) p.then(function(){ clearTimeout(timer); }, function(){ clearTimeout(timer); });
           p.then(function(res){ if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); }).then(function(data){
-            if (saPanelOverride) return;
             var draws = (data && data.draws) || [];
             var pick = null, i;
             for (i = 0; i < draws.length; i++){
@@ -5005,7 +4531,6 @@
             autoBatch = pick.code;
             autoDate = pick.dateText;
             applyToday();
-            refreshTodayInputs();
           }).catch(function(){ /* FINAL 78 — any fetch failure: keep file defaults, change nothing */ });
         }
         /* ---------- FINAL 82 — live app winners in the Recent Winners strip ----------
@@ -5018,9 +4543,7 @@
            the win's drawCode against recentDraws' settled_at (visitor's
            local time, FINAL 40 rule); no match = no date shown. Same 60 s
            cadence as applyAutoResults; a no-change guard keeps the marquee
-           from restarting. Once the SA saves winners in the panel this
-           session (saWinnersOverride), the fetch stops and the panel list
-           shows instead. On ANY failure the previously shown list stays —
+           from restarting. On ANY failure the previously shown list stays —
            the page never falls back to the hardcoded 6-digit winners. */
         var AUTO_WINNERS_URL = "https://lucky-low-api-production.up.railway.app/api/draws/showcase";
         function mapShowcaseWins(data){
@@ -5054,7 +4577,6 @@
           return out.slice(0, 10);
         }
         function applyAutoWinners(){
-          if (saWinnersOverride) return;
           var ctrl = null;
           try { ctrl = new AbortController(); } catch(e){}
           var timer = null;
@@ -5062,7 +4584,6 @@
           var p = fetch(AUTO_WINNERS_URL, ctrl ? { signal: ctrl.signal } : {});
           if (timer) p.then(function(){ clearTimeout(timer); }, function(){ clearTimeout(timer); });
           p.then(function(res){ if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); }).then(function(data){
-            if (saWinnersOverride) return;
             var mapped = mapShowcaseWins(data);
             if (!mapped) return; /* malformed response: keep what is shown */
             var sig = mapped.map(function(w){ return w.drawCode + "|" + w.game + "|" + w.pick + "|" + w.amount + "|" + w.payout; }).join(";");
@@ -5095,151 +4616,19 @@
             games.classList.add("hc-anim-on");
           }, 5000);
         })();
-        /* ---------- Super Admin: Multipliers (slide 7 Triple card) ----------
-           Triple exact / box multipliers follow this panel (session only).
-           Defaults 9 / 900 (App Branding, 2026-12-02). Invalid input
-           changes nothing — the panel message explains what is wrong. */
+        /* ---------- FINAL 90 — Multipliers (slide 7 Triple card, display only) ----------
+           Triple exact / box multipliers are fixed at 9 / 900
+           (App Branding, 2026-12-02). No payout logic on this page. */
         var MULT = { exact: "9", box: "900" };
-        function refreshMultInputs(){
-          var e = document.getElementById("saMultExact");
-          if (e && document.activeElement !== e) e.value = MULT.exact;
-          var b = document.getElementById("saMultBox");
-          if (b && document.activeElement !== b) b.value = MULT.box;
-        }
         function applyMult(){
           var e = document.getElementById("hcTodayTripleExact");
           if (e) e.textContent = MULT.exact;
           var b = document.getElementById("hcTodayTripleBox");
           if (b) b.textContent = MULT.box;
-          var ce = document.getElementById("saMultExactCurrent");
-          if (ce) ce.textContent = MULT.exact;
-          var cb = document.getElementById("saMultBoxCurrent");
-          if (cb) cb.textContent = MULT.box;
-          refreshMultInputs();
         }
-        document.getElementById("saMultSet").addEventListener("click", function(){
-          var msg = document.getElementById("saMultMsg");
-          var exact = (document.getElementById("saMultExact").value || "").trim();
-          var box = (document.getElementById("saMultBox").value || "").trim();
-          if (!/^[1-9]\d*$/.test(exact)){ msg.textContent = "Triple exact multiplier must be a whole number above 0."; return; }
-          if (!/^[1-9]\d*$/.test(box)){ msg.textContent = "Triple box multiplier must be a whole number above 0."; return; }
-          MULT = { exact: exact, box: box };
-          applyMult();
-          msg.textContent = "Saved — slide 7 Triple card now shows " + exact + "x / " + box + "x.";
-        });
-        /* ---------- Super Admin: Winners editor (section 5) ----------
-           One row per winner (max 20): name, ticket, prize ($), tier,
-           game, date. Rows are rebuilt from WINNERS whenever the panel
-           opens or a row is added/deleted; Save validates every row
-           first — a bad row stops the whole save and names the row, so
-           nothing half-applies. Delete applies immediately. */
-        var saWinList = document.getElementById("saWinList");
-        var saWinMsg = document.getElementById("saWinMsg");
-        var saWinCount = document.getElementById("saWinCount");
-        var saWinAdd = document.getElementById("saWinAdd");
-        function winRowEl(w, idx){
-          var row = document.createElement("div");
-          row.className = "sa-win-row";
-          function mk(tag, cls, val, label, extra){
-            var el = document.createElement(tag);
-            el.className = cls;
-            el.setAttribute("aria-label", label);
-            if (tag === "input"){ el.type = extra || "text"; el.value = val; }
-            else {
-              (extra || []).forEach(function(o){
-                var op = document.createElement("option");
-                op.value = o; op.textContent = o;
-                if (o === val) op.selected = true;
-                el.appendChild(op);
-              });
-            }
-            return el;
-          }
-          row.appendChild(mk("input", "w-name", w.name, "Winner name (optional)"));
-          var tk = mk("input", "w-ticket", w.ticket, "Ticket number");
-          tk.maxLength = 6; tk.inputMode = "numeric"; tk.placeholder = "000000";
-          row.appendChild(tk);
-          var pr = mk("input", "w-prize", String(w.prize), "Prize money ($)", "number");
-          pr.min = "1"; pr.placeholder = "$";
-          row.appendChild(pr);
-          row.appendChild(mk("select", "w-tier", w.tier, "Prize tier", WIN_TIERS));
-          row.appendChild(mk("select", "w-game", w.game, "Game", WIN_GAMES));
-          row.appendChild(mk("input", "w-date", w.date, "Draw date", "date"));
-          var del = document.createElement("button");
-          del.type = "button"; del.className = "sa-win-del"; del.textContent = "×";
-          del.setAttribute("aria-label", "Delete winner " + (idx + 1));
-          del.addEventListener("click", function(){
-            if (WINNERS.length <= 1){ saWinMsg.textContent = "At least one winner must stay listed."; return; }
-            WINNERS.splice(idx, 1);
-            saWinnersOverride = true; /* FINAL 82 — panel edit wins over the auto list this session */
-            buildWinRows();
-            renderWinners();
-            saWinMsg.textContent = "Winner removed — the strip and results slide updated.";
-          });
-          row.appendChild(del);
-          return row;
-        }
-        function buildWinRows(){
-          saWinList.innerHTML = "";
-          WINNERS.forEach(function(w, i){ saWinList.appendChild(winRowEl(w, i)); });
-          saWinCount.textContent = WINNERS.length + " of 20";
-          saWinAdd.disabled = WINNERS.length >= 20;
-        }
-        saWinAdd.addEventListener("click", function(){
-          if (WINNERS.length >= 20){ saWinMsg.textContent = "20 winners is the maximum."; return; }
-          WINNERS.push({name:"", ticket:"", prize:1000, tier:"Other", game:"Lottery", date:"2026-11-01"});
-          buildWinRows();
-          saWinMsg.textContent = "New row added — fill it in and press Save Winners.";
-        });
-        document.getElementById("saWinSet").addEventListener("click", function(){
-          var rows = saWinList.querySelectorAll(".sa-win-row");
-          var next = [];
-          for (var i = 0; i < rows.length; i++){
-            var r = rows[i];
-            var name = r.querySelector(".w-name").value.trim().slice(0, 40);
-            var ticket = r.querySelector(".w-ticket").value.trim();
-            var prize = parseInt(r.querySelector(".w-prize").value, 10);
-            var tier = r.querySelector(".w-tier").value;
-            var game = r.querySelector(".w-game").value;
-            var date = r.querySelector(".w-date").value;
-            if (!/^\d{1,6}$/.test(ticket)){ saWinMsg.textContent = "Row " + (i + 1) + ": enter a ticket number of 1–6 digits."; return; }
-            if (isNaN(prize) || prize < 1 || prize > 999999999){ saWinMsg.textContent = "Row " + (i + 1) + ": enter a prize amount between $1 and $999,999,999."; return; }
-            if (!/^\d{4}-\d{2}-\d{2}$/.test(date)){ saWinMsg.textContent = "Row " + (i + 1) + ": pick a draw date."; return; }
-            next.push({name:name, ticket:ticket, prize:prize, tier:tier, game:game, date:date});
-          }
-          if (!next.length){ saWinMsg.textContent = "Add at least one winner first."; return; }
-          WINNERS = next.slice(0, 20);
-          saWinnersOverride = true; /* FINAL 82 — panel save wins over the auto list this session */
-          buildWinRows();
-          renderWinners();
-          saWinMsg.textContent = "Saved — " + WINNERS.length + " winner" + (WINNERS.length > 1 ? "s" : "") + " now shown in the strip and on the results slide.";
-        });
-        buildWinRows();
-        document.getElementById("saCdSet").addEventListener("click", function(){
-          var m = parseInt(saCdMinutes.value, 10);
-          if (isNaN(m) || m < 1){ saCdMsg.textContent = "Enter at least 1 minute."; return; }
-          if (m > 1440) m = 1440;
-          countdownLeadMin = m;
-          refreshSaCd();
-          tick();
-          saCdMsg.textContent = "Saved — the live countdown on Page 1 now starts " + leadText() + " before the draw. Outside that window only the Next Draw date & time shows.";
-        });
-        document.getElementById("saReset").addEventListener("click", function(){
-          target = new Date(Date.UTC(2026, 11, 2, 11, 30, 0)); /* FINAL 58 — Wednesday, 2 December 2026, 2:30 PM AST */
-          customDraw = false;
-          revealedFor = 0;
-          tick();
-          renderCalendar();
-          refreshSaCurrent();
-          saMsg.textContent = "Reset — Next Draw is back to " + fullTimeStr(target) + ".";
-        });
-        refreshSaCurrent();
-        refreshSaCd();
-        /* FINAL 40 — Reset button shows the default draw in LOCAL time. */
-        var saResetBtn = document.getElementById("saReset");
-        if (saResetBtn) saResetBtn.textContent = "Reset to " + fullTimeStr(new Date(Date.UTC(2026, 11, 1, 11, 30, 0)));
+        applyMult();
         /* FINAL 38 — next-draw bar refresh: the SAME `target` as tick(),
-           so a Super Admin Next Draw change moves this bar too.
+           so a live draw time change moves this bar too.
            Hours are NOT capped at 24 (pad() never truncates), so the bar
            stays sensible more than a day out. If the draw time has passed
            (diff <= 0) the bar shows the panel's draw date-time text
@@ -5279,7 +4668,6 @@
                  modal on every fresh page load. */
               if (modal.hidden && target.getTime() > pageLoadedAt) openPreview(false);
             }
-            customDraw = false;
             target = nextDraw();
             refreshNdb(); /* FINAL 38 — bar flips to the next draw at once */
             applyAutoNextDraw(); /* FINAL 88 — fetch the app's new live draw time at once, don't wait for the 60 s timer */
@@ -5296,7 +4684,7 @@
           if (titleEl) titleEl.textContent = dateFmt.format(target) + " · " + timeStr;
           if (miniDate) miniDate.textContent = shortFmt.format(target);
           /* big premium countdown block in Page 1's open space — the SAME
-             target as the strip, so a Super Admin Next Draw change moves
+             target as the strip, so a live draw time change moves
              this block too. It runs ONLY in the last 24 hours before the
              draw (never more than 24:00:00); outside that window only the
              Next Draw date/time shows and the H/M/S tiles stay hidden.
@@ -5339,7 +4727,7 @@
             if (waitSub) waitSub.textContent = "Countdown starts " + leadShort() + " before";
             if (mini) mini.textContent = timeFmt.format(target);
           } else {
-            /* inside the Super-Admin-set window: live HH:MM:SS countdown, ticking every second */
+            /* inside the countdown window: live HH:MM:SS countdown, ticking every second */
             if (strip){ strip.classList.add("is-live"); strip.classList.remove("is-waiting"); }
             if (labelEl) labelEl.textContent = "Draw Starts In";
             if (noteEl) noteEl.textContent = "Live Draw Soon — draw at " + timeStr + " · countdown window " + leadText();
@@ -5351,7 +4739,6 @@
             var cdSEl = document.getElementById("cdS"); if (cdSEl) cdSEl.textContent = pad(ss);
             if (mini) mini.textContent = "LIVE DRAW SOON · Draw starts in " + pad(hh) + ":" + pad(mi) + ":" + pad(ss);
           }
-          refreshSaCurrent();
           refreshNdb(); /* FINAL 38 — bar ticks every second with tick() */
         }
         tick();
