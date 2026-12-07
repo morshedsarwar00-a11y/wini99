@@ -4416,7 +4416,7 @@
            as display-only autoBatch/autoDate: the history response carries
            no batch serial, so no batch number is invented. L8: only status
            "settled" is accepted now. */
-        var AUTO_RESULTS_URL = "https://lucky-low-api-production.up.railway.app/api/draws/history?limit=5";
+        var AUTO_RESULTS_URL = "https://www.wini99.com/api/draws/history?limit=5";
         /* ---------- FINAL 88 — next draw time + batch from the app's live draw ----------
            User order (2026-12-03): the Next draw time comes from the app's Draw
            Control, not from a fixed SA-set date. The schedule list itself is
@@ -4435,7 +4435,7 @@
            (2026-12-03, user: draw only at the shown schedule time): a
            successful answer with NO next draw time means no draw is
            scheduled — the bar clears to "To be announced". */
-        var AUTO_NEXT_URL = "https://lucky-low-api-production.up.railway.app/api/draws/current";
+        var AUTO_NEXT_URL = "https://www.wini99.com/api/draws/current";
         var autoNextSerial = null, autoNextSig = null, autoNoDraw = false;
         /* FINAL 89 — the app answered successfully but scheduled NO next
            draw: clear the bar to "To be announced" (batch "—"). A fetch
@@ -4545,7 +4545,7 @@
            cadence as applyAutoResults; a no-change guard keeps the marquee
            from restarting. On ANY failure the previously shown list stays —
            the page never falls back to the hardcoded 6-digit winners. */
-        var AUTO_WINNERS_URL = "https://lucky-low-api-production.up.railway.app/api/draws/showcase";
+        var AUTO_WINNERS_URL = "https://www.wini99.com/api/draws/showcase";
         function mapShowcaseWins(data){
           if (!data || !Array.isArray(data.biggestWins)) return null;
           var draws = Array.isArray(data.recentDraws) ? data.recentDraws : [];
