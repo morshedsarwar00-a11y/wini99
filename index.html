@@ -4829,6 +4829,70 @@
             applyToday();
           }).catch(function(){ /* FINAL 78 — any fetch failure: keep file defaults, change nothing */ });
         }
+        /* ---------- FINAL 92 — Archive rows auto-added from the app (2026-12-14) ----------
+           User order: the daily result must appear in the Archive by itself,
+           with no cPanel sign-in and no daily file upload. On load and every
+           60 s the page reads the public draws-history endpoint and prepends
+           any settled draw whose batch is not already listed. The history
+           response carries no batch serial; serial = 999999 + draw code
+           number, verified against all 128 listed rows and the 100 newest
+           API draws on 2026-12-14 (100/100 match, 0 mismatch). The rows
+           already in the file stay as the permanent base and the offline
+           fallback — on ANY fetch failure nothing changes. Date text uses
+           Asia/Dhaka wall-clock, matching the listed rows ("14 Dec 2026,
+           4:45 PM"). The checker/search collect rows live (FINAL 92), so
+           auto-added rows work there too. */
+        var AUTO_ARCHIVE_URL = "https://www.wini99.com/api/draws/history?limit=30";
+        function archiveDateText(iso){
+          var d = new Date(iso);
+          if (isNaN(d.getTime())) return null;
+          try {
+            var parts = {};
+            new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dhaka", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true })
+              .formatToParts(d).forEach(function(p){ parts[p.type] = p.value; });
+            return parts.day + " " + parts.month + " " + parts.year + ", " + parts.hour + ":" + parts.minute + " " + String(parts.dayPeriod || "").toUpperCase();
+          } catch(e){ return null; }
+        }
+        function applyAutoArchive(){
+          var list = document.getElementById("gcRows");
+          if (!list) return;
+          var ctrl = null;
+          try { ctrl = new AbortController(); } catch(e){}
+          var timer = null;
+          if (ctrl) timer = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 8000);
+          var p = fetch(AUTO_ARCHIVE_URL, ctrl ? { signal: ctrl.signal } : {});
+          if (timer) p.then(function(){ clearTimeout(timer); }, function(){ clearTimeout(timer); });
+          p.then(function(res){ if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); }).then(function(data){
+            var draws = (data && data.draws) || [];
+            var existing = {};
+            Array.prototype.forEach.call(list.querySelectorAll(".gc-row"), function(r){
+              existing[r.getAttribute("data-batch")] = true;
+            });
+            /* oldest first, each prepended, so the newest ends on top */
+            for (var i = draws.length - 1; i >= 0; i--){
+              var d = draws[i];
+              if (!d || d.status !== "settled") continue;
+              var codeNum = parseInt(String(d.code || "").replace(/^#/, ""), 10);
+              if (!isFinite(codeNum) || codeNum <= 0) continue;
+              var serial = String(999999 + codeNum);
+              if (existing[serial]) continue;
+              var s = String(d.winning_single).trim(), t = String(d.winning_triple).trim();
+              if (!/^(10|[1-9])$/.test(s) || !/^\d{3}$/.test(t)) continue;
+              var dt = archiveDateText(d.ends_at || d.settled_at);
+              if (!dt) continue;
+              var li = document.createElement("li");
+              li.className = "gc-row";
+              li.setAttribute("data-batch", serial);
+              li.setAttribute("data-single", s);
+              li.setAttribute("data-triple", t);
+              li.setAttribute("data-dt", dt);
+              li.innerHTML = '<span class="gc-batch"><b>Batch ' + serial + '</b><span>' + dt + '</span></span>' +
+                             '<span class="gc-chips"><span class="gc-chip single">' + s + '</span><span class="gc-chip triple">' + t + '</span></span>';
+              list.insertBefore(li, list.firstChild);
+              existing[serial] = true;
+            }
+          }).catch(function(){ /* FINAL 92 — any fetch failure: listed rows stay, change nothing */ });
+        }
         /* ---------- FINAL 82 — live app winners in the Recent Winners strip ----------
            User order (2026-12-02): the strip shows REAL app winners, updating
            as soon as a draw result lands — via the public draws-showcase
@@ -4890,9 +4954,10 @@
           }).catch(function(){ /* FINAL 82 — any fetch failure: keep the previously shown list */ });
         }
         applyAutoResults();
+        applyAutoArchive();
         applyAutoWinners();
         applyAutoNextDraw();
-        setInterval(function(){ applyAutoResults(); applyAutoWinners(); applyAutoNextDraw(); }, 60000);
+        setInterval(function(){ applyAutoResults(); applyAutoArchive(); applyAutoWinners(); applyAutoNextDraw(); }, 60000);
         /* ---------- FINAL 75 — slide-7 bloom + digit pop auto-replay (2026-12-02) ----------
            User order: the sequence replays automatically every 5 seconds. The
            FINAL 69 / FINAL 74 animations only run while .hc-anim-on is on the
@@ -5148,15 +5213,21 @@
          of truth); the checker reads them. Triple compare is a STRING compare
          so "046" stays "046" and never becomes 46. */
       (function(){
-        var rows = Array.prototype.slice.call(document.querySelectorAll('#gcRows .gc-row'));
-        var data = {};
-        rows.forEach(function(r){
-          data[r.getAttribute('data-batch')] = {
-            single: r.getAttribute('data-single'),
-            triple: r.getAttribute('data-triple'),
-            dt: r.getAttribute('data-dt')
-          };
-        });
+        /* FINAL 92 — rows are collected LIVE on every check/search, not
+           snapshotted at load, so Archive rows auto-added from the API
+           (applyAutoArchive) are checkable and searchable too. */
+        function collect(){
+          var rows = Array.prototype.slice.call(document.querySelectorAll('#gcRows .gc-row'));
+          var data = {};
+          rows.forEach(function(r){
+            data[r.getAttribute('data-batch')] = {
+              single: r.getAttribute('data-single'),
+              triple: r.getAttribute('data-triple'),
+              dt: r.getAttribute('data-dt')
+            };
+          });
+          return { rows: rows, data: data };
+        }
         var gameEl = document.getElementById('gcGame'),
             batchEl = document.getElementById('gcBatch'),
             numEl = document.getElementById('gcNumber'),
@@ -5164,6 +5235,7 @@
             res = document.getElementById('gcResult');
         function show(cls, msg){ res.className = 'gc-result show ' + cls; res.textContent = msg; }
         btn.addEventListener('click', function(){
+          var live = collect(), rows = live.rows, data = live.data;
           var game = gameEl.value,
               batch = batchEl.value.trim(),
               num = numEl.value.trim();
@@ -5209,7 +5281,7 @@
             empty = document.getElementById('gcEmpty');
         search.addEventListener('input', function(){
           var q = search.value.trim().toLowerCase(), visible = 0;
-          rows.forEach(function(r){
+          collect().rows.forEach(function(r){
             var hay = (r.getAttribute('data-batch') + ' ' + r.getAttribute('data-dt')).toLowerCase();
             var ok = !q || hay.indexOf(q) !== -1;
             r.style.display = ok ? '' : 'none';
